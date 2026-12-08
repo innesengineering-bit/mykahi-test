@@ -149,7 +149,8 @@ ${P} .ta7 .c316wp{position:absolute;right:10px;bottom:10px;width:44px;height:44p
 ${P} .ta7 .c316wp svg{stroke:#fff}
 ${P} .ta7 .c316tl{margin:22px 0 10px}
 ${P} .ta7 .c316tlh{margin:0 0 10px;font-size:1.0625rem;font-weight:700;color:#22191D}
-${P} .ta7 .c316tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+${P} .ta7 .c316tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:6px}
+@media (max-width:359px){${P} .ta7 .c316tg{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row}}
 ${P} .ta7 .c316tb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:none;border:0;font:inherit;color:#22191D;cursor:pointer;min-height:44px}
 ${P} .ta7 .c316ti{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#fff;border:1px solid #E8DFD4;box-shadow:0 1px 4px rgba(90,60,30,.05)}
 ${P} .ta7 .c316tn{font-size:.75rem;font-weight:600;line-height:1.25;text-align:center;overflow-wrap:anywhere}
@@ -346,10 +347,15 @@ ${P} .ta7 .h328cn small{display:none!important}
 const st=document.createElement('style');st.id='ta297';st.textContent=css+css2;
 const put=()=>{if(document.head.lastElementChild!==st)document.head.appendChild(st);};put();
 /* V3.1.316 (sahib 2026-12-07): hər tab kökünün aşağısında «Alətlər» — taba uyğun prioritet düymələr solda, sonda «Hamısı». ?s315=0 — yox */
-const TOOLS={menu:[['cart','Səbət','#nutrition-cart'],['bag','Sifarişlərim','#profile-orders'],['heart','Sevimlilər','#fav']],
+const TOOLS0={menu:[['cart','Səbət','#nutrition-cart'],['bag','Sifarişlərim','#profile-orders'],['heart','Sevimlilər','#fav']],
  plan:[['cal','Həftə','#compass-week'],['list','Alış siyahısı','#nutrition-shop'],['trend','Statistika','#nutrition-stats']],
  ls:[['bulb','Bilirsənmi?','#dyk'],['walk','Hərəkət planı','#chx-move'],['cal','Həftə sonu','#weekend']],
  care:[['cal','Görüşlərim','#care-inbox'],['flask','Analizlər','#care-lab'],['pkg','Müayinə paketləri','#care-ck']]};
+/* V3.1.341 (sahib 2026-12-08: «birinci səhifələrdə alətlər mütləq olsun, ilk 4 sabit, hər səhifəyə uyğun prioritetlə»): hər tabda 4 alət + «Hamısı». ?s341=0 — köhnə */
+const TOOLS=/[?&]s341=0\b/.test(QS)?TOOLS0:{menu:[['bag','Sifarişlərim','#profile-orders'],['clock','Abunəm','#abune-balans'],['scan','FoodScan','#scan'],['book','Qida standartı','#std']],
+ plan:[['cal','Həftə','#compass-week'],['list','Alış siyahısı','#nutrition-shop'],['trend','Statistika','#nutrition-stats'],['bell','Xatırlatmalar','#rmd']],
+ ls:[['bulb','Bilirsənmi?','#dyk'],['walk','Hərəkət planı','#chx-move'],['cal','Həftə sonu','#weekend'],['wind','Nəfəs məşqi','#compass-breath']],
+ care:[['cal','Görüşlərim','#care-inbox'],['flask','Analizlər','#care-lab'],['pkg','Müayinə paketləri','#care-ck'],['check','Həkim kodu','#profile-doctor']]};
 function toolsB(cls){if(!S315)return '';const k=/ta7menu/.test(cls)?'menu':/ta7plan/.test(cls)?'plan':/ta7ls/.test(cls)?'ls':/ta7care/.test(cls)?'care':'';if(!k)return '';
  /* V3.1.332 (sahib 2026-12-08): PLANIM Alətlər digər tablar kimi — bir sıra, prioritet soldan; köhnə rəngli kartlar yalnız ?s332=0 */if(k==='plan'&&S327m&&/[?&]s332=0\b/.test(QS)){const PS=[['cal','Həftə','7 günlük menyu','#compass-week','g'],['list','Alış siyahısı','Həftənin məhsulları','#nutrition-shop','w'],['trend','Statistika','Kalori və çəki trendi','#nutrition-stats','b'],['grid','Hamısı','Bütün alətlər','#tools','l']];
   return `<section class="ta7tl c327tl" aria-label="${E(t('Alətlər'))}"><p class="c327tlh">${E(t('Alətlər'))}</p><div class="c327tg">${PS.map(([i,l,d,g,c])=>`<button class="c327tb c327-${c}" data-go="${g}"><span class="c327ti">${ic(i,22)}</span><span class="c327tn">${E(t(l))}</span><span class="c327td">${E(t(d))}</span><span class="c327ta" aria-hidden="true">›</span></button>`).join('')}</div></section>`;}
