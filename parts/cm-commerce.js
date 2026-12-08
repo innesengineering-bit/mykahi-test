@@ -880,7 +880,7 @@ function brandX(v){
  v.querySelectorAll('small.cm232bx').forEach(x=>{const s0=x.textContent;if(s0===t(CHEF_OLD)||s0===CHEF_OLD)x.textContent=t('evdə bişirmək üçün hazır dəst');else if(s0===t(SCAN_OLD)||s0===SCAN_OLD)x.textContent=t('yeməyin tərkibini yoxla');});
  const done=new Set();v.querySelectorAll('.s235bx[data-b]').forEach(x=>done.add(x.dataset.b));
  const tw=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let n;const todo=[];
- while((n=tw.nextNode())){const s=n.nodeValue;if(!s||s.length<3)continue;const el=n.parentElement;if(!el||el.closest('script,style,textarea,input,select,.s235bx,.cm232bx,[aria-hidden="true"],[class*="lg"],.s231keep,button.back,.back,#tabs,.v115e'))continue;
+ while((n=tw.nextNode())){const s=n.nodeValue;if(!s||s.length<3)continue;const el=n.parentElement;if(!el||el.closest('script,style,textarea,input,select,.s235bx,.cm232bx,[aria-hidden="true"],[class*="lg"],.s231keep,button.back,.back,#tabs,.v115e,.c316tl,.ta7tl,.h4g'))continue; /* V3.1.345: alət plitələrində yalnız qısa ad */
   for(const [w,m,has] of BR235){if(done.has(w)||s.indexOf(w)<0)continue;
    const own=(el.textContent||'').trim();const nx=el.nextElementSibling;
    if(nx&&nx.classList&&nx.classList.contains('cm232bx')){done.add(w);continue;} /* cm-care.js artıq izah yazıb */
