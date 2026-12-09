@@ -135,7 +135,7 @@ const S=[
  purpose:'KAHI yeməklərini görmək və sifariş etmək: günün yeməyi, kateqoriyalar, axtarış, kaloriyə görə seçimlər, abunə girişi.',
  benefit:'Plana uyğun hazır yeməyi bişirmədən və hesablamadan alırsan; kalori, zülal və allergen hər yeməkdə görünür.',
  when:'Sifariş vaxtı, xüsusən nahardan əvvəl.',
- how:['Menyu tabını aç.','«Bu günün masası» və ya kateqoriya seç (Bütün menyu, HomeStyle, Nahar · LançBox, Desert və çörək, Sevimlilər, Chef\'SƏN).','Yeməyə toxun → «Səbətə əlavə et».','Yuxarıda «Səbət» → vaxt və alma üsulu → ödəniş.'],
+ how:['Menyu tabını aç (V3.1.348).','Yuxarıda «Bu gün mətbəxdə nə var?» — bugünkü 3 nahar (Ətli · Toyuqlu · Balıqlı), «+» və ya «Naharı seç».','«Bütün menyu» → kateqoriyalar, Desert, Sevimlilər, Endirim; «Standartımız» → qida standartı.','«Kimin üçün nahar?»: Fərdi Nahar (Naharımı qur) · Komanda Naharı (təklif al / Şirkət kodum var) · KAHI Kids.','Aktiv nahar abunəsi varsa yuxarıda «Bu həftə naharın» (B.e–C), «Dəyiş», «Abunəni idarə et»; altında Kids, Komanda, Hədiyyə təklifləri.'],
  buttons:[['Axtar','Yemək və ya tərkib axtarışı.'],['Səbət','Səbəti açır.'],['♡ (Sevimlilər)','Sevimli yeməklərin.'],['Səbətə əlavə et','Günün yeməyini səbətə atır.'],['Abunə','Hər iş günü hazır yemək proqramları.'],['Nahar · LançBox','Ofis nahar qutusu.'],['HomeStyle','Ev yeməkləri (bir gün əvvəl sifariş).'],['Sifarişi izlə','Bugünkü sifarişin statusu.']],
  outputs:['Nahar pəncərəsi nişanı (açıq / bağlı → sabaha)','Ən tez götürmə və çatdırılma vaxtı','Allergen qeydi'],
  related:['meal','cart','abune','lunchbox','fav','orders'],
