@@ -91,6 +91,10 @@ let LS={}; try{LS=JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){}
 /* V3.1.333 · Android APK (native) rejimi: window.KAHI_NATIVE və ya ?native=1 — alət paneli, saxta status bar, çərçivə yoxdur;
    tətbiq bütün ekranı tutur, safe-area real cihazdan (env()) ölçülür. Veb önizləmə dəyişmir. */
 const NATIVE=!!window.KAHI_NATIVE||/[?&]native=1\b/.test(location.search);
+/* V3.1.346 · Yeni versiya = ilk açılış (sahib 2026-12-09: «yüklənən versiya ilk dəfə istifadə edən modda olmalıdır»).
+   Yalnız telefon versiyasında (APK / iPhone linki): versiya dəyişibsə köhnə yaddaş silinir — profil, plan, sifariş, sahib rejimi.
+   Veb önizləmə (artifakt) toxunulmur. Versiya yığmada 3.1.346 yerinə yazılır. */
+if(NATIVE){try{const B='3.1.346';if(B&&localStorage.getItem('kahi_build')!==B){localStorage.clear();try{sessionStorage.clear();}catch(e){}localStorage.setItem('kahi_build',B);LS={};}}catch(e){}}
 const SA=()=>{const p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(p);const c=getComputedStyle(p);const r={t:parseFloat(c.paddingTop)||0,b:parseFloat(c.paddingBottom)||0};p.remove();return r;};
 if(NATIVE){cfg.frame=false;cfg.zoom=1;cfg.finger=false;cfg.kb=false;
  const st=document.createElement('style');st.textContent='#tb,#hint,#sb,#isl,#hi,#pop{display:none!important}#stage{top:0!important;align-items:stretch!important;justify-content:stretch!important}html,body{background:#FAF6EF!important}';document.head.appendChild(st);}
