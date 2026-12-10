@@ -4411,4 +4411,7 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Formulunu gör","Посмотреть формулу","See your formula"],
 ["Komandan üçün","Для команды","For your team"],
 ["Sənin naharın. Sənin formulun.","Твой обед. Твоя формула.","Your lunch. Your formula."],
+["Qatlara toxun — formulun qurulsun.","Нажми на слои — формула соберётся.","Tap the layers to build your formula."],
+["Formulun hazırdır ✓ — nahar 4 qatda sənə görə hesablanır.","Формула готова ✓ — обед рассчитывается под тебя в 4 слоя.","Your formula is ready ✓ — lunch is calculated for you in 4 layers."],
+["qat hazırdır","слоя готово","layers ready"],
 ];
