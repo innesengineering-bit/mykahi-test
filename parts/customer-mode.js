@@ -245,7 +245,7 @@ window.addEventListener('hashchange',()=>{setR();const N=M.NAV52;if(!N||!Array.i
 /* ═════ Naviqasiya: 4 tab (K-04, K-08, K-11) — V3.1.173 tab dəsti əvəz olunur (v173t sinfi saxlanır ki, o qat təkrar çəkməsin) */
 const PRO=/^#(alyans|care|alliance|experts|nd|ai-spec|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|nutrition-med)/;
 const PLANR=/^#(nutrition(-(plan|goal|body|limits|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)[^]*)?$|chx-plan)/;
-const MENUR=/^#(nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch)|kitchen|checkout|track|lunchbox|sufre|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders)/;
+const MENUR=/^#(nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch)|kitchen|checkout|track|lunchbox|balans|naharplan|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders)/;
 const N253=!/[?&]s253=0\b/.test(qs()); /* V3.1.253: 5 tab — MENYU · PLANIM · ƏSAS (mərkəz) · Mütəxəssis · Lifestyle */
 const N265=!/[?&]s265=0\b/.test(qs()); /* V3.1.265 (sahib 2026-12-05): ƏSAS · MENYU · PLANIM · Lifestyle · Mütəxəssis — ƏSAS solda; ?s265=0 = ƏSAS ortada */
 const TABS=N253?(N265?[['today','Əsas','home','#home'],['menu','Menyu','bowl','#nutrition-mk'],['plan','Planım','list','#nutrition-plan'],['ls','Lifestyle','lotus','#lifestyle'],['pro','Mütəxəssis','team','#care']]:[['menu','Menyu','bowl','#nutrition-mk'],['plan','Planım','list','#nutrition-plan'],['today','Əsas','home','#home'],['pro','Mütəxəssis','team','#care'],['ls','Lifestyle','lotus','#lifestyle']]):[['today','Bu gün','home','#home'],['menu','Menyu','bowl','#nutrition-mk'],['plan','Planım','list','#nutrition-plan'],['pro','Mütəxəssislər','team','#care']];
