@@ -4395,4 +4395,5 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["İsti yemək","Горячее","Hot dish"],
 ["Sezar salatı","Салат Цезарь","Caesar salad"],
 ["KAHI Kids · uşaqlar üçün","KAHI Kids · для детей","KAHI Kids · for children"],
+["Sağlamlığın dadını KAHI Mətbəxində kəşf et","Откройте вкус здоровья на Кухне KAHI","Discover the taste of health at KAHI Kitchen"],
 ];
