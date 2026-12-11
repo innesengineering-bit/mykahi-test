@@ -5030,4 +5030,5 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ['Hər gün yüngül və balanslı yemək istəyənlər üçün','Для тех, кто хочет каждый день лёгкое и сбалансированное питание','For those who want light, balanced meals every day'],
 ['Yüngül və balanslı','Лёгкий и сбалансированный','Light and balanced'],
 ['Hər iş günü, B.e–C. Plan və müddəti istənilən vaxt dəyişə bilərsən.','Каждый рабочий день, Пн–Пт. План и срок можно изменить в любое время.','Every workday, Mon–Fri. You can change the plan and duration any time.'],
+['Çatdırılma daxildir. Hər iş günü, B.e–C. Plan və müddəti istənilən vaxt dəyişə bilərsən.','Доставка включена. Каждый рабочий день, Пн–Пт. План и срок можно изменить в любое время.','Delivery included. Every workday, Mon–Fri. You can change the plan and duration any time.'],
 ];
