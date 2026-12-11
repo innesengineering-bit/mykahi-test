@@ -5072,4 +5072,7 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ['Allergiyana uyğun','Подходит при вашей аллергии','Fits your allergies'],
 ['Tövsiyəyə qaytar','Вернуть рекомендацию','Back to KAHI pick'],
 ['Abunə ol','Оформить подписку','Subscribe'],
+['Yığımın','Ваш набор','Your set'],
+['Sənin seçimin','Ваш выбор','Your choice'],
+['Aylıq abunə ilə nahar 11,25 ₼-dan','С месячной подпиской обед от 11,25 ₼','Lunch from 11.25 ₼ with a monthly plan'],
 ];
