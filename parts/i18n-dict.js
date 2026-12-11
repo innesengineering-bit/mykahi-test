@@ -5020,4 +5020,14 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ['Plan — yeməyi özün bişirirsən. Tam xidmətdə plan və Premium pulsuzdur. «+» — istəsən ayrıca əlavə olunur.','План — готовите сами. В полном сервисе план и Premium бесплатны. «+» — добавляется отдельно по желанию.','Plan — you cook yourself. With full service, the plan and Premium are free. “+” — added separately if you wish.'],
 ['Qidalanmanın hər mərhələsində yanındayıq.','Мы рядом на каждом этапе питания.','We’re with you at every stage of your nutrition.'],
 ['İzləmə plan qurulandan sonra açılır — əvvəl planını qur.','Сопровождение откроется после создания плана — сначала создайте план.','Tracking opens once your plan is set up — build your plan first.'],
+/* V3.1.384 */
+['bir nahar','за один обед','per lunch'],
+['Nahar planı','План обедов','Lunch plan'],
+/* V3.1.385 */
+['hər iş günü, B.e–C','каждый рабочий день, Пн–Пт','every workday, Mon–Fri'],
+['Müddət','Срок','Duration'],
+/* V3.1.385 Lite */
+['Hər gün yüngül və balanslı yemək istəyənlər üçün','Для тех, кто хочет каждый день лёгкое и сбалансированное питание','For those who want light, balanced meals every day'],
+['Yüngül və balanslı','Лёгкий и сбалансированный','Light and balanced'],
+['Hər iş günü, B.e–C. Plan və müddəti istənilən vaxt dəyişə bilərsən.','Каждый рабочий день, Пн–Пт. План и срок можно изменить в любое время.','Every workday, Mon–Fri. You can change the plan and duration any time.'],
 ];
