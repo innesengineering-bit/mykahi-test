@@ -5229,4 +5229,8 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Rəqəmsal qidalanma planı","Цифровой план питания","Digital nutrition plan"],
 ["Dietoloq və ya həkim dəstəyi","Поддержка диетолога или врача","Dietitian or doctor support"],
 ["Mütəxəssisin planını qoş","Подключите план специалиста","Link your specialist's plan"],
+["Sitotoksik test · analiz və hesabat","Цитотоксический тест · анализ и отчёт","Cytotoxic test · analysis and report"],
+["İzləyirik","Отслеживаем","We track"],
+["Öyrən","Изучаем","Learn"],
+["Çatdır","Доставляем","Deliver"],
 ];
