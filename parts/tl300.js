@@ -9,7 +9,7 @@ const sv=(k,n)=>(M.sv?M.sv(k,n):'');
 /* [ad, izah, keçid (#… və ya act:…), ikon, axtarış sözləri] */
 const MORE=[
  ['Academy','Qısa dərslər və Teaching Kitchen','#academy','book','academy dərs təlim'],
- ['KAHI Shop','Çörək, kurabiyə, souslar','#shop','store','shop mağaza çörək sous'],
+ ['KAHI Shop','Çörək, kurabiyə, souslar','#shop','store','shop mağaza çörək sous'],['Bildirişlər','Xəbərlər, hədiyyə nahar, WhatsApp','#bildiris','bell','bildiriş xəbər whatsapp hədiyyə'],
  ['Tədbirlər','Master-klass, Health Talk, ailə tədbirləri','#events','cal','tədbir master klass seminar'],
  ['3D menyu','Salmon bowl nümunəsi','#nutrition-meal-K18','pkg','3d menyu model'],
  ['İnvestor təqdimatı','Səsli təqdimat — sahib üçün','#investor','info','investor təqdimat sahib'],
