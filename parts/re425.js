@@ -64,11 +64,11 @@ function lastOrder(){const o=(M.ST.orders||[])[0];if(!o||!o.items||!o.items.leng
 function homeBlock(){const c=today();const r=R();const s=sub();const w=weekCount();const L=loyalN();const o=lastOrder();const paused=!!NC().pause;
  return `<section class="re425h" aria-label="${E(t('Sənə xəbər'))}">
  ${c?`<div class="re425n"><span class="i">${ic(IC[c.ic]||IC.bell)}</span><div class="tx"><b>${E(c.ti)}</b><small>${E(c.tx)}</small><div class="ac"><button type="button" class="go" data-go="${c.go}">${E(c.cta)} →</button><button type="button" class="all" data-go="#bildiris">${E(t('Bütün xəbərlər'))}</button></div></div><button type="button" class="x" data-act="re425x" aria-label="${E(t('Bağla'))}">×</button></div>`:''}
- <div class="re425s">
+ ${(w||L||o||s)?`<div class="re425s">
   <button type="button" class="ch" data-go="#bildiris" aria-label="${E(t('Həftəlik hədəf'))}"><span class="i">${ic(IC.target)}</span><span><b>${paused?E(t('Fasilə həftəsi')):(w>=4?'✓ '+E(t('Hədəf tamam')):w+'/4')}</b><small>${E(t('Həftəlik hədəf'))}</small></span></button>
   <button type="button" class="ch" data-go="#bildiris" aria-label="${E(t('Hər 10 nahardan 1-i hədiyyə'))}"><span class="i">${ic(IC.gift)}</span><span><b>${L%10}/10</b><small>${E(t('Hədiyyə nahara'))}</small></span></button>
   ${o?`<button type="button" class="ch rp" data-act="re425again"><span class="i">${ic(IC.again)}</span><span><b>${E(t('Yenə sifariş et'))}</b><small>${E(String((o.items[0]||{}).n||''))}${o.items.length>1?' +'+(o.items.length-1):''}</small></span></button>`:''}
- </div></section>`;}
+ </div>`:''}</section>`;}
 A.re425x=()=>{const r=R();if(r.day)r.day.x=1;save();M.render&&M.render(true);};
 A.re425again=()=>{const o=lastOrder();if(!o)return;let n=0;o.items.forEach(i=>{try{if(i&&i.id){M.addCart(i.id,+i.q||1);n++;}}catch(e){}});save();
  M.toast&&M.toast(n?t('Son sifarişin səbətə əlavə olundu'):t('Bu yeməklər hazırda menyuda yoxdur'));if(n)(M.go||(h=>location.hash=h))('#nutrition-cart');};
@@ -154,7 +154,7 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});a
 
 const P='html body #view:not(#_a):not(#_b):not(#_c)';
 const st=document.createElement('style');st.textContent=`
-${P} .re425h{display:grid;gap:10px;margin:0 0 14px}
+${P} .re425h{display:grid;gap:10px;margin:0 0 14px}${P} .re425h:not(:has(*)){display:none}
 ${P} .re425n{position:relative;display:flex;gap:12px;padding:14px 40px 14px 14px;border:1.5px solid #173E32;border-radius:16px;background:#FFFFFF}
 ${P} .re425n .i,${P} .re425s .i,${P} .re425l .i{flex:none;width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#DCE6D7;color:#173E32}
 ${P} .re425n .tx{display:grid;gap:4px;min-width:0}${P} .re425n b{color:#173E32;font-size:var(--k-t-body)!important}${P} .re425n small{color:#5F685E;font-size:var(--k-t-caption)!important}
