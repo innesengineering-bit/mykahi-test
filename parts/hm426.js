@@ -86,7 +86,7 @@ function prio(){const L=states();const cs=L.map(x=>card(x.k)).filter(Boolean);co
  </section>`;}
 A&&(A.hm426pick=()=>{pickOpen=!pickOpen;draw(true);});
 
-function grid(compact){return `<div class="h426g${compact?' c':''}" role="list">${CARDS.map(c=>`<button type="button" role="listitem" class="h426c" data-go="${c.go}" data-h426="${c.k}" style="--h4b:${c.bg};--h4f:${c.fg}" aria-label="${E(t(c.ti))} — ${E(t(c.sub))}">${compact?`<span class="wm">${svg(IC[c.k],64)}</span><span class="ci">${svg(IC[c.k],22)}</span><span class="bd"><b>${E(t(c.ti))}</b><em>${E(t(c.tab))}${svg(IC.arrow,12)}</em></span>`:`<span class="tp">${svg(IC[c.k],34)}</span><span class="bd"><b>${E(t(c.ti))}</b><small>${E(t(c.sub))}</small><em>${E(t(c.tab))}${svg(IC.arrow,14)}</em></span>`}</button>`).join('')}</div>`;}
+function grid(compact){return `<div class="h426g${compact?' c':''}" role="list">${CARDS.map(c=>`<button type="button" role="listitem" class="h426c" data-go="${c.go}" data-h426="${c.k}" style="--h4b:${c.bg};--h4f:${c.fg}" aria-label="${E(t(c.ti))} — ${E(t(c.sub))}">${compact?`<span class="wm">${svg(IC[c.k],64)}</span><span class="ci">${svg(IC[c.k],22)}</span><span class="bd"><b>${(()=>{const x=t(c.ti);const i=x.indexOf(' ');return i>0?`<span>${E(x.slice(0,i))}</span><span>${E(x.slice(i+1))}</span>`:E(x);})()}</b><em class="cm230keep">${E(t(c.tab).toLocaleUpperCase('az'))}</em></span>`:`<span class="tp">${svg(IC[c.k],34)}</span><span class="bd"><b>${E(t(c.ti))}</b><small>${E(t(c.sub))}</small><em class="cm230keep">${E(t(c.tab).toLocaleUpperCase('az'))}${svg(IC.arrow,14)}</em></span>`}</button>`).join('')}</div>`;}
 function help(){return `<button type="button" class="h426a" data-act="hm426ai"><span class="i">${svg(IC.spark,24)}</span><span class="tx"><b>${E(t('Haradan başlayacağını bilmirsən?'))}</b><small>${E(t('AI Asistan sənə istiqamət göstərə bilər.'))}</small></span>${svg(IC.chev,20)}</button>
  <p class="h426k">${E(t('KAHI ilə əlaqə'))}: <a href="tel:+994502521040">${svg(IC.phone,14)} ${E(t('Zəng'))}</a> · <a href="https://wa.me/994502521040" target="_blank" rel="noopener">WhatsApp</a></p>`;}
 A&&(A.hm426ai=()=>{(M.go||(h=>location.hash=h))('#ai');setTimeout(()=>{const v=document.getElementById('view');if(!v)return;const b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.k2='ask';b.dataset.v=t('Haradan başlayım?');v.appendChild(b);b.click();b.remove();},700);});
@@ -138,13 +138,13 @@ ${P} .h426c .bd{display:grid;gap:4px;padding:12px 12px 12px}${P} .h426c b{color:
 ${P} .h426c small{color:#5F685E;font-size:var(--k-t-caption)!important;line-height:1.3;min-height:2.6em}
 ${P} .h426c em{text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;font-style:normal;font-weight:700;letter-spacing:.04em;color:var(--h4f);font-size:var(--k-t-micro)!important}
 ${P} .h426g.c{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-${P} .h426g.c .h426c{position:relative;display:flex;align-items:center;gap:10px;min-height:84px;padding:12px;border:0;background:var(--h4b)!important;overflow:hidden;transition:transform .15s}
+${P} .h426g.c .h426c{position:relative;display:flex;align-items:center;gap:12px;height:88px;min-height:88px;padding:12px;border:0;background:var(--h4b)!important;overflow:hidden;transition:transform .15s}
 ${P} .h426g.c .h426c:active{transform:scale(.97)}
-${P} .h426g.c .wm{position:absolute;right:-10px;bottom:-14px;color:var(--h4f);opacity:.12;pointer-events:none}
+${P} .h426g.c .wm{position:absolute;right:-10px;bottom:-14px;color:var(--h4f);opacity:.09;pointer-events:none}
 ${P} .h426g.c .ci{position:relative;flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#FFFFFF;color:var(--h4f);box-shadow:0 2px 6px rgba(23,62,50,.08)}
-${P} .h426g.c .bd{position:relative;display:grid;gap:4px;padding:0;min-width:0}
-${P} .h426g.c b{min-height:0;color:#242923;font-size:var(--k-t-caption)!important;font-weight:700;line-height:1.2}
-${P} .h426g.c em{justify-content:flex-start;gap:4px;margin:0;font-size:var(--k-t-micro)!important}
+${P} .h426g.c .bd{position:relative;flex:1;display:grid;gap:6px;padding:0;min-width:0}
+${P} .h426g.c b{display:grid;min-height:0;color:#242923;font-size:var(--k-t-caption)!important;font-weight:700;line-height:1.25}${P} .h426g.c b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+${P} .h426g.c em{justify-content:flex-start;gap:4px;margin:0;letter-spacing:.02em;white-space:nowrap;font-size:var(--k-t-micro)!important}
 ${P} .h426w{display:grid;gap:8px}
 ${P} .h426a{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;border:1px solid #EAE4D8;border-radius:20px;background:#FFFFFF!important;color:#242923!important;font:inherit;text-align:left;cursor:pointer}
 ${P} .h426a .i{display:flex;color:#173E32}${P} .h426a .tx{flex:1;display:grid;gap:2px}${P} .h426a b{color:#173E32;font-size:var(--k-t-body)!important}${P} .h426a small{color:#5F685E;font-size:var(--k-t-caption)!important}
