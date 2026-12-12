@@ -26,7 +26,7 @@ const MKCAT=/^#nutrition-mk-(menu|home|lunch|bakery|morning|chef)$/;
 /* ═════ 1 · Marşrut → tab */
 const NONE=/^#(profile(?!-orders|-doctor)|legal|auth|start|ai(?!-spec|-send)|notif|codes|std|corp|admin|invite|family)(\b|$|-)/;
 const PRO=/^#(alyans|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
-const PLAN=/^#(nutrition(-(plan|goal|body|limits|med|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)\b.*)?$|naharplan-aktiv|chx-plan|chx-plants|compass$|compass-week|sub-metrics)/;
+const PLAN=/^#(nutrition(-(plan|goal|body|limits|med|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)\b.*)?$|naharplan-aktiv|diary|chx-plan|chx-plants|compass$|compass-week|sub-metrics)/;
 const MENU=/^#(nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch|done)|kitchen|checkout|track|lunchbox|balans|naharplan|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders|order)/;
 function tabOf(h){h=(h||'#home').split('?')[0];if(NONE.test(h))return '';if(N253&&LSR.test(h))return 'ls';if(PLX.test(h))return 'plan';if(PRO.test(h))return 'pro';if(PLAN.test(h))return 'plan';if(MENU.test(h))return 'menu';return 'today';}
 const isRoot=h=>Object.values(ROOT).includes(h)||MKCAT.test(h);
@@ -111,7 +111,7 @@ const CAT=[
  ['plan','#nutrition-plan','Bu günün planı','Öyünlər, qeyd və sifariş','route',1],
  ['plan','#nutrition-goal','Planı dəyiş','Məqsəd, ölçülər, allergiyalar','list',1],
  ['plan','#nutrition-myplan','Fərdi planım','Həftəlik plan','list'],
- ['plan','#nutrition-stats','Göstəricilərim','Enerji, zülal, uyğunluq','info',1],
+ ['plan','#nutrition-stats','Göstəricilərim','Enerji, zülal, uyğunluq','info',1],['plan','#diary','Qida gündəliyi','Kalori, makro, barkod','info',1],
  ['plan','#compass-week','İrəliləyişim','Öz qeydlərinə görə nə dəyişdi','info'],
  ['plan','#nutrition-shop','Alış siyahısı','«Evdə hazırla» öyünləri üçün məhsullar','list',1],
  [LSG,'#chx-plan','Vərdiş planım','3 addımda: məqsəd, «əgər… onda…», xatırlatma','check'],
