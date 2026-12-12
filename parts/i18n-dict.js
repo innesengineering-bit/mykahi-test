@@ -5124,4 +5124,6 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ['KAHI-nin seçiminə qaytar','Вернуть выбор KAHI','Back to KAHI pick'],
 ['porsiyasında','— порция','— portion size'],
 ['Hamısı','Все','All'],
+['KAHI sənin üçün seçib. Bəyənirsənsə, heç nəyə toxunma.','KAHI подобрал для вас. Нравится — ничего не меняйте.','KAHI picked it for you. Like it? Leave it as is.'],
+['Nəyisə dəyişmək istəyirsən?','Хотите что-то изменить?','Want to change something?'],
 ];
