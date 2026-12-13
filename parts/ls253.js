@@ -6,6 +6,7 @@
 (function(){'use strict';
 const QS=(location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})();
 if(/[?&]s253=0\b/.test(QS))return;
+const S443=!/[?&]s443=0\b/.test(QS); /* V3.1.443 LF1: boş sayğac «0/3» yox (LT-19) */
 const M=window.MK;if(!M||!M.ROUTES||!M.cmp||!M.cmp.PROGS)return;
 const R=M.ROUTES,A=M.ACT,PR=M.cmp.PROGS;
 const t=s=>(M.t?M.t(s):s);
@@ -45,14 +46,14 @@ const MOODMSG={1:'Çətin günlər olur. 2 dəqiqəlik nəfəs məşqi kömək e
 function feat(){const id='bal7',p=PR[id],s=M.ST.progs[id];const img=(window.IMGD||{})['greek.webp']||'';
  let foot;if(!s)foot=`<button class="btn full ls260b" data-act="pstart" data-v="${id}">${t('Çağırışa qoşul')}</button>`;
  else if(s.completed)foot=`<span class="pill ok">${t('Tamamlandı — təbriklər!')}</span>`;
- else{const d=day(id);const n=((s.done||{})[d]||[]).length;foot=`<div class="ls260p"><span>${t('Gün')} ${d}/${p.days} · ${t('bu gün')} ${n}/${p.acts.length}</span><span class="ls253dots">${Array.from({length:p.days},(_,i)=>{const k=i+1,c=((s.done||{})[k]||[]).length;return `<i class="${k>d?'f':c>=p.acts.length?'y':c?'p':k===d?'n':'m'}"></i>`;}).join('')}</span></div><button class="btn full ls260b" data-go="#compass-program-${id}">${t('Bu günün addımları')}</button>`;}
+ else{const d=day(id);const n=((s.done||{})[d]||[]).length;foot=`<div class="ls260p"><span>${t('Gün')} ${d}/${p.days}${n||!S443?` · ${t('bu gün')} ${n}/${p.acts.length}`:''}</span><span class="ls253dots">${Array.from({length:p.days},(_,i)=>{const k=i+1,c=((s.done||{})[k]||[]).length;return `<i class="${k>d?'f':c>=p.acts.length?'y':c?'p':k===d?'n':'m'}"></i>`;}).join('')}</span></div><button class="btn full ls260b" data-go="#compass-program-${id}">${t('Bu günün addımları')}</button>`;}
  return `<article class="ls260">${img?`<img src="${img}" alt="" loading="lazy">`:''}<div class="in"><small>${t('7 günlük çağırış')}</small><b>${t(p.t)}</b><p>${t('Kiçik gündəlik seçimlərlə sağlam vərdiş yarat — heç bir qida qadağan deyil.')}</p>${foot}</div></article>`;}
 function vLS(){const l=LOG();const m=l.mood||0;const w=l.water||0,W=WATER();
  const tile=(go,icn,ti,val)=>`<button class="ls253t" data-go="${go}"><span class="ic">${sv(icn,20)}</span><b>${t(ti)}</b><small>${val}</small></button>`;
  const chCard=id=>{const p=PR[id],s=M.ST.progs[id];let st,cta;
   if(!s){st=`${p.days} ${t('gün')} · ${p.acts.length} ${t('kiçik addım')}`;cta=`<span class="ls253go">${t('Qoşul')} →</span>`;}
   else if(s.completed){st=t('Tamamlandı — təbriklər!');cta=`<span class="pill ok">${t('Tamamlandı')}</span>`;}
-  else{const d=day(id);const n=((s.done||{})[d]||[]).length;st=`${t('Gün')} ${d}/${p.days} · ${t('bu gün')} ${n}/${p.acts.length}`;
+  else{const d=day(id);const n=((s.done||{})[d]||[]).length;st=`${t('Gün')} ${d}/${p.days}${n||!S443?` · ${t('bu gün')} ${n}/${p.acts.length}`:''}`;
    const dots=Array.from({length:p.days},(_,i)=>{const k=i+1,c=((s.done||{})[k]||[]).length;return `<i class="${k>d?'f':c>=p.acts.length?'y':c?'p':k===d?'n':'m'}"></i>`;}).join('');
    cta=`<span class="ls253dots" aria-label="${E(t('Gün')+' '+d+'/'+p.days)}">${dots}</span>`;}
   return `<button class="ls253c" data-go="#compass-program-${id}"><span class="ic">${sv(p.ic,20)}</span><span class="t"><b>${t(p.t)}</b><small>${E(st)}</small></span>${cta}</button>`;};

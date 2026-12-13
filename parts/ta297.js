@@ -578,7 +578,9 @@ const RIT=[{img:'ls_mind.webp',ey:'Nəfəs',tt:'Nahardan sonra sakit nəfəs',mt
  {img:'ls_move.webp',ey:'Hərəkət',tt:'Yeməkdən sonra qısa gəzinti',mt:'Öz tempində · istədiyin qədər',go:'#compass-today'},
  {img:'ls_hero.webp',ey:'Axşam',tt:'Yuxudan əvvəl sakit axşam',mt:'Ekranı bir az tez söndür',go:'#compass-evening'}];
 const MOOD=[[1,'Kefsiz'],[2,'Normal'],[3,'Yaxşı'],[4,'Əla']];
-function vLs(){const k=M.TODAY(),lg=(S().log||{})[k]||{};const di=Math.floor(new Date(k+'T12:00').getTime()/864e5);const r=RIT[((di%RIT.length)+RIT.length)%RIT.length];
+function vLs(){const k=M.TODAY(),lg=(S().log||{})[k]||{};const di=Math.floor(new Date(k+'T12:00').getTime()/864e5);let r=RIT[((di%RIT.length)+RIT.length)%RIT.length];
+ /* V3.1.443 LF1 (B14, LT-07): yayda 11–18 açıq havada gəzinti təklifi yoxdur → qapalı yer + su (?s443=0) */
+ if(r.ey==='Hərəkət'&&M.LF443&&M.LF443.hot())r=Object.assign({},r,{tt:'Qapalı yerdə qısa dartınma',mt:'İsti saatlardır — gəzintini səhər tezdən və ya 20:00-dan sonra et; su yanında olsun'});
  const w=lg.water||0,wt=(S().profile&&S().profile.water)||8,stp=lg.steps||0;
  const rit=`<section class="ta7c ta7f">${IMG(r.img)?`<img class="ta7ph" src="${IMG(r.img)}" alt="">`:''}<div class="ta7in"><p class="ta7ey" style="color:#6B5689">${E(t('Günün ritualı'))} · ${E(t(r.ey))}</p><p class="ta7tt">${E(t(r.tt))}</p><p class="ta7mt">${E(t(r.mt))}</p><button class="ta7b" data-go="${r.go}">${E(t('Başla'))}</button></div></section>`;
  const mood=`<section class="ta7c"><p style="margin:0 0 10px;font-weight:600">${E(t('Bu gün özünü necə hiss edirsən?'))}</p><div class="ta7mood">${MOOD.map(([v,l])=>`<button data-act="ls253mood" data-v="${v}" aria-pressed="${lg.mood===v}">${E(t(l))}</button>`).join('')}</div><p class="ta7s" style="margin:8px 0 0">${E(t('Könüllüdür. Yalnız sənə görünür.'))}</p></section>`;
