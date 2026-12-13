@@ -29,7 +29,7 @@ const IC={
 const CARDS=[
  {k:'menu',go:'#nutrition-mk',ti:'Sağlam yemək seç',sub:'KAHI mətbəxi və abunəliklər',tab:'MENYU',bg:'#F6E6DA',fg:'#8C4222'},
  {k:'plan',go:'#nutrition-plan',ti:'Qidalanmanı planla',sub:'Sənə uyğun fərdi qidalanma planı',tab:'PLANIM',bg:'#E8F1E4',fg:'#4E6324'},
- {k:'care',go:'#care',ti:'Peşəkar dəstək al',sub:'Həkimlər, dietoloqlar və xidmətlər',tab:'MÜTƏXƏSSİSLƏR',bg:'#E7EEF6',fg:'#2C4F73'},
+ {k:'care',go:/[?&]s445=0\b/.test(QS)?'#care':'#mutexessis',ti:'Peşəkar dəstək al',sub:'Həkimlər, dietoloqlar və xidmətlər',tab:/[?&]s445=0\b/.test(QS)?'MÜTƏXƏSSİSLƏR':'SAĞLAMLIĞIM', /* V3.1.445 SG1 */bg:'#E7EEF6',fg:'#2C4F73'},
  {k:'ls',go:'#lifestyle',ti:'Sağlam vərdişlər qur',sub:'Hərəkət, yuxu və mental rifah',tab:'LIFESTYLE',bg:'#EEE8F4',fg:'#6B5689'}];
 
 /* ── Faktiki vəziyyət */

@@ -18,14 +18,16 @@ const H=()=>(location.hash||'#home').split('?')[0];
 const N276=!/[?&]s276=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})());
 const N253=!/[?&]s253=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})()); /* V3.1.253: Lifestyle 5-ci tab */
 const ROOT=N253?{today:'#home',menu:'#nutrition-mk',plan:'#nutrition-plan',pro:'#care',ls:'#lifestyle'}:{today:'#home',menu:'#nutrition-mk',plan:'#nutrition-plan',pro:'#care'};
-const TABN={today:N253?'Əsas':'Bu gün',menu:'Menyu',plan:'Planım',pro:'Mütəxəssislər',ls:'Lifestyle'};
+const S445=!/[?&]s445=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})()); /* V3.1.445 SG1: 5-ci tab «Sağlamlığım», köhnə kök → #mutexessis */
+const MX=S445?'#mutexessis':'#care';
+const TABN={today:N253?'Əsas':'Bu gün',menu:'Menyu',plan:'Planım',pro:S445?'Sağlamlığım':'Mütəxəssislər',ls:'Lifestyle'};
 const PLX=/[?&]s255=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})())?/^$/:/^#abune-(gofitt|mom360|mutexessis)/; /* V3.1.255: fərdi proqramlar Planım tabında */
 const LSR=/^#(lifestyle|steps|chx(?!-plan)|compass-(today|breath|rhythm|evening|programs?|lifestyle)|wellness)(\b|-|$)/;
 const MKCAT=/^#nutrition-mk-(menu|home|lunch|bakery|morning|chef)$/;
 
 /* ═════ 1 · Marşrut → tab */
 const NONE=/^#(profile(?!-orders|-doctor)|legal|auth|start|ai(?!-spec|-send)|notif|codes|std|corp|admin|invite|family)(\b|$|-)/;
-const PRO=/^#(alyans|saglamliq|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
+const PRO=/^#(alyans|saglamliq|mutexessis|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
 const PLAN=/^#(nutrition(-(plan|goal|body|limits|med|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)\b.*)?$|naharplan-aktiv|diary|mom360|chx-plan|chx-plants|compass$|compass-week|sub-metrics)/;
 const MENU=/^#(nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch|done)|kitchen|checkout|track|lunchbox|balans|naharplan|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders|order)/;
 function tabOf(h){h=(h||'#home').split('?')[0];if(NONE.test(h))return '';if(N253&&LSR.test(h))return 'ls';if(PLX.test(h))return 'plan';if(PRO.test(h))return 'pro';if(PLAN.test(h))return 'plan';if(MENU.test(h))return 'menu';return 'today';}
@@ -44,11 +46,11 @@ function redir(h){
  if(/^#challenges\b/.test(h))return '#chx';
  if(h==='#nd-send')return '#care-lab';
  if(/^#nd(-|$)/.test(h))return '#profile-doctor';
- if(/^#ai-spec$/.test(h))return '#care'; /* V3.1.313 (sahib 2026-12-07): mütəxəssisin AI asistanı (#ai-spec-<id>) müştəriyə açıqdır; ümumi siyahı yox */
+ if(/^#ai-spec$/.test(h))return MX; /* V3.1.313 (sahib 2026-12-07): mütəxəssisin AI asistanı (#ai-spec-<id>) müştəriyə açıqdır; ümumi siyahı yox */
  const as=h.match(/^#ai-send-([a-z]+)/);if(as)return '#experts-'+as[1];
  if(/^#ai-m-/.test(h))return '#ai-map';
  if(/^#(events|academy)(-|$)/.test(h))return '#home'; /* V3.1.422: KAHI Shop müştəriyə açıq (MENYU Alətlər) */
- if(/^#alliance(-|$)/.test(h))return '#care';
+ if(/^#alliance(-|$)/.test(h))return MX;
  if(h==='#compass-today')return '#home'; /* U15: «Sağlamlığım» gündəlik qeydi — müştəri tablarında yoxdur */
  if(h==='#compass-programs')return '#chx';
  if(h==='#compass-table')return '#nutrition-plan';
@@ -115,6 +117,7 @@ const CAT=[
  ['plan','#compass-week','İrəliləyişim','Öz qeydlərinə görə nə dəyişdi','info'],
  ['plan','#nutrition-shop','Alış siyahısı','«Evdə hazırla» öyünləri üçün məhsullar','list',1],
  [LSG,'#chx-plan','Vərdiş planım','3 addımda: məqsəd, «əgər… onda…», xatırlatma','check'],
+ ...(S445?[['pro','#saglamliq','Sağlamlıq qovluğum','Analizlər, həkim rəyləri, növbəti addım — yalnız bu telefonda','lock',1],['pro','#mutexessis','Mütəxəssis dəstəyi','Görüşlər və tövsiyələr','team',1]]:[]),
  ['pro','#experts','Mütəxəssis tap','Həkim-dietoloq, qastroenteroloq — vaxt seç','team',1],
  ['pro','#care-inbox','Görüşlərim','Görüş, analiz və check-up sorğuların','clock',1],
  ['pro','#care-lab','Analizlər','Laboratoriya · hazırlıq qaydası ilə','drop',1],
@@ -127,7 +130,7 @@ const CAT=[
  ['','#legal','Hüquqi və məxfilik','Razılıqlar, məlumatımı yüklə və ya sil','lock',1],
  ['','#std','KAHI qida standartı','Tərkib, allergen, çarpaz təmas','info'],
  ['','#ai','AI Asistan','Maketdə hazır cavablar','info']];
-const GRP=[['today',TABN.today],['menu','Menyu'],['plan','Planım'],...(N253?[['ls','Lifestyle']]:[]),['pro','Mütəxəssislər'],['','Hesab']];
+const GRP=[['today',TABN.today],['menu','Menyu'],['plan','Planım'],...(N253?[['ls','Lifestyle']]:[]),['pro',TABN.pro],['','Hesab']];
 const rootOf=h=>(h||'').replace(/^#/,'').split('-')[0];
 const works=h=>!redir(h)&&typeof R[rootOf(h)]==='function';
 const cat=()=>CAT.filter(c=>works(c[1]));
@@ -154,7 +157,7 @@ function mapHTML(){const L=kcat();
 const TOUR=[['today',TABN.today,'Hər gün buradan başla: bu günün planı, günün qeydləri və bir növbəti addım.'],
  ['menu','Menyu','KAHI yeməkləri kalori, zülal və allergen məlumatı ilə. Səbət, sifarişlərin və abunə də buradadır.'],
  ['plan','Planım','Məqsədinə görə bu günün planı. Planı dəyiş, göstəricilərinə və alış siyahısına bax.'],
- ['pro','Mütəxəssislər','Həkim-dietoloq tap, analiz ver, görüşlərini izlə. Həkimin kod veribsə — «Həkim kodum var».'],
+ S445?['pro','Sağlamlığım','Analizlərin və həkim rəyləri bir qovluqda, mütəxəssis dəstəyi və görüşlərin. Həkimin kod veribsə — «Həkim kodum var».']:['pro','Mütəxəssislər','Həkim-dietoloq tap, analiz ver, görüşlərini izlə. Həkimin kod veribsə — «Həkim kodum var».'],
  ['','Profil və AI Asistan','Yuxarı sağdakı profil: ölçülər, seçimlər, ünvanlar, hüquqi. AI Asistan maketdə hazır cavablarla işləyir.']];
 function tourHTML(n){n=Math.min(Math.max(parseInt(n,10)||1,1),TOUR.length);const s=TOUR[n-1];const L=cat().filter(c=>c[0]===s[0]).slice(0,4);const go=s[0]?ROOT[s[0]]:'#profile';
  return `<header><p class="ey">${t('Tətbiq turu')} · ${n} / ${TOUR.length}</p><h1 class="h1">${t(s[1])}</h1><p class="lead">${t(s[2])}</p></header>
@@ -183,7 +186,7 @@ function fixBack(v,h){const bks=[...v.querySelectorAll(':scope > button.back, :s
  if(!bk){v.insertAdjacentHTML('afterbegin',`<button class="back f1b" data-go="#home">${sv('back',18)} </button>`);bk=v.querySelector(':scope > button.back');}
  if(bk.dataset.act&&!bk.dataset.go)return;
  const own=bk.dataset.f1own||bk.dataset.go;bk.dataset.f1own=own;
- const to=backOf(h,own)||ROOT[tabOf(h)]||'#home';const lb=label(to);
+ const to=backOf(h,S445&&own==='#care'&&tabOf(h)==='pro'&&!/^#(saglamliq|mutexessis)/.test(h)?'#mutexessis':own)||ROOT[tabOf(h)]||'#home'; /* V3.1.445: mütəxəssis ekranlarının öz valideyni #mutexessis */const lb=label(to);
  bk.classList.remove('f1h');bks.forEach(b=>{if(b!==bk)b.classList.add('f1h');});
  if(bk.dataset.go!==to)bk.dataset.go=to;
  const tn=[...bk.childNodes].filter(n=>n.nodeType===3);const cur=tn.map(n=>n.nodeValue).join('').trim();
@@ -209,7 +212,7 @@ function care(v,h){
    if(at)at.insertAdjacentHTML('afterend',ca);}
   v.querySelectorAll('.ti4soon').forEach(hideEl);}
  if(h==='#experts')v.querySelectorAll('section.e3cat').forEach(s=>{if(/Məşqçi/.test((s.querySelector('.h2')||{}).textContent||''))hideEl(s);});
- if(/^#(care|experts|home|tools)/.test(h)){
+ if(/^#(care|mutexessis|experts|home|tools)/.test(h)){
   v.querySelectorAll('[data-go="#care-inbox"]').forEach(el=>{if(/Bütün müraciətlərim/.test(el.textContent))hideEl(el);});
   txt(v,/Müraciət/,n=>{n.nodeValue=n.nodeValue.replace(/^(\s*)Müraciətlərim(\s*)$/,'$1'+t('Görüşlərim')+'$2').replace(/Müraciətlərə bax/,t('Görüşlərimə bax'));});
   if(h==='#care-inbox'){v.querySelectorAll('[data-go="#care-inbox"]').forEach(hideEl);txt(v,/^\s*Görüşlərim\s*$/,n=>{if(!n.parentElement.closest('header'))n.nodeValue=t('Həkim görüşləri');});}}

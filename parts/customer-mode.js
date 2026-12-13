@@ -23,6 +23,7 @@
 const M=window.MK;if(!M)return;
 const {t,E,sv}=M;const R=M.ROUTES,A=M.ACT;const S=()=>M.ST;
 const qs=()=>{let s=location.search||'';try{if(window.parent&&window.parent!==window)s+='&'+(window.parent.location.search||'').replace(/^\?/,'');}catch(e){}return s;};
+const S445=!/[?&]s445=0\b/.test(qs()); /* V3.1.445 SG1: 5-ci tab «Sağlamlığım» (sg445.js); ?s445=0 köhnə «Mütəxəssis» */
 const OFF=/[?&]s230=0\b/.test(qs());
 const N231=!/[?&]s231=0\b/.test(qs()); /* V3.1.231 (cm-care.js ilə birlikdə) — ?s231=0 bu fayldakı 231 dəyişikliklərini də söndürür */
 const VER=N231?(/[?&]s246=0\b/.test(qs())?'3.1.245':(/[?&]s248=0\b/.test(qs())?'3.1.247':'3.1.250')):'3.1.231';
@@ -92,7 +93,7 @@ const ICO={list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 
  truck:'<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/>',
  lotus:'<path d="M12 19c-3.5 0-7-2-8.5-5 2.5-.5 5 .3 6.5 2"/><path d="M12 19c3.5 0 7-2 8.5-5-2.5-.5-5 .3-6.5 2"/><path d="M12 19c-2.2-2-3-4.5-3-7 0-2.5 1.2-4.8 3-6.5 1.8 1.7 3 4 3 6.5 0 2.5-.8 5-3 7Z"/>',
  leaf:'<path d="M5 19c0-8 6-13 14-14 0 8-5 14-13 14Z"/><path d="M5 19 13 11"/>',team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.4 3-5 6-5s5.2 1.6 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 15c2.6 0 4.3 1.4 5 4"/>',
- home:'<path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"/>',bowl:'<path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"/>'};
+ home:'<path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"/>',hpulse:'<path d="M12 20.5s-8-4.9-8-11a4.3 4.3 0 0 1 8-2.3 4.3 4.3 0 0 1 8 2.3c0 6.1-8 11-8 11Z"/><path d="M4.5 12.5H8l1.6-3 2.6 5.5 1.6-2.5h5.7"/>',bowl:'<path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"/>'};
 const ic=(k,s)=>`<svg viewBox="0 0 24 24" width="${s||20}" height="${s||20}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||''}</svg>`;
 
 /* ═════ K-01 · Route qoruması (sahib/peşəkar/B2B ekranları) — route çağırılmadan əvvəl, toast yoxdur */
@@ -240,16 +241,16 @@ if(R.care){const oCa=R.care;R.care=function(b){const r=oCa.apply(this,arguments)
 const FLOW=/^#nutrition-(goal|body|limits|med|result)\b/;
 window.addEventListener('hashchange',()=>{setR();const N=M.NAV52;if(!N||!Array.isArray(N.st))return;const h=H();
  if(h==='#nutrition-plan'||h==='#nutrition'){const st=N.st.filter((x,i)=>i===N.st.length-1||!FLOW.test(x));if(st.length<2&&st[0]!=='#home')st.unshift('#home');N.st=st;}
- if(N.ttl){N.ttl['#home']=t(N253?'Əsas':'Bu gün');if(N253)N.ttl['#lifestyle']=t('Lifestyle');N.ttl['#nutrition-plan']=t('Planım');N.ttl['#care']=t('Mütəxəssislər');}try{sessionStorage.setItem('mk_nav52',JSON.stringify({st:N.st.slice(-40),ttl:N.ttl,tabLast:N.tabLast,tab:N.tab}));}catch(e){}});
+ if(N.ttl){N.ttl['#home']=t(N253?'Əsas':'Bu gün');if(N253)N.ttl['#lifestyle']=t('Lifestyle');N.ttl['#nutrition-plan']=t('Planım');N.ttl['#care']=t(S445?'Sağlamlığım':'Mütəxəssislər');}try{sessionStorage.setItem('mk_nav52',JSON.stringify({st:N.st.slice(-40),ttl:N.ttl,tabLast:N.tabLast,tab:N.tab}));}catch(e){}});
 
 /* ═════ Naviqasiya: 4 tab (K-04, K-08, K-11) — V3.1.173 tab dəsti əvəz olunur (v173t sinfi saxlanır ki, o qat təkrar çəkməsin) */
-const PRO=/^#(alyans|care|alliance|experts|nd|ai-spec|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|nutrition-med)/;
+const PRO=/^#(alyans|mutexessis|care|alliance|experts|nd|ai-spec|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|nutrition-med)/;
 const PLANR=/^#(nutrition(-(plan|goal|body|limits|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)[^]*)?$|chx-plan)/;
 const MENUR=/^#(nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch)|kitchen|checkout|track|lunchbox|balans|naharplan|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders)/;
 const N253=!/[?&]s253=0\b/.test(qs()); /* V3.1.253: 5 tab — MENYU · PLANIM · ƏSAS (mərkəz) · Mütəxəssis · Lifestyle */
 const N265=!/[?&]s265=0\b/.test(qs()); /* V3.1.265 (sahib 2026-12-05): ƏSAS · MENYU · PLANIM · Lifestyle · Mütəxəssis — ƏSAS solda; ?s265=0 = ƏSAS ortada */
-const TABS=N253?(N265?[['today','Əsas','home','#home'],['menu','Menyu','bowl','#nutrition-mk'],['plan','Planım','list','#nutrition-plan'],['ls','Lifestyle','lotus','#lifestyle'],['pro','Mütəxəssis','team','#care']]:[['menu','Menyu','bowl','#nutrition-mk'],['plan','Planım','list','#nutrition-plan'],['today','Əsas','home','#home'],['pro','Mütəxəssis','team','#care'],['ls','Lifestyle','lotus','#lifestyle']]):[['today','Bu gün','home','#home'],['menu','Menyu','bowl','#nutrition-mk'],['plan','Planım','list','#nutrition-plan'],['pro','Mütəxəssislər','team','#care']];
-const TABA={pro:'Mütəxəssislər'};
+const TABS=N253?(N265?[['today','Əsas','home','#home'],['menu','Menyu','bowl','#nutrition-mk'],['plan','Planım','list','#nutrition-plan'],['ls','Lifestyle','lotus','#lifestyle'],['pro',S445?'Sağlamlığım':'Mütəxəssis',S445?'hpulse':'team','#care']]:[['menu','Menyu','bowl','#nutrition-mk'],['plan','Planım','list','#nutrition-plan'],['today','Əsas','home','#home'],['pro','Mütəxəssis','team','#care'],['ls','Lifestyle','lotus','#lifestyle']]):[['today','Bu gün','home','#home'],['menu','Menyu','bowl','#nutrition-mk'],['plan','Planım','list','#nutrition-plan'],['pro','Mütəxəssislər','team','#care']];
+const TABA={pro:S445?'Sağlamlığım':'Mütəxəssislər'};
 const tabOf=h=>{if(/^#profile($|-(?!orders))/.test(h)||/^#(legal|auth|start)/.test(h))return '';if(N231&&/^#compass-week/.test(h))return 'plan'; /* F12: İrəliləyiş Planım-dan açılır */if(PRO.test(h))return 'pro';if(/^#naharplan-aktiv/.test(h))return 'plan';if(MENUR.test(h))return 'menu';if(PLANR.test(h))return 'plan';return 'today';};
 /* V3.1.250 (audit TX-01): f1-nav.js (V3.1.240) da aktiv tabı təyin edir; iki fərqli hesab bir-birini əvəz edirdi → sonsuz dövrə (#notif, #ai, #compass…). Varsa onun hesabı əsasdır */
 const tabCur=()=>{try{if(!/[?&]s250=0\b/.test(location.search+(()=>{try{return parent.location.search||''}catch(e){return ''}})())&&M.F1&&M.F1.tabOf&&!/[?&]s240=0\b/.test(location.search))return M.F1.tabOf(H());}catch(e){}return tabOf(H());};
@@ -344,7 +345,7 @@ const REPL=[
  [/Dequstasiya/g,'Dadma günü'],[/dequstasiya/g,'dadma günü'],
  [/Götürmə · 28 May\b(?! filialı)/g,'Götürmə · '+BR],[/KAHI · 28 May\b/g,BR],
  [/Planım 3 addımda/g,'Vərdiş planım 3 addımda'],
- [/^(\s*)Sağlamlığım(\s*)$/,'$1Mütəxəssislər$2'],[/^(?:SAĞLAMLIĞIM|MÜTƏXƏSSİSLƏR)$/,'Mütəxəssislər'],
+ ...(S445?[[/^MÜTƏXƏSSİSLƏR$/,'Mütəxəssislər']]:[[/^(\s*)Sağlamlığım(\s*)$/,'$1Mütəxəssislər$2'],[/^(?:SAĞLAMLIĞIM|MÜTƏXƏSSİSLƏR)$/,'Mütəxəssislər']]),
  [/ · maket\b/g,''],[/\s*\(maket\)/g,''],[/\bPreview sifarişi\b/g,'sifariş'],[/\bPreview sifarişləri\b/g,'sifarişlər'],
  [/\+994\s*\+?\s*994\s*(?=(?:\d\s*){9}(?!\d))/g,'+994 '],
  /* F2 (V3.1.239, A5-09, A1-03): daxili qeydlər müştəriyə yox; BİR dürüst sətir qalır — «Maket — sifariş mətbəxə göndərilmir, ödəniş alınmır» */
@@ -446,7 +447,7 @@ function screen(v){const h=H();
     if(gh)d.appendChild(gh);parts.forEach(x=>d.appendChild(x));const kc=day.querySelector('.kc313');if(kc)kc.before(d);else day.appendChild(d);}}}
  /* geri düymələrində «Sağlamlığım» → «Mütəxəssislər», «Salam» → «Bu gün» */
  v.querySelectorAll('button.back').forEach(b=>{const tn=[...b.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(!tn)return;const l=tn.nodeValue.trim();
-  if(l==='Sağlamlığım'&&b.dataset.go==='#care')tn.nodeValue=' '+t('Mütəxəssislər');else if(l==='Salam'||l==='Əsas'&&b.dataset.go==='#home')tn.nodeValue=' '+t('Bu gün');});
+  if(l==='Sağlamlığım'&&b.dataset.go==='#care'&&!S445)tn.nodeValue=' '+t('Mütəxəssislər');else if(l==='Salam'||l==='Əsas'&&b.dataset.go==='#home')tn.nodeValue=' '+t('Bu gün');});
  /* tab kökü tabdan açılıbsa — geri düyməsi yox */
  if(['#nutrition-mk','#nutrition-plan','#care'].includes(h)){const N=M.NAV52;const bk=v.querySelector(':scope > button.back');if(bk&&N&&Array.isArray(N.st)&&N.st.length<=1)hideEl(bk);}
  /* K-14: yemək səhifəsində miqdar göstəricisi seçimi göstərir (səbət sayı yox) */

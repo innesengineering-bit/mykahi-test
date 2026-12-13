@@ -24,7 +24,7 @@ const save=()=>{ss.set('nv290s',S.slice(-50));ss.set('nv290d',D);};
 let goingBack=0,repl=false,pass=false,lastAct=null;let INIT={},INITH='';
 const ini=()=>{if(INITH!==R()){INIT={};INITH=R();}return INIT;};
 const oRS=history.replaceState.bind(history);history.replaceState=function(st,ti,url){try{const nh=url!=null?String(new URL(url,location.href).hash).split('?')[0]:'';if(nh&&nh!==R()){repl=true;setTimeout(()=>{repl=false;},300);}}catch(e){}return oRS.apply(history,arguments);};
-const TABN={'#home':'Əsas','#nutrition-mk':'Menyu','#nutrition-kitchen':'Menyu','#nutrition-plan':'Planım','#lifestyle':'Lifestyle','#care':'Mütəxəssis'};
+const TABN={'#home':'Əsas','#nutrition-mk':'Menyu','#nutrition-kitchen':'Menyu','#nutrition-plan':'Planım','#lifestyle':'Lifestyle','#care':/[?&]s445=0\b/.test(QS)?'Mütəxəssis':'Sağlamlığım'}; /* V3.1.445 SG1 */
 const title=()=>{const r=R();if(TABN[r])return t(TABN[r]);const h=document.querySelector('#view h1');return h?h.textContent.trim().replace(/\s+/g,' ').slice(0,40):'';};
 const WIZ331=/^#(abune-[a-z0-9-]+|sub-(start|nahar|delivery|pay|korp)|nutrition-cart|nutrition-checkout|checkout)$/;
 function onHash(){const h=R();

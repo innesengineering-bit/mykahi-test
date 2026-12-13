@@ -960,7 +960,7 @@ function ret236(h){const u=ui();const m=u.s236ret;if(typeof m!=="number")return;
  delete u.s236ret;save();const n=cur235-m;if(n>=1&&n<=8){try{history.go(-n);}catch(e){}}}
 M.S235NAV={dead:dead235,cur:()=>cur235,v:236};
 /* ekranın öz «geri» düyməsi bitmiş axın ekranına (boş səbət, ödəniş, qurulum addımı) aparırsa → tabın kökü */
-const ROOTN235={'#home':'Əsas','#nutrition-mk':'Menyu','#nutrition-plan':'Planım','#care':'Mütəxəssislər'};
+const ROOTN235={'#home':'Əsas','#nutrition-mk':'Menyu','#nutrition-plan':'Planım','#care':/[?&]s445=0\b/.test(qs())?'Mütəxəssislər':'Sağlamlığım'}; /* V3.1.445 SG1 */
 function backFix235(v){const bk=v.querySelector(':scope > button.back[data-go]');if(!bk)return;const g=bk.dataset.go;if(!g||g==='#nutrition-done'&&!ordered235()||!dead235(g,''))return;if(g==='#nutrition-result'&&ui().cm233ret==='#nutrition-result'&&FLOW235.test(H()))return; /* V3.1.236 (R6-P6-02): «Dəyiş» redaktəsində «Xülasə» geri düyməsi */
  const r=tabRoot235();if(r===H())return;bk.dataset.go=r;const sv0=bk.querySelector('svg');bk.textContent=' '+t(ROOTN235[r]||'Geri');if(sv0)bk.prepend(sv0);}
 

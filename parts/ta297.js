@@ -991,7 +991,7 @@ html[data-k327dl] #view section.card small.muted{font-size:.75rem!important;line
 let tq=0;const tsch=()=>{if(!tq)tq=setTimeout(()=>{tq=0;tidy();cmp();tabBg();cartQ();noDay327();back327();dl327();},40);};
 const vv=document.getElementById('view');if(vv&&window.MutationObserver)new MutationObserver(tsch).observe(vv,{childList:true,subtree:true});
 window.addEventListener('hashchange',()=>{setTimeout(tidy,200);try{dl327();}catch(e){}});
-M.TA297={tidy,vHome,vMenu,vPlan,vLs,vCare};
+M.TA297={tidy,vHome,vMenu,vPlan,vLs,vCare,RG}; /* RG: V3.1.445 sg445.js başlığı */
 /* V3.1.327 (sahib: «plan düzəldərkən bu səhifə ortada qalır, artıqdır»): «KAHI-dan sifariş edirəm» seçilibsə və abunə yoxdursa,
    plan hazır olan kimi PLANIM ara səhifəsi yerinə birbaşa abunə axınına (#sub-start) keçir. ?s325=0 köhnə */
 setTimeout(()=>{const oF=A.finish;if(!oF||oF.__k327)return;A.finish=function(){const had=hasPlan();const r=oF.apply(this,arguments);

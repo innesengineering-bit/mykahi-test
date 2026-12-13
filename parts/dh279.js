@@ -29,10 +29,11 @@ html body #view:not(#_a):not(#_b):not(#_c):not(#_d) .chip.al38n[aria-pressed="tr
 document.head.appendChild(st);
 /* V3.1.281 — köhnə tab adları bütün daxili ekranlarda: düymə yazısı tam «Bu gün» → «Əsas»; «Sağlamlığım» → «Lifestyle» (5 tab quruluşu; ?s253=0-da toxunulmur) */
 const M=window.MK;const t=x=>(M&&M.t?M.t(x):x);
+const S445=!/[?&]s445=0\b/.test(QS);
 if(!/[?&]s253=0\b/.test(QS)){
  const fix=()=>{const v=document.getElementById('view');if(!v)return;const bg=[...new Set(['Bu gün',t('Bu gün')])],ss=[...new Set(['Sağlamlığım',t('Sağlamlığım')])];const es=t('Əsas'),ls=t('Lifestyle');const al=[...new Set(['Sağlamlıq Alyansı',t('Sağlamlıq Alyansı')])],kp=t('KAHI tərəfdaşları');
   v.querySelectorAll('button,a').forEach(b=>{[...b.childNodes].forEach(n=>{if(n.nodeType===3&&bg.includes(n.nodeValue.trim())&&(b.classList.contains('back')||b.dataset.go==='#home'))n.nodeValue=n.nodeValue.replace(n.nodeValue.trim(),es);});});
-  const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){let x=n.nodeValue;if(!x||x.length>400)continue;let y=x;/* V3.1.314: AZ mənbəyə AZ ad, tərcüməyə tərcümə — cümlə bütöv qalsın ki, i18n tam sətri tapsın */const P2=[['Sağlamlığım','Lifestyle'],[t('Sağlamlığım'),ls],['Sağlamlıq Alyansı','KAHI tərəfdaşları'],[t('Sağlamlıq Alyansı'),kp]];P2.forEach(([f,to])=>{if(f&&y.indexOf(f)>=0)y=y.split(f).join(to);});if(y!==x)n.nodeValue=y;}};
+  const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){let x=n.nodeValue;if(!x||x.length>400)continue;if(S445&&n.parentElement&&n.parentElement.closest('[data-sg445],button[data-go="#care"]'))continue; /* V3.1.445 SG1: «Sağlamlığım» = 5-ci tab */let y=x;/* V3.1.314: AZ mənbəyə AZ ad, tərcüməyə tərcümə — cümlə bütöv qalsın ki, i18n tam sətri tapsın */const P2=[['Sağlamlığım','Lifestyle'],[t('Sağlamlığım'),ls],['Sağlamlıq Alyansı','KAHI tərəfdaşları'],[t('Sağlamlıq Alyansı'),kp]];P2.forEach(([f,to])=>{if(f&&y.indexOf(f)>=0)y=y.split(f).join(to);});if(y!==x)n.nodeValue=y;}};
  let q=0;const sch=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;fix();});};
  const go=()=>{const v=document.getElementById('view');if(!v)return setTimeout(go,200);new MutationObserver(sch).observe(v,{childList:true,subtree:true,characterData:false});sch();};go();}
 })();
