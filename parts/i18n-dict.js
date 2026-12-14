@@ -6327,4 +6327,6 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Profilaktik sağlamlıq", "Профилактика здоровья", "Preventive health"],
 ["Növbəti addımlarıma bax", "Открыть мои следующие шаги", "View my next steps"],
 ["Həkiminin tövsiyələri, növbəti müayinələr və görüşlərin.", "Рекомендации врача, следующие обследования и приёмы.", "Your doctor's advice, upcoming check-ups and visits."],
+["Müayinələr və tövsiyələr", "Обследования и рекомендации", "Check-ups and advice"],
+["Bu qovluq sənə nə verir?", "Что даёт эта папка?", "What this folder gives you"],
 ];
