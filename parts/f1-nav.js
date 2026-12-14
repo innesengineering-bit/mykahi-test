@@ -28,9 +28,10 @@ const MKCAT=/^#nutrition-mk-(menu|home|lunch|bakery|morning|chef)$/;
 /* ═════ 1 · Marşrut → tab */
 const NONE=/^#(profile(?!-orders|-doctor)|legal|auth|start|ai(?!-spec|-send)|notif|codes|std|corp|admin|invite|family)(\b|$|-)/;
 const PRO=/^#(alyans|saglamliq|mutexessis|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
+const PRO460=/[?&]s460=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})())?null:/^#compass-xch/; /* V3.1.460 LS6: mütəxəssis çağırışları (#compass-xch-*) Sağlamlığım tabında — mütəxəssis proqramları (#compass-hp-*) kimi */
 const PLAN=/^#(nutrition(-(plan|goal|body|limits|med|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)\b.*)?$|naharplan-aktiv|diary|mom360|chx-plan|chx-plants|compass$|compass-week|sub-metrics)/;
 const MENU=/^#(nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch|done)|kitchen|checkout|track|lunchbox|balans|naharplan|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders|order)/;
-function tabOf(h){h=(h||'#home').split('?')[0];if(NONE.test(h))return '';if(N253&&LSR.test(h))return 'ls';if(PLX.test(h))return 'plan';if(PRO.test(h))return 'pro';if(PLAN.test(h))return 'plan';if(MENU.test(h))return 'menu';return 'today';}
+function tabOf(h){h=(h||'#home').split('?')[0];if(NONE.test(h))return '';if(N253&&LSR.test(h))return 'ls';if(PLX.test(h))return 'plan';if(PRO.test(h)||(PRO460&&PRO460.test(h)))return 'pro';if(PLAN.test(h))return 'plan';if(MENU.test(h))return 'menu';return 'today';}
 const isRoot=h=>Object.values(ROOT).includes(h)||MKCAT.test(h);
 
 /* ═════ 3 · İA: müştəri üçün yönləndirmə (sahib rejimində yox). Yeni tarixçə qeydi yaranmır (replaceState). */
