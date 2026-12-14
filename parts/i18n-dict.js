@@ -6515,4 +6515,7 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Addım hədəfin və ya 30 dəqiqə aktiv hərəkət", "Твоя цель по шагам или 30 минут активного движения", "Your step goal or 30 minutes of active movement"],
 ["Qiymət, tərəfdaş və tarixlər tezliklə açıqlanacaq. Çağırış diaqnoz qoymur; tibbi qərar həkimdədir.", "Цена, партнёр и даты будут объявлены скоро. Челлендж не ставит диагноз; медицинское решение — за врачом.", "Price, partner and dates will be announced soon. The challenge does not diagnose; medical decisions are your doctor's."],
 ["Proqram müalicəni əvəz etmir. Qiymət və paket tezliklə açıqlanacaq.", "Программа не заменяет лечение. Цена и пакет будут объявлены скоро.", "The program does not replace treatment. Price and package will be announced soon."],
+["Bu günə nahar sifarişi", "Заказ обеда на сегодня до", "Order today's lunch by"],
+["Bu gün bağlıyıq · növbəti iş gününə sifariş et", "Сегодня мы закрыты · закажите на следующий рабочий день", "We're closed today · order for the next working day"],
+["Bu gün üçün gecdir · sabaha sifariş et", "На сегодня поздно · закажите на завтра", "Too late for today · order for tomorrow"],
 ];
