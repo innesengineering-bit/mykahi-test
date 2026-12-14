@@ -627,7 +627,7 @@ const S=[
  related:['care','profile'],
  keywords:['sağlamlıq qovluğum','sağlamlıq qovluğu','analizlərimi saxla','analiz vərəqi','həkim rəyini saxla','həkim görüşünə hazırlıq','həkimin növbəti addımı','медицинская папка','мои анализы','health folder','my lab results']},
 {id:'saglamliq-gosterici',name:'Göstəricilərim',route:'#saglamliq-gosterici',tab:'pro',status:'works',
- purpose:'Ölçülər bir yerdə, hər rəqəmin mənbəyi ilə (V3.1.448): Bədən ölçüləri — çəki, boy (profil), bədən tərkibi (InBody/Tanita hesabatı), çəki dəyişikliyi; Bu gün — addımlar (Lifestyle), qəbul edilən enerji (Qida gündəliyi), sərf edilən aktiv enerji (yalnız cihaz ölçəndə). Qəbul edilən və sərf edilən enerji ayrıdır; məlumat yoxdursa «Məlumat yoxdur». myKAHI öz normal/anormal qiymətini vermir.',
+ purpose:'Ölçülər bir yerdə, hər rəqəmin mənbəyi ilə (V3.1.450: 4 kateqoriya — Bədən ölçüləri · Fiziki aktivlik · Qidalanma · Yuxu və rifah; hər kartda dəyər, mənbə, tarix, 7 gün ortası; yuxu/əhval/su/stress Lifestyle qeydlərindən) (V3.1.448): Bədən ölçüləri — çəki, boy (profil), bədən tərkibi (InBody/Tanita hesabatı), çəki dəyişikliyi; Bu gün — addımlar (Lifestyle), qəbul edilən enerji (Qida gündəliyi), sərf edilən aktiv enerji (yalnız cihaz ölçəndə). Qəbul edilən və sərf edilən enerji ayrıdır; məlumat yoxdursa «Məlumat yoxdur». myKAHI öz normal/anormal qiymətini vermir.',
  how:['Sağlamlığım → «Göstəricilərim».','Sətrə toxun — həmin ekran açılır.'],
  limits:['Rəqəmlər sənin yazdığın və ya cihazdan gələndir; tibbi qiymət deyil.'],
  related:['care','profile-body','results','steps'],keywords:['göstəricilərim','ölçülərim','çəki dəyişikliyi','bədən analizi','inbody','tanita','мои показатели','my measurements']},
