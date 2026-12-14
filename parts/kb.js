@@ -557,7 +557,7 @@ const S=[
  purpose:'«Sağlamlığım» tabının daxili səhifəsi (V3.1.445-dək tabın kökü idi). Həkim, dietoloq, klinika və analizlər: ehtiyacdan mütəxəssisə keçid, ən yaxın vaxt, görüşlərim, CitoMed klinikası, təcili hal üçün 103.',
  benefit:'Plan kifayət etməyəndə doğru mütəxəssisə qısa yolla çatırsan.',
  when:'Ehtiyac olanda (ayda 0–1 dəfə): qan şəkəri, çəki, həzm, ümumi qidalanma sualı.',
- how:['Sağlamlığım → «Mütəxəssis dəstəyi».','«Nəyə kömək lazımdır?» bölməsində mövzunu seç.','Mütəxəssis kartında «Vaxt seç».','Xidməti, günü və saatı seç, razılığı ver → «Görüş sorğusu göndər».'],
+ how:['Sağlamlığım → «Mütəxəssis dəstəyi».','«Nəyə kömək lazımdır?» bölməsində mövzunu seç.','Mütəxəssis kartında «Vaxt seç».','Xidməti, günü və saatı seç, razılığı ver → «Görüş sorğusu göndər».','Bölmələr (V3.1.452): Mütəxəssislər · Görüşlərim (qarşıda və keçmiş) · Tövsiyələr (həkimin addımları, Həkim kodum var). Növbəti görüş varsa yuxarıda «Hazırlaş» və «Ətraflı».'],
  buttons:[['103-ə zəng et','Təcili vəziyyət üçün.'],['Qan şəkəri / Çəki / Həzm / Ümumi qidalanma / İdman qidalanması','Ehtiyaca görə mütəxəssislər.'],['Vaxt seç','Görüş təyini.'],['Analiz ver','Laboratoriya sorğusu.'],['Həkim kodum var','Həkiminə qoşulmaq.'],['Görüşlərim','Göndərdiyin sorğular.']],
  outputs:['Mütəxəssislər: Dr. Emil Hidayətli, Dr. Tutu Zeynalova, Dr. Nərmin Novruzova','Etibar: sağlamlıq məlumatı yalnız razılıqla; kvalifikasiya yoxlanılır; komissiya yoxdur'],
  limits:['myKAHI diaqnoz qoymur və təcili yardım deyil.','Vaxtlar nümunədir; görüş real deyil.','İdman qidalanması üzrə mütəxəssis hələ yoxdur.'],
