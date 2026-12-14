@@ -633,7 +633,7 @@ const S=[
  related:['care','profile-body','results','steps'],keywords:['göstəricilərim','ölçülərim','çəki dəyişikliyi','bədən analizi','inbody','tanita','мои показатели','my measurements']},
 {id:'saglamliq-plan',name:'Profilaktik sağlamlıq',route:'#saglamliq-plan',tab:'pro',status:'works',
  purpose:'Həkimin verdiyi növbəti addımlar (Sağlamlıq qovluğundakı sənədlərdən) və görüşlərin bir yerdə. myKAHI özü profilaktik və ya müayinə planı qurmur — yalnız həkimin dediyi görünür.',
- how:['Sağlamlığım → «Profilaktik sağlamlıq» (əvvəl «Müayinə planım»).','Həkimin qidalanma tövsiyəsi varsa yuxarıda «Həkimin tövsiyəsindən süfrəyə» kartı görünür.','Həkimin addımını sənədin səhifəsində «Növbəti addım» bölməsində yaz.'],
+ how:['Sağlamlığım → «Profilaktik sağlamlıq» (əvvəl «Müayinə planım»).','Həkimin qidalanma tövsiyəsi varsa yuxarıda «Həkimin tövsiyəsindən süfrəyə» kartı görünür.','Həkimin addımını sənədin səhifəsində «Növbəti addım» bölməsində yaz.','Təqvim bölməsində «Müayinə əlavə et» — nə, tarix, kim tövsiyə edib (Həkim / Özüm), istəsən xatırlatma. Etdiyini dairəyə toxunaraq «Edildi» et.','Bölmələr: Təqvim (Vaxtı keçib · Qarşıda · Edildi) · Tövsiyələrim · Sağlam həyat (6 istiqamət — Lifestyle-a keçid).'],
  limits:['Həkim planı olmayanda siyahı boşdur — tətbiq öz təklifini vermir.','Görüşlər maketdə nümunədir.'],
  related:['care','saglamliq','care-inbox'],keywords:['profilaktik sağlamlıq','profilaktika','müayinə planım','müayinə','müayinələrim','həkimin planı','növbəti müayinə','təkrar analiz nə vaxt','план обследования','check-up plan']},
 {id:'saglamliq-tarixce',name:'Sağlamlıq tarixçəm',route:'#saglamliq-tarixce',tab:'pro',status:'works',
