@@ -50,6 +50,6 @@ ON('pro',(v,h)=>{if(path(h)!=='#care')return;
 ON('ls',(v,h)=>{
  /* AUD-10: köhnə tab adı «Sağlamlığım» Lifestyle alt ekranlarında (göz yazısı, geri düyməsi, teq) → «Lifestyle» */
  const fr=[...new Set(['Sağlamlığım',t('Sağlamlığım')])],to=t('Lifestyle');
- v.querySelectorAll('.ey,.back,button,p,small,b,span').forEach(e=>{[...e.childNodes].forEach(n=>{if(n.nodeType!==3)return;let x=n.nodeValue;fr.forEach(f=>{if(x.indexOf(f)>=0)x=x.split(f).join(f==='Sağlamlığım'?'Lifestyle':to);}); /* V3.1.314: AZ mənbəyə AZ ad */if(x!==n.nodeValue)n.nodeValue=x;});});
+ v.querySelectorAll('.ey,.back,button,p,small,b,span').forEach(e=>{if(e.closest('[data-sg445]'))return; /* V3.1.456 BR1: 5-ci tab adı (körpü) dəyişmir */[...e.childNodes].forEach(n=>{if(n.nodeType!==3)return;let x=n.nodeValue;fr.forEach(f=>{if(x.indexOf(f)>=0)x=x.split(f).join(f==='Sağlamlığım'?'Lifestyle':to);}); /* V3.1.314: AZ mənbəyə AZ ad */if(x!==n.nodeValue)n.nodeValue=x;});});
  if(path(h)!=='#lifestyle')return;hide(v,'nav.h4ls');});
 })();

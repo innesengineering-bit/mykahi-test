@@ -540,7 +540,7 @@ const S=[
 {id:'chx-plan',name:'Vərdiş planım 3 addımda',route:'#chx-plan',tab:'plan',status:'works',
  purpose:'«Əgər… onda…» planı: məqsəd, konkret plan və istəyə görə xatırlatma (özün açmasan, yoxdur). Hər Lifestyle proqramının 1-ci addımıdır; Lifestyle tabında «Vərdiş planım» kartı.',
  benefit:'Niyyəti hərəkətə çevirməyə kömək edir; tibbi məlumat istənmir.',
- how:['Lifestyle → «Vərdiş planım» və ya proqrama qoşulanda 1-ci addım (Profil → Vərdiş planım da olar).','Ayın məqsədini seç → planı yaz → xatırlatmanı seç.'],
+ how:['Lifestyle → «Vərdiş planım» və ya proqrama qoşulanda 1-ci addım (Profil → Vərdiş planım da olar).','Həkim tövsiyəsindən (V3.1.456): Sağlamlığım → Profilaktik sağlamlıq → Tövsiyələrim və ya Mütəxəssis dəstəyi → Tövsiyələr → «Vərdişə çevir» — plan əvvəlcədən doldurulur, dəyişib yadda saxlayırsan, Lifestyle-a qayıdırsan (yalnız hərəkət, su, qida, yuxu, stress mövzulu tövsiyələrdə).','Ayın məqsədini seç → planı yaz → xatırlatmanı seç.'],
  related:['chx','rmd'],keywords:['vərdiş planı','əgər onda','motivasiya','vərdiş','planımı yaz','öz planını yaz']},
 /* ═════ MÜTƏXƏSSİSLƏR ═════ */
 {id:'care',name:'Sağlamlığım',route:'#care',tab:'pro',status:'works',
