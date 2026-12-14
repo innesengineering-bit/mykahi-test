@@ -6492,4 +6492,5 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Həkim tövsiyəsindən", "Из рекомендации врача", "From your doctor's advice"],
 ["Seçimləri hazırladıq — istəsən dəyiş, sonra yadda saxla.", "Мы подготовили варианты — при желании измените и сохраните.", "We've pre-filled the choices — change them if you like, then save."],
 ["Əvvəlki planın bununla əvəz olunacaq.", "Предыдущий план будет заменён.", "Your previous plan will be replaced."],
+["Lifestyle · həkim tövsiyəsindən", "Lifestyle · по рекомендации врача", "Lifestyle · from your doctor's advice"],
 ];
