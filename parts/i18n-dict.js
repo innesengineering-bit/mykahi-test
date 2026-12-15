@@ -6706,4 +6706,7 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Növbəti iş günü üçün seç — onlayn −10%.", "Выберите на следующий рабочий день — онлайн −10%.", "Choose for the next working day — 10% off online."],
 ["Qaranlıq rejim","Тёмная тема","Dark mode"],
 ["Sınaq · önizləmə","Тест · предпросмотр","Beta · preview"],
+["Bu gün hələ yazılmayıb","Сегодня ещё не записано","Not logged yet today"],
+["cihazdan","с устройства","from device"],
+["Gündəlik addım, məsafə və aktiv enerji","Шаги, расстояние и активная энергия за день","Daily steps, distance and active energy"],
 ];

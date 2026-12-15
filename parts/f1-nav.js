@@ -101,6 +101,7 @@ const CAT=[
  ...(N253?[['ls','#lifestyle','Lifestyle','Əhval, hərəkət, yuxu, su və çağırışlar','leaf',1]]:[]),
  ['today','#home',TABN.today,'Günün planı, qeydlər və bir növbəti addım','sun',1],
  [LSG,'#chx','Çağırışlar','Həftəlik vərdiş çağırışları','leaf',1],
+ ...(/[?&]s477=0\b/.test(QS)?[]:[[LSG,'#steps','Addımlar','Gündəlik addım, məsafə və aktiv enerji','walk',1]]), /* V3.1.477 ST4 */
  [LSG,'#compass-breath','Nəfəs məşqi','Bir neçə dəqiqəlik sakit nəfəs','leaf'],
  ['today','#dyk','Bunları bilirdinmi?','Elmi mənbəli qısa faktlar','book'],
  ['today','#scan','FoodScan','KAHI yeməyinin QR kodu ilə tərkib','search'],
