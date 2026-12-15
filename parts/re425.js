@@ -52,7 +52,8 @@ function cand(){const out=[];const now=new Date();const h=now.getHours();const r
   if(L&&L.n)out.push({k:'tmr',ic:'cal',ti:t('Sabahkı naharın')+': '+t(L.n),tx:t('Dəyişmək istəsən, bu gün 14:00-dək.'),cta:t('Bax və ya dəyiş'),go:'#naharplan-aktiv'});}
  if(s&&r.n.week&&now.getDay()===5)out.push({k:'menu',ic:'bowl',ti:t('Gələn həftənin naharları hazırdır'),tx:t('Bax, istəmədiyini dəyiş — qalanını biz düşünürük.'),cta:t('Həftəyə bax'),go:'#naharplan-aktiv'});
  if(r.n.week&&now.getDay()===1){const p=report();if(p.ate||p.cnt)out.push({k:'rep',ic:'chart',ti:t('Keçən həftən')+': '+p.cnt+' '+t('KAHI naharı'),tx:(p.avg?t('Orta qiymətin')+' '+p.avg+'★. ':'')+t('Bu həftə də davam?'),cta:t('Hesabata bax'),go:'#bildiris'});}
- if(!s&&r.n.lunch&&work(now)&&h<14)out.push({k:'lunch',ic:'bowl',ti:t('Bu günün naharı: Toyuqlu · Ətli · Balıqlı'),tx:t('14:00-dək sifariş et — onlayn −10%.'),cta:t('Naharı seç'),go:'#nutrition-mk'});
+ const S472=!/[?&]s472=0\b/.test(QS);/* V3.1.472 (ES1): nahar sifarişi 15:30-dək */
+ if(!s&&r.n.lunch&&work(now)&&(S472?now.getHours()*60+now.getMinutes()<930:h<14))out.push({k:'lunch',ic:'bowl',ti:t('Bu günün naharı: Toyuqlu · Ətli · Balıqlı'),tx:t(S472?'15:30-dək sifariş et — onlayn −10%.':'14:00-dək sifariş et — onlayn −10%.'),cta:t('Naharı seç'),go:'#nutrition-mk'});
  const L=loyalN();if(L&&L%10===0&&!(r.gift||{})[L])out.unshift({k:'gift',ic:'gift',ti:t('Hədiyyə nahar qazandın!'),tx:L+' '+t('KAHI naharı — növbəti nahar bizdən (DEMO kod: HEDIYYE10).'),cta:t('İstifadə et'),go:'#nutrition-mk',gift:L});
  return out;}
 function today(){const r=R();const k=ymd(new Date());if(r.day&&r.day.d===k){if(r.day.x)return null;const c=cand().find(x=>x.k===r.day.k);if(c)return c;}

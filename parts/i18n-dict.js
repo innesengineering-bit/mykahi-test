@@ -6701,4 +6701,7 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Sağlamlığım · Analizlərim", "Моё здоровье · Мои анализы", "My health · My tests"],
 ["Sağlamlığım · Mütəxəssis dəstəyi", "Моё здоровье · Поддержка специалиста", "My health · Expert support"],
 ["Yalnız bu telefonda saxlanır.", "Хранится только на этом телефоне.", "Stored only on this phone."],
+["15:30-dək sifariş et — onlayn −10%.", "Закажите до 15:30 — онлайн −10%.", "Order by 15:30 — 10% off online."],
+["Sabahkı naharını seç — onlayn −10%.", "Выберите обед на завтра — онлайн −10%.", "Choose tomorrow's lunch — 10% off online."],
+["Növbəti iş günü üçün seç — onlayn −10%.", "Выберите на следующий рабочий день — онлайн −10%.", "Choose for the next working day — 10% off online."],
 ];

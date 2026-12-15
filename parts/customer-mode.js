@@ -386,7 +386,7 @@ const AI_ARIA=/^(AI asistan|AI Assistant|AI Asistant|Asistan)$/i;
 function e3screen(v){
  {const tw=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let n;const L=[];while((n=tw.nextNode()))L.push(n);
   L.forEach(nd=>{const x=nd.nodeValue;if(!x||!/sistan|Kataloq · real AI|bələdçisi və mütəxəssis/.test(x))return;const pe=nd.parentElement;if(!pe||pe.closest('textarea,script,style'))return;
-   let o=x;AIR.forEach(([rx,to])=>{rx.lastIndex=0;if(rx.test(o)){rx.lastIndex=0;o=o.replace(rx,to);}rx.lastIndex=0;});if(o!==x)nd.nodeValue=o;});}
+   let o=x;const enL=!/[?&]s472=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})())&&(document.documentElement.lang||'az')!=='az';/* V3.1.472: RU/EN-də «AI Assistant»ı AZ «AI Asistan»a çevirmə */AIR.forEach(([rx,to])=>{if(enL&&to==='AI Asistan')return;rx.lastIndex=0;if(rx.test(o)){rx.lastIndex=0;o=o.replace(rx,to);}rx.lastIndex=0;});if(o!==x)nd.nodeValue=o;});}
  document.querySelectorAll('[aria-label]').forEach(e=>{if(AI_ARIA.test((e.getAttribute('aria-label')||'').trim()))e.setAttribute('aria-label',t('AI Asistan — maketdə hazır cavablar'));});
  if(onMeal()){v.querySelectorAll('em.k3dtag,a.ar229b').forEach(hideEl);
   v.querySelectorAll('small,p').forEach(e=>{if(/kahi-ar-demo|Claude tətbiqinin içində AR/.test(e.textContent))hideEl(e);});}
