@@ -6709,4 +6709,5 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Bu gün hələ yazılmayıb","Сегодня ещё не записано","Not logged yet today"],
 ["cihazdan","с устройства","from device"],
 ["Gündəlik addım, məsafə və aktiv enerji","Шаги, расстояние и активная энергия за день","Daily steps, distance and active energy"],
+["Allergen məlumatı təsdiqlənməyib — yeməzdən əvvəl paketdəki tərkibi özün yoxla.","Данные об аллергенах не подтверждены — перед едой проверьте состав на упаковке.","Allergen info is not verified — check the ingredients on the package before eating."],
 ];
