@@ -25,11 +25,13 @@ const IC={
  route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
  arrow:'<path d="M7 17 17 7M9 7h8v8"/>',chev:'<path d="m9 6 6 6-6 6"/>'};
+/* V3.1.474 (HM2, sahib: «D variantını tətbiq et», docs/design/home-tiles): qonaq görünüşündə 4 istiqamət yığcam ağ plitə — yuxarıda kiçik rəngli ikon + tab adı, altda başlıq və izah; böyük rəngli üst hissə yoxdur. Sağlamlığım kartı teal (PAL2). ?s474=0 → köhnə */
+const S474=!/[?&]s474=0\b/.test(QS);
 /* 4 istiqamət — rənglər palitradan (ds_audit PAL) */
 const CARDS=[
  {k:'menu',go:'#nutrition-mk',ti:'Sağlam yemək seç',sub:'KAHI mətbəxi və abunəliklər',tab:'MENYU',bg:'#F6E6DA',fg:'#8C4222'},
  {k:'plan',go:'#nutrition-plan',ti:'Qidalanmanı planla',sub:'Sənə uyğun fərdi qidalanma planı',tab:'PLANIM',bg:'#E8F1E4',fg:'#4E6324'},
- {k:'care',go:/[?&]s445=0\b/.test(QS)?'#care':'#mutexessis',ti:'Peşəkar dəstək al',sub:'Həkimlər, dietoloqlar və xidmətlər',tab:/[?&]s445=0\b/.test(QS)?'MÜTƏXƏSSİSLƏR':'SAĞLAMLIĞIM', /* V3.1.445 SG1 */bg:'#E7EEF6',fg:'#2C4F73'},
+ {k:'care',go:/[?&]s445=0\b/.test(QS)?'#care':'#mutexessis',ti:'Peşəkar dəstək al',sub:'Həkimlər, dietoloqlar və xidmətlər',tab:/[?&]s445=0\b/.test(QS)?'MÜTƏXƏSSİSLƏR':'SAĞLAMLIĞIM', /* V3.1.445 SG1 */bg:S474?'#E3EFF0':'#E7EEF6',fg:S474?'#1F5F66':'#2C4F73'},
  {k:'ls',go:'#lifestyle',ti:'Sağlam vərdişlər qur',sub:'Hərəkət, yuxu və mental rifah',tab:'LIFESTYLE',bg:'#EEE8F4',fg:'#6B5689'}];
 
 /* ── Faktiki vəziyyət */
@@ -87,7 +89,7 @@ function prio(){const L=states();const cs=L.map(x=>card(x.k)).filter(Boolean);co
  </section>`;}
 A&&(A.hm426pick=()=>{pickOpen=!pickOpen;draw(true);});
 
-function grid(compact){return `<div class="h426g${compact?' c':''}" role="list">${CARDS.map(c=>`<button type="button" role="listitem" class="h426c" data-go="${c.go}" data-h426="${c.k}" style="--h4b:${c.bg};--h4f:${c.fg}" aria-label="${E(t(c.ti))} — ${E(t(c.sub))}">${compact?`<span class="wm">${svg(IC[c.k],64)}</span><span class="ci">${svg(IC[c.k],22)}</span><span class="bd"><b>${(()=>{const x=t(c.ti);const i=x.indexOf(' ');return i>0?`<span>${E(x.slice(0,i))}</span><span>${E(x.slice(i+1))}</span>`:E(x);})()}</b><em class="cm230keep">${E(t(c.tab).toLocaleUpperCase('az'))}</em></span>`:`<span class="tp">${svg(IC[c.k],34)}</span><span class="bd"><b>${E(t(c.ti))}</b><small>${E(t(c.sub))}</small><em class="cm230keep">${E(t(c.tab).toLocaleUpperCase('az'))}${svg(IC.arrow,14)}</em></span>`}</button>`).join('')}</div>`;}
+function grid(compact){return `<div class="h426g${compact?' c':(S474?' d474':'')}" role="list">${CARDS.map(c=>`<button type="button" role="listitem" class="h426c" data-go="${c.go}" data-h426="${c.k}" style="--h4b:${c.bg};--h4f:${c.fg}" aria-label="${E(t(c.ti))} — ${E(t(c.sub))}">${compact?`<span class="wm">${svg(IC[c.k],64)}</span><span class="ci">${svg(IC[c.k],22)}</span><span class="bd"><b>${(()=>{const x=t(c.ti);const i=x.indexOf(' ');return i>0?`<span>${E(x.slice(0,i))}</span><span>${E(x.slice(i+1))}</span>`:E(x);})()}</b><em class="cm230keep">${E(t(c.tab).toLocaleUpperCase('az'))}</em></span>`:(S474?`<span class="hd4"><span class="ci4">${svg(IC[c.k],19)}</span><em class="cm230keep">${E(t(c.tab).toLocaleUpperCase('az'))}</em></span><span class="bd"><b>${E(t(c.ti))}</b><small>${E(t(c.sub))}</small></span>`:`<span class="tp">${svg(IC[c.k],34)}</span><span class="bd"><b>${E(t(c.ti))}</b><small>${E(t(c.sub))}</small><em class="cm230keep">${E(t(c.tab).toLocaleUpperCase('az'))}${svg(IC.arrow,14)}</em></span>`)}</button>`).join('')}</div>`;}
 function help(){return `<button type="button" class="h426a" data-act="hm426ai"><span class="i">${svg(IC.spark,24)}</span><span class="tx"><b>${E(t('Haradan başlayacağını bilmirsən?'))}</b><small>${E(t('AI Asistan sənə istiqamət göstərə bilər.'))}</small></span>${svg(IC.chev,20)}</button>
  <p class="h426k">${E(t('KAHI ilə əlaqə'))}: <a href="tel:+994502521040">${svg(IC.phone,14)} ${E(t('Zəng'))}</a> · <a href="https://wa.me/994502521040" target="_blank" rel="noopener">WhatsApp</a></p>${M.SG447&&M.SG447.homeLink?M.SG447.homeLink():''}`;} /* V3.1.447 SG3: «KAHI necə kömək edir?» #care-dən buraya yığcam sətir (→ #kahiyol); ?s447=0 → yoxdur */
 A&&(A.hm426ai=()=>{(M.go||(h=>location.hash=h))('#ai');setTimeout(()=>{const v=document.getElementById('view');if(!v)return;const b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.k2='ask';b.dataset.v=t('Haradan başlayım?');v.appendChild(b);b.click();b.remove();},700);});
@@ -139,6 +141,13 @@ ${P} .h426c .bd{display:grid;gap:4px;padding:12px 12px 12px}${P} .h426c b{color:
 ${P} .h426c small{color:#5F685E;font-size:var(--k-t-caption)!important;line-height:1.3;min-height:2.6em}
 ${P} .h426c em{text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;font-style:normal;font-weight:700;letter-spacing:.04em;color:var(--h4f);font-size:var(--k-t-micro)!important}
 ${P} .h426g.c{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+${P} .h426g.d474 .h426c{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:12px;border:1px solid #EAE4D8;border-radius:16px;grid-template-rows:none}
+${P} .h426g.d474 .hd4{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-width:0}
+${P} .h426g.d474 .ci4{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--h4b);color:var(--h4f)}
+${P} .h426g.d474 .hd4 em{display:block;margin:0;font-style:normal;font-weight:700;letter-spacing:.05em;color:var(--h4f);font-size:var(--k-t-micro)!important;white-space:normal;overflow-wrap:anywhere}
+${P} .h426g.d474 .bd{display:grid;gap:3px;padding:0}${P} .h426g.d474 b{color:#242923;font-size:var(--k-t-body)!important;line-height:1.25;min-height:0}
+${P} .h426g.d474 small{color:#525C54;font-size:var(--k-t-caption)!important;line-height:1.35;min-height:0}
+${P} .h426g.d474 .h426c:active{transform:scale(.98)}
 ${P} .h426g.c .h426c{position:relative;display:flex;align-items:center;gap:12px;height:88px;min-height:88px;padding:12px;border:0;background:var(--h4b)!important;overflow:hidden;transition:transform .15s}
 ${P} .h426g.c .h426c:active{transform:scale(.97)}
 ${P} .h426g.c .wm{position:absolute;right:-10px;bottom:-14px;color:var(--h4f);opacity:.09;pointer-events:none}
