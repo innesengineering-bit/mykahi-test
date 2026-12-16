@@ -159,6 +159,9 @@ function persona(v){const P=PERS.find(x=>x[0]===v);if(!P)return;const bk=backup(
  jlog('persona',v);dlog('demo istifadəçi seçildi','persona: '+v+(bk?' · ehtiyat: '+bk.slice(BAKP.length):''));
  finish('#home',t('Demo istifadəçi')+': '+t(P[1]));}
 
+/* V3.1.497: demo hesablar (eco497) persona məlumatını eyni qaydada qursun — naviqasiya və ehtiyat nüsxə yox */
+M.DT242B={list:()=>PERS.map(p=>[p[0],p[1],p[2]]),build:v=>{const P=PERS.find(x=>x[0]===v);if(!P)return false;const f=M.fresh();P[3](f);f.dt242={demo:true,persona:v,log:[]};M.setST(f);
+ if(P[4]){try{if(M.LEGAL&&M.LEGAL.give)M.LEGAL.give('HLT','Demo hesab ('+P[1]+')');}catch(e){}}if(P[5])applySub(P[5],'two',true);return true;}};
 /* ═════ Təsdiq pəncərəsi */
 function sheet(title,html,yes,onYes,danger){closeSheet();const w=document.createElement('div');w.className='dt242sh';
  w.innerHTML=`<div class="dt242bd"></div><div class="dt242pn" role="dialog" aria-modal="true" aria-labelledby="dt242st"><b class="h2" id="dt242st">${E(title)}</b>${html}
