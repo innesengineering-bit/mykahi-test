@@ -25,7 +25,7 @@ let goingBack=0,repl=false,pass=false,lastAct=null;let INIT={},INITH='';
 const ini=()=>{if(INITH!==R()){INIT={};INITH=R();}return INIT;};
 const oRS=history.replaceState.bind(history);history.replaceState=function(st,ti,url){try{const nh=url!=null?String(new URL(url,location.href).hash).split('?')[0]:'';if(nh&&nh!==R()){repl=true;setTimeout(()=>{repl=false;},300);}}catch(e){}return oRS.apply(history,arguments);};
 const TABN={'#home':'Əsas','#nutrition-mk':'Menyu','#nutrition-kitchen':'Menyu','#nutrition-plan':'Planım','#lifestyle':'Lifestyle','#care':/[?&]s445=0\b/.test(QS)?'Mütəxəssis':'Sağlamlığım'}; /* V3.1.445 SG1 */
-const title=()=>{const r=R();if(TABN[r])return t(TABN[r]);const h=document.querySelector('#view h1');return h?h.textContent.trim().replace(/\s+/g,' ').slice(0,40):'';};
+const title=()=>{const r=R();if(TABN[r])return TABN[r]; /* V3.1.499 D-04: AZ açar saxlanır, göstəriləndə tərcümə */const h=document.querySelector('#view h1');return h?h.textContent.trim().replace(/\s+/g,' ').slice(0,40):'';};
 const WIZ331=/^#(abune-[a-z0-9-]+|sub-(start|nahar|delivery|pay|korp)|nutrition-cart|nutrition-checkout|checkout)$/;
 function onHash(){const h=R();
  if(goingBack){S.splice(S.length-goingBack,goingBack);goingBack=0;}
@@ -106,8 +106,8 @@ function run(){const h=R();const v=document.getElementById('view');if(!v)return;
   const p=prev();const wz=WIZ321.test(h)&&WIZ321.test(bk&&bk.dataset.go||'')&&!/[?&]s321=0\b/.test(QS); /* V3.1.347 (TB1): plan addımında «Geri» əvvəlki ADDIMA aparır — yazı da həmin addımın adı olsun, tarixçədəki ekranın (#sensi və s.) yox */
   if(bk&&wz){const WT={'#nutrition-goal':'Məqsəd','#nutrition-body':'Bədən göstəriciləri','#nutrition-limits':'Allergiyalar','#nutrition-med':'Tibbi göstəricilər'};const ti=t(WT[bk.dataset.go]||'Geri');const sp=[...bk.childNodes].filter(n=>n.nodeType===3).pop();
    if(sp&&sp.nodeValue!==' '+ti)sp.nodeValue=' '+ti;if(bk.getAttribute('aria-label')!==t('Geri')+': '+ti)bk.setAttribute('aria-label',t('Geri')+': '+ti);}
-  else if(bk&&p&&p.e.ti){const sp=[...bk.childNodes].filter(n=>n.nodeType===3).pop();
-   if(sp&&sp.nodeValue!==' '+p.e.ti){sp.nodeValue=' '+p.e.ti;bk.dataset.nv290l='1';bk.setAttribute('aria-label',t('Geri')+': '+p.e.ti);bk.setAttribute('translate','no');}}}
+  else if(bk&&p&&p.e.ti){const sp=[...bk.childNodes].filter(n=>n.nodeType===3).pop();const TI=t(p.e.ti);
+   if(sp&&sp.nodeValue!==' '+TI){sp.nodeValue=' '+TI;bk.dataset.nv290l='1';bk.setAttribute('aria-label',t('Geri')+': '+TI);bk.setAttribute('translate','no');}}}
  restore();}
 let q=0;const sch=()=>{if(q)return;q=1;setTimeout(()=>{q=0;run();},70);};
 const vv=document.getElementById('view')||document.body;new MutationObserver(sch).observe(vv,{childList:true,subtree:true});sch();

@@ -739,7 +739,7 @@ if(M.CHANGE)M.CHANGE.cm232lab=M.INPUT.cm232lab;
 /* bütün sahələr birdən yoxlanır (X14: xətalar bir-bir yox) */
 function contactOk(){const c=cdraft();const nm=document.getElementById('cm231nm'),ph=document.getElementById('cm231ph');if(nm)c.nm=nm.value.trim().slice(0,40);if(ph)c.ph=digs(ph.value);
  LABF.forEach(f=>{const i=document.getElementById('cm232l_'+f[0]);if(i)c.lab[f[0]]=i.value.slice(0,80);});
- const er={};if(String(c.nm||'').trim().length<2)er.nm='Adını yaz';if(!RX.test(c.ph||''))er.ph='Nömrəni 9 rəqəmlə yaz: məs. 50 123 45 67';
+ const er={};if(String(c.nm||'').trim().length<2)er.nm='Adını yaz';if(!RX.test(c.ph||''))er.ph='Nömrəni 9 rəqəmlə yaz: məs. 50 123 45 67';else{const d7=String(c.ph||'').replace(/\D/g,'').slice(-7);if(/^(\d)\1+$/.test(d7)||'1234567'.includes(d7)||'7654321'.includes(d7))er.ph='Bu nömrə real görünmür — öz mobil nömrəni yaz';} /* V3.1.499 E-04 */
  LABF.forEach(f=>{const v=String(c.lab[f[0]]||'').trim();if(!v)return;if(f[0]==='dt'){if(v>M.TODAY())er.lab_dt='Tarix gələcəkdə ola bilməz';return;}if(f[0]==='oth')return;
   const n=parseFloat(v.replace(',','.'));if(isNaN(n)||n<f[3]||n>f[4])er['lab_'+f[0]]=t('Dəyər')+' '+f[3]+'–'+f[4]+' '+t('arası olmalıdır');});
  c.err=er;M.save();return !Object.keys(er).length;}
@@ -1505,7 +1505,7 @@ M.INPUT.e3msg=a=>{bkS(curD3()).msg=String(a.value||'').slice(0,300);};
 A.e3book=(a,v)=>{const d=DB3(v);if(!d)return;const s=bkS(v);const c=cdraft();
  const nm=document.getElementById('cm231nm'),ph=document.getElementById('cm231ph'),ms=document.getElementById('e3msg');if(nm)c.nm=nm.value.trim().slice(0,40);if(ph)c.ph=digs(ph.value);if(ms)s.msg=ms.value.slice(0,300);if(!s.hc)s.msg=''; /* F2: sual yalnız health_data ilə */
  if(s.hc)LABF.forEach(f=>{const i=document.getElementById('e3l_'+f[0]);if(i)s.lab[f[0]]=i.value.slice(0,80);});
- const er={};if(String(c.nm||'').trim().length<2)er.nm='Adını yaz';if(!RX.test(c.ph||''))er.ph='Nömrəni 9 rəqəmlə yaz: məs. 50 123 45 67';
+ const er={};if(String(c.nm||'').trim().length<2)er.nm='Adını yaz';if(!RX.test(c.ph||''))er.ph='Nömrəni 9 rəqəmlə yaz: məs. 50 123 45 67';else{const d7=String(c.ph||'').replace(/\D/g,'').slice(-7);if(/^(\d)\1+$/.test(d7)||'1234567'.includes(d7)||'7654321'.includes(d7))er.ph='Bu nömrə real görünmür — öz mobil nömrəni yaz';} /* V3.1.499 E-04 */
  const pick=slotsFor(v,s.svc,14).find(x=>x.slot_id===s.slot);if(!pick)er.slot='Gün və saatı seç';if(!s.bc)er.bc='Görüş üçün razılıq qutusunu işarələ';if(!gateOk()){GT.err=true;er.gate=1;}
  const lab={};if(s.hc)LABF.forEach(f=>{const x=String(s.lab[f[0]]||'').trim();if(!x)return;if(f[0]==='dt'){if(x>M.TODAY())er.lab_dt='Tarix gələcəkdə ola bilməz';else lab.dt=x;return;}if(f[0]==='oth'){lab.oth=x;return;}
   const n=parseFloat(x.replace(',','.'));if(isNaN(n)||n<f[3]||n>f[4])er['lab_'+f[0]]=t('Dəyər')+' '+f[3]+'–'+f[4]+' '+t('arası olmalıdır');else lab[f[0]]=x;});

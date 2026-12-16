@@ -306,6 +306,7 @@ if(A.ckgo){const oG=A.ckgo;A.ckgo=function(){const w=when();
 
 /* ═════ V3.1.234 · Z3 — sifarişin TARİXİ hər yerdə: «Bugünkü / Sabahkı / Bazar ertəsi üçün sifarişin · 4 dek 12:00–13:00» */
 const oDay=o=>(o&&o.when&&o.when.d)||(o&&o.at)||T0();
+M.ordHead=o=>ordHead(o); /* V3.1.499 D-01: tarixə görə başlıq hamıya açıq */
 function ordHead(o){const d=oDay(o);const T=T0();return d===T?t('Bugünkü sifarişin'):d===add(T,1)?t('Sabahkı sifarişin'):d<T?t('Sifarişin'):WDS[dOf(d).getDay()]+' '+t('üçün sifarişin');}
 const ordLbl=o=>ordHead(o)+' · '+fmtD(oDay(o))+(o&&o.when&&o.when.s?' '+o.when.s:'');
 const ordWhenW=o=>{const d=oDay(o);const T=T0();return d===T?t('bu gün'):d===add(T,1)?t('sabah'):fmtD(d);};
@@ -436,7 +437,7 @@ function chips330(){const cur=(S().ui||{}).v61cat||'menu';const L=[['menu','Büt
 function chips234(){if(S330m)return chips330();const cur=(S().ui||{}).v61cat;return `<nav class="s234ch cm230keep" aria-label="${E(t('Menyu bölmələri'))}"><button class="btn s234all" type="button" data-act="v61cat" data-v="menu" aria-pressed="${cur==='menu'}">${sv('list',20)} ${t('Bütün menyu')}</button><div class="s234cs">${cats237().map(([v,l])=>`<button class="chip" type="button" data-act="v61cat" data-v="${v}" aria-pressed="${cur===v}">${t(l)}</button>`).join('')}</div></nav>`;}
 /* V3.1.235 · V3: menyudakı sifariş sətri — ən yaxın (hazır olma vaxtına görə) aktiv sifariş; baza sətri ilə eyni quruluş */
 function v63Line(o){const it=(o.items||[]).map(x=>x.n).filter(Boolean).slice(0,2).join(', ');
- return `<section class="v63or" aria-label="${E(t('Bugünkü sifarişin'))}"><button class="c37 nh35o o37 v63o" data-go="#track-${E(o.id)}"><span class="ic">${sv('truck',20)}</span><span class="t"><span class="o37s"><b>${t('Bugünkü sifarişin')}</b> · ${E(stTxt(o))} · ${E(it||o.id)}</span></span><span class="pill ok">${t('İzlə')}</span></button></section>`;}
+ return `<section class="v63or" aria-label="${E(ordHead(o))}"><button class="c37 nh35o o37 v63o" data-go="#track-${E(o.id)}"><span class="ic">${sv('truck',20)}</span><span class="t"><span class="o37s"><b>${E(ordHead(o))}</b> · ${E(stTxt(o))} · ${E(it||o.id)}</span></span><span class="pill ok">${t('İzlə')}</span></button></section>`;}
 function ordLabels(h){/* «Bugünkü sifarişin» başlığı → sifarişin tarixi */
  {const nr=nearestOrd();if(nr){h=h.replace(/<section class="v63or" aria-label="[^"]*"><button[^>]*data-go="#track-([^"]+)"[\s\S]*?<\/section>/,(m0,id)=>id===nr.id?m0:v63Line(nr));
   /* Mətbəx kartı (b58ao) — eyni qayda: başqa sifariş göstərirsə, ən yaxınının məlumatı yazılır (quruluş eyni qalır) */

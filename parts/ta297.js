@@ -702,7 +702,7 @@ function vMx311(){let nx=null;try{nx=M.E3&&M.E3.next?M.E3.next():null;}catch(e){
  :`<div class="ta7sosw"><span>${E(t('Təcili vəziyyət? myKAHI təcili yardım xidməti deyil.'))}</span><a class="ta7call" href="tel:103" aria-label="${E(t('103-ə zəng et'))}">${ic('phone',16)} 103</a></div>`;
  return wrap('ta7care ta7mx',hd+sr+appt+needs+ban+how+lk+sos);}
 /* V3.1.316 (sahib: «Həzm şikayətləri seçdikdə birbaşa həmin ixtisasla bağlı həkimin səhifəsi açılsın»): ixtisas kartı → NEEDS-in ilk (aparıcı) həkiminin profili */
-A.ta316need=a=>{const v=a&&a.dataset&&a.dataset.v;let id='';try{const n=(M.E3&&M.E3.NEEDS||[]).find(x=>x[0]===v);id=n&&n[3]&&n[3][0];}catch(e){}if(id)M.go('#experts-'+id);else if(A.e3need)A.e3need(a,v);};
+A.ta316need=a=>{const v=a&&a.dataset&&a.dataset.v;let id='';try{const n=(M.E3&&M.E3.NEEDS||[]).find(x=>x[0]===v);id=n&&n[3]&&n[3][0];const DN=((M.SP338DOC||{})[v]||[])[1]||'';const hit=DN&&n&&n[3]&&n[3].find(x=>new RegExp(x,'i').test(DN.normalize('NFD').replace(/[\u0300-\u036f]/g,'')));if(hit)id=hit;}catch(e){} /* V3.1.499 E-01: kartda yazılan həkimin profili */if(id)M.go('#experts-'+id);else if(A.e3need)A.e3need(a,v);};
 
 {const s318=document.createElement('style');s318.id='c318';s318.textContent=`
 ${P} #view .ta7 .ta7mi.ta7m319{margin:-2px 0 14px;gap:4px}

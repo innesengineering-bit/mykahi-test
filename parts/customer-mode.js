@@ -26,7 +26,7 @@ const qs=()=>{let s=location.search||'';try{if(window.parent&&window.parent!==wi
 const S445=!/[?&]s445=0\b/.test(qs()); /* V3.1.445 SG1: 5-ci tab «Sağlamlığım» (sg445.js); ?s445=0 köhnə «Mütəxəssis» */
 const OFF=/[?&]s230=0\b/.test(qs());
 const N231=!/[?&]s231=0\b/.test(qs()); /* V3.1.231 (cm-care.js ilə birlikdə) — ?s231=0 bu fayldakı 231 dəyişikliklərini də söndürür */
-const VER=N231?(/[?&]s246=0\b/.test(qs())?'3.1.245':(/[?&]s248=0\b/.test(qs())?'3.1.247':'3.1.250')):'3.1.231';
+const VER=N231?(/[?&]s246=0\b/.test(qs())?'3.1.245':(/[?&]s248=0\b/.test(qs())?'3.1.247':((()=>{try{const b=(parent&&parent.KAHI_BUILD)||window.KAHI_BUILD;return /^3\.1\.\d+$/.test(b||'')?b:'';}catch(e){return '';}})()||'3.1.250'))):'3.1.231';
 const LSK='kahi_sahib';
 const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const lsSet=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}};

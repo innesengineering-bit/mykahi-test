@@ -336,11 +336,12 @@ const ownEl=(p,cls,tag,ref)=>{let e=p.querySelector(':scope > .'+cls.split(' ')[
 const setT=(e,x)=>{if(e&&e.textContent!==x)e.textContent=x;};
 const isLbl=(l,az,pre)=>{const L=[az,(M.I18N&&M.I18N.t?M.I18N.t(az):az)].filter((x,i,a)=>x&&a.indexOf(x)===i);return L.some(x=>l===x||(pre&&(l.startsWith(x+' ·')||l.startsWith(x+'·'))));};
 function feeSum(v,sum,del){if(!sum)return;const s=cTot(),f=del?feeOf(s):0,w=sum.querySelector('.s231when');
+ /* V3.1.499 B-01: dəvət endirimi (eco497) Cəmi və «Ödə» məbləğindən çıxılır */ let rd=0;try{if(sum.querySelector('.rf497d')&&M.REF&&M.REF.best){const b=M.REF.best(s);if(b&&b.disc>0)rd=b.disc;}}catch(e){}
  sum.querySelectorAll(':scope > .row').forEach(r=>{const a=r.firstElementChild,z=r.lastElementChild;if(!a||a===z)return;const l=a.textContent.trim();
   /* V3.1.250 (audit BL-01): etiket RU/EN-ə tərcümə olunanda da tanınsın */
   if(isLbl(l,'Çatdırılma',1)&&del)setT(z,f?mon(f):t('pulsuz')+' ('+RULES.freeFrom+' ₼-'+t('dan')+')');
-  else if(isLbl(l,'Cəmi'))setT(z,mon(Math.round((s+f)*100)/100));});
- /* V3.1.248 QA: «Ödə · X ₼» düyməsi «Cəmi» ilə eyni (çatdırılma haqqı daxil) */ const ob=v.querySelector('[data-act="order"]');if(ob&&!ob.children.length){const nx=ob.textContent.replace(/\d[\d\s.,]*\s?₼/,mon(Math.round((s+f)*100)/100));if(nx!==ob.textContent)ob.textContent=nx;}
+  else if(isLbl(l,'Cəmi'))setT(z,mon(Math.round((s-rd+f)*100)/100));});
+ /* V3.1.248 QA: «Ödə · X ₼» düyməsi «Cəmi» ilə eyni (çatdırılma haqqı daxil) */ const ob=v.querySelector('[data-act="order"]');if(ob&&!ob.children.length){const nx=ob.textContent.replace(/\d[\d\s.,]*\s?₼/,mon(Math.round((s-rd+f)*100)/100));if(nx!==ob.textContent)ob.textContent=nx;}
  const fe=sum.querySelector('.f1fee');if(!del){if(fe)fe.remove();}
  else setT(ownEl(sum,'f1fee','small',w),f?t('Çatdırılma')+' '+mon(f)+' — '+t('sifariş')+' '+RULES.freeFrom+' ₼-'+t('dan olsa pulsuzdur')+' ('+t('daha')+' '+mon(Math.round((RULES.freeFrom-s)*100)/100)+').':t('Çatdırılma pulsuzdur — sifariş')+' '+RULES.freeFrom+' ₼ '+t('və ya daha çoxdur')+'.');
  const b=delBlock(),bx=sum.querySelector(':scope > .f1min');
