@@ -6922,4 +6922,12 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Köməkçi heç nəyi təsdiqsiz yazmır; etdiklərini aşağıdakı jurnalda görürsən.","Помощник ничего не записывает без подтверждения; его действия — в журнале ниже.","The assistant logs nothing without your confirmation; see what it did in the log below."],
 ["Jurnal, termin razılığı və AI söhbət tarixçəsi","Журнал, согласие на объяснения терминов и история чата с ИИ","Log, term consent and AI chat history"],
 ["Fasilə: bu həftə hədəf sayılmır","Пауза: цель на этой неделе не считается","Break: this week's goal isn't counted"],
-["Fasilə bitdi","Пауза завершена","Break ended"]];
+["Fasilə bitdi","Пауза завершена","Break ended"]["İndi nə edək?", "Что сделаем сейчас?", "What's next?"],
+["Bu gün yox", "Не сегодня", "Not today"],
+["Mənə uyğun deyil", "Мне не подходит", "Not for me"],
+["İçdim", "Выпил(а)", "Done"],
+["Nahar seç", "Выбрать обед", "Choose lunch"],
+["Nədən başlayaq?", "С чего начнём?", "Where to start?"],
+["Yaxşı, bu gün bunu göstərməyəcəyik", "Хорошо, сегодня больше не покажем", "OK, we won't show this today"],
+["Digər xidmətlər","Другие услуги","More services"],
+];
