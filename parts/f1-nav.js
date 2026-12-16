@@ -189,11 +189,12 @@ function fixBack(v,h){const bks=[...v.querySelectorAll(':scope > button.back, :s
  if(bk.dataset.act&&!bk.dataset.go)return;
  const own=bk.dataset.f1own||bk.dataset.go;bk.dataset.f1own=own;
  const to=backOf(h,S445&&own==='#care'&&tabOf(h)==='pro'&&!/^#(saglamliq|mutexessis)/.test(h)?'#mutexessis':own)||ROOT[tabOf(h)]||'#home'; /* V3.1.445: mütəxəssis ekranlarının öz valideyni #mutexessis */const lb=label(to);
- bk.classList.remove('f1h');bks.forEach(b=>{if(b!==bk)b.classList.add('f1h');});
+ if(bk.classList.contains('f1h'))bk.classList.remove('f1h');bks.forEach(b=>{if(b!==bk&&!b.classList.contains('f1h'))b.classList.add('f1h');}); /* V3.1.492: yalnız fərq olanda — eyni sinfi yenidən yazmaq da mutasiyadır (#naharplan-da dövr) */
  if(bk.dataset.go!==to)bk.dataset.go=to;
  const tn=[...bk.childNodes].filter(n=>n.nodeType===3);const cur=tn.map(n=>n.nodeValue).join('').trim();
+ if(bk.dataset.nv290l==='1')return; /* V3.1.492: yazını nv290 (həqiqi əvvəlki ekran) idarə edir — #rmd-də ping-pong yox */
  if(cur!==lb||bk.children.length>1){const s0=bk.querySelector('svg');bk.textContent=' '+lb;bk.prepend(s0||document.createRange().createContextualFragment(sv('back',18)));}
- bk.setAttribute('aria-label',t('Geri')+': '+lb);}
+ {const al=t('Geri')+': '+lb;if(bk.getAttribute('aria-label')!==al)bk.setAttribute('aria-label',al);}}
 
 /* ═════ Aktiv tab və tab ikonları */
 function fixTabs(){const tb=document.getElementById('tabs');if(!tb||!on())return;const T=tabOf(H());

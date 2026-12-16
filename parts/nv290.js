@@ -99,6 +99,7 @@ function run(){const h=R();const v=document.getElementById('view');if(!v)return;
  if(S.length&&S[S.length-1].h===h&&!S[S.length-1].ti){S[S.length-1].ti=title();save();}
  const mkRoot=/^#nutrition-mk-[a-z]+$/.test(h)&&!!v.querySelector('.ta7menu'); /* V3.1.488: kateqoriya ünvanında MENYU kökü görünəndə «Geri» əlavə etmə (əvvəl əlavə/gizlətmə sonsuz dövrü) */
  if(!isRoot(h)&&!mkRoot){let bk=[...v.querySelectorAll('.back')].find(x=>x.offsetParent!==null);
+  if(!bk)bk=v.querySelector('.back[data-nv290b]'); /* V3.1.492: bizim düymə artıq var, sadəcə səhifə onu qəsdən gizlədir (#naharplan) — yenisini əlavə etmə (əvvəl saniyədə ~10 gizli düymə yığılırdı) */
   if(!bk&&v.textContent.trim()){v.insertAdjacentHTML('afterbegin',(M.back?M.back('#home','Geri'):`<button class="back" data-go="#home">${t('Geri')}</button>`));bk=v.querySelector('.back');bk.dataset.nv290b='1';}
   const p=prev();const wz=WIZ321.test(h)&&WIZ321.test(bk&&bk.dataset.go||'')&&!/[?&]s321=0\b/.test(QS); /* V3.1.347 (TB1): plan addımında «Geri» əvvəlki ADDIMA aparır — yazı da həmin addımın adı olsun, tarixçədəki ekranın (#sensi və s.) yox */
   if(bk&&wz){const WT={'#nutrition-goal':'Məqsəd','#nutrition-body':'Bədən göstəriciləri','#nutrition-limits':'Allergiyalar','#nutrition-med':'Tibbi göstəricilər'};const ti=t(WT[bk.dataset.go]||'Geri');const sp=[...bk.childNodes].filter(n=>n.nodeType===3).pop();

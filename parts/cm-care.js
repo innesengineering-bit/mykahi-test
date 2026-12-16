@@ -519,7 +519,7 @@ function setup(v){const h=H();
  if(h==='#nutrition-med'){txReplace(v,SETUP_TX);
    /* V3.1.327 (sahib: «bu bloku sil», «SensiTest qalsın»): plan sihirbazında «Analizlərim» bloku göstərilmir (analizlərə mütəxəssis klinikada baxır); artıq fayl yükləyən istifadəçidə qalır. SensiTest qalır. ?s326=0 köhnə */
    if(S326){const la=v.querySelector('section.v140a');let hl=false;try{hl=!!((window.MK.ST.profile||{}).labs38||[]).length;}catch(e){}if(la&&!hl)la.remove();
-    if(!hl)v.querySelectorAll('section.v140s>p.v140e').forEach(e=>{e.textContent=e.textContent.replace(/^2\s·\s/,'');});}
+    if(!hl)v.querySelectorAll('section.v140s>p.v140e').forEach(e=>{const x=e.textContent.replace(/^2\s·\s/,'');if(x!==e.textContent)e.textContent=x;}); /* V3.1.492: yalnız fərq olanda (əvvəl #nutrition-med-də dövr) */}
   const sk=v.querySelector('.v220skip');const items=[...v.querySelectorAll('section.v140a,section.v140s,section.se38')].filter(x=>!x.closest('details.cm231opt'));
   const nt=[...v.querySelectorAll(':scope > p.note')].find(x=>/diaqnoz yerinə keçmir/.test(x.textContent));if(nt&&!nt.closest('details.cm231opt'))items.push(nt);
   if(sk&&items.length){const d=optBox(v,sk,'Əlavə (könüllü)','Analiz faylı və SensiTest — nəticən varsa');if(d)items.forEach(x=>{if(x.parentElement!==d)d.appendChild(x);});

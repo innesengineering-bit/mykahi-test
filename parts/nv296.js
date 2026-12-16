@@ -37,7 +37,7 @@ function run(){put();const v=document.getElementById('view');if(!v)return;
   if(S318&&b.dataset.nv318!==t('Geri'))b.dataset.nv318=t('Geri');
   if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>');
   const nx=b.nextElementSibling;const onImg=nx&&nx.tagName==='IMG'&&/hero-img/.test(nx.className);
-  b.classList.toggle('nv296f',!!onImg);
+  if(b.classList.contains('nv296f')!==!!onImg)b.classList.toggle('nv296f',!!onImg);
   if(onImg){const par=b.parentElement;if(par&&getComputedStyle(par).position==='static')par.style.position='relative';}}}
 let q=0;const sch=()=>{if(q)return;q=1;setTimeout(()=>{q=0;run();},90);};
 const v0=document.getElementById('view');if(v0&&window.MutationObserver)new MutationObserver(sch).observe(v0,{childList:true,subtree:true});
