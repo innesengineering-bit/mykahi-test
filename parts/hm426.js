@@ -96,7 +96,7 @@ A&&(A.hm426ai=()=>{(M.go||(h=>location.hash=h))('#ai');setTimeout(()=>{const v=d
 
 /* ── Yerləşdirmə: köhnə d256 blokunun içində (hero → prioritet, 4 yol → 4 istiqamət, AI+əlaqə → bələdçi) */
 function draw(force){const h=(location.hash||'#home').split('?')[0];if(!/^#(home|today)?$/.test(h))return;const d=document.querySelector('#view .d256');if(!d)return;
- if(d.dataset.h426&&!force){const p0=d.querySelector(':scope > .h426p');const r0=document.querySelector('#view .re425h');if(p0&&r0&&p0.nextElementSibling!==r0)p0.after(r0);return;}d.dataset.h426='1';
+ if(d.dataset.h426&&!force){const p0=d.querySelector(':scope > .h426p');const r0=document.querySelector('#view .re425h');if(p0&&r0&&p0.nextElementSibling!==r0&&!(p0.classList.contains('g')&&d.querySelector(':scope > .hy479[data-st="new"]')))p0.after(r0);return;} /* V3.1.489: yeni istifadəçidə sıranı hy479 qurur — ping-pong yox */d.dataset.h426='1';
  const L=states();const active=L[0].k!=='A';
  const hero=d.querySelector(':scope > .d256g');const old=d.querySelector(':scope > .h426p');const z=document.createElement('template');z.innerHTML=prio().trim();const p=z.content.firstElementChild;
  if(old)old.replaceWith(p);else if(hero)hero.replaceWith(p);else d.prepend(p);

@@ -6941,4 +6941,6 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Bayram — bağlıyıq","Праздник — мы закрыты","Holiday — we're closed"],
 ["Aylıq · {n} nahar","В месяц · {n} обедов","Monthly · {n} lunches"],
 ["{x} ₼ / nahar","{x} ₼ за обед","{x} ₼ per lunch"],
+["Nahar abunəliyin","Ваша подписка на обеды","Your lunch subscription"],
+["Sıradakı","Следующий","Up next"],
 ];

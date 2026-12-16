@@ -447,7 +447,7 @@ function screen(v){const h=H();
     if(gh)d.appendChild(gh);parts.forEach(x=>d.appendChild(x));const kc=day.querySelector('.kc313');if(kc)kc.before(d);else day.appendChild(d);}}}
  /* geri düymələrində «Sağlamlığım» → «Mütəxəssislər», «Salam» → «Bu gün» */
  v.querySelectorAll('button.back').forEach(b=>{const tn=[...b.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(!tn)return;const l=tn.nodeValue.trim();
-  if(l==='Sağlamlığım'&&b.dataset.go==='#care'&&!S445)tn.nodeValue=' '+t('Mütəxəssislər');else if(l==='Salam'||l==='Əsas'&&b.dataset.go==='#home')tn.nodeValue=' '+t('Bu gün');});
+  if(l==='Sağlamlığım'&&b.dataset.go==='#care'&&!S445)tn.nodeValue=' '+t('Mütəxəssislər');else if(l==='Salam'||l==='Əsas'&&b.dataset.go==='#home'&&/[?&]s253=0\b/.test(location.search+((()=>{try{return parent.location.search}catch(e){return ''}})())))tn.nodeValue=' '+t('Bu gün'); /* V3.1.489: 5 tabda «Əsas» qalır — dh279 ilə ping-pong yox */});
  /* tab kökü tabdan açılıbsa — geri düyməsi yox */
  if(['#nutrition-mk','#nutrition-plan','#care'].includes(h)){const N=M.NAV52;const bk=v.querySelector(':scope > button.back');if(bk&&N&&Array.isArray(N.st)&&N.st.length<=1)hideEl(bk);}
  /* K-14: yemək səhifəsində miqdar göstəricisi seçimi göstərir (səbət sayı yox) */
