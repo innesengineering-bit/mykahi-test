@@ -154,7 +154,7 @@ function rightGroup(){return `<span class="row g196 ds-rg"><span class="rg196"><
 function tabLabel(tab){const b=document.querySelector(`#tabs .cm230t[data-cm230tab="${tab}"]`);return b?(b.textContent||'').trim():'';}
 function movePill(v,hd){const rg=hd.querySelector('.rg196');if(!rg)return;const w=[...v.querySelectorAll('.i18h')].find(x=>!hd.contains(x));
  if(w&&!rg.querySelector('.i18h')){w.classList.remove('i18c');rg.insertBefore(w,rg.firstChild);}else if(w&&rg.querySelector('.i18h'))w.remove();}
-function demote(v,hd){v.querySelectorAll('h1').forEach(h=>{if(hd.contains(h)||h.classList.contains('ds-h1b'))return;h.classList.add('ds-h1b');h.setAttribute('aria-level','2');});}
+function demote(v,hd){v.querySelectorAll('h1').forEach(h=>{if(hd.contains(h)||h.classList.contains('ds-h1b')||h.closest('.ta7hd'))return; /* V3.1.490: tab kökünün başlığı (ta297 .ta7hd) — ta297 ilə ping-pong yox */h.classList.add('ds-h1b');h.setAttribute('aria-level','2');});}
 function header(tab){const v=document.getElementById('view');if(!v)return;
  const h=(location.hash||'#home').split('?')[0];
  if(tab==='today')return; /* Bu gün: loqo + sağda dil · AI Asistan · Profil — artıq standart sıradır */
