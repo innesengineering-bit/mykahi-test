@@ -44,8 +44,14 @@ const EDGE=/^([^A-Za-zƏəĞğİıÖöÜüÇçŞşА-Яа-яЁё«"(\d]*)([\s\S]
 function tr1(s,m){
  let v=core(s,m);if(v!=null)return v;
  const e=s.match(EDGE);if(e&&(e[1]||e[3])&&e[2]){v=core(e[2],m);if(v!=null)return e[1]+v+e[3];}
+ /* V3.1.493: «6 200 addım», «hədəf 7 000» — rəqəm + söz (addımda cəm forması) */
+ const NR='[~≈]?\\d[\\d \\u00a0\\u202f.,]*';
+ let q=s.match(new RegExp('^('+NR+') (\\S.*)$'));if(q){const w=q[2]==='addım'?STEP(q[1],m):core(q[2],m);if(w!=null)return q[1]+' '+w;}
+ q=s.match(new RegExp('^(\\S.*?) ('+NR+')$'));if(q){const w=core(q[1],m);if(w!=null)return w+' '+q[2];}
  return null;
 }
+function STEP(ns,m){const n=parseInt(String(ns).replace(/\D/g,''),10)||0;const w=core('addım',m);if(w==='step')return n===1?'step':'steps';
+ if(w==='шаг'){const a=n%10,b=n%100;return a===1&&b!==11?'шаг':a>=2&&a<=4&&(b<12||b>14)?'шага':'шагов';}return w;}
 function tr(s0,L){const v=tr0(s0,L);if(v!=null||!/\S\s*\n\s*\S/.test(s0))return v; /* V3.1.245: çoxsətirli düyün (məs. nahar qaydasının iki sətri) — tapılmasa hər sətir ayrıca */
  let hit=0;const xs=s0.split('\n').map(p=>{if(!p.trim())return p;const x=tr0(p,L);if(x!=null){hit++;return x;}return p;});return hit?xs.join('\n'):null;}
 function tr0(s0,L){
@@ -63,6 +69,7 @@ function tr0(s0,L){
 const T=(s,L)=>{L=L||lang();if(L==='az')return s;return tr(String(s),L)||s;};
 /* ── 2) M.t sarğısı */
 const t0=M.t;M.t=s=>{const a=t0(s);return lang()==='az'?a:T(a);};
+M.tStep=n=>{const L=lang();if(L==='az')return 'addım';const m=MAP[L];return (m&&m.size&&STEP(String(n),m))||T('addım');}; /* V3.1.493: «6 200 steps / шагов» */
 /* ── 3) DOM keçidi */
 const SKIP='script,style,textarea,input,noscript,svg,pre,code,[contenteditable],[data-i18n-skip],[translate="no"],.i18p,.i18w,.lm196,.k2u';
 const TX=new WeakMap(); /* mətn düyünü → [AZ mənbə, qoyduğumuz mətn] */
