@@ -6945,6 +6945,8 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Nahar abunəliyin","Ваша подписка на обеды","Your lunch subscription"],
 ["Sıradakı","Следующий","Up next"],
 /* V3.1.494: A1/A3 */
+["Abunə naharın", "Ваш обед по подписке", "Your subscription lunch"],
+["KAHI gətirir — ayrıca sifariş lazım deyil", "KAHI привезёт — отдельный заказ не нужен", "KAHI delivers it — no separate order needed"],
 ["Çatdırılma günü vəziyyət burada görünür: Hazırlanır → Yolda → Çatdırıldı (DEMO).", "В день доставки статус виден здесь: Готовится → В пути → Доставлено (DEMO).", "On delivery day the status shows here: Preparing → On the way → Delivered (DEMO)."],
 ["Görüş sorğun · təsdiq gözlənilir", "Ваш запрос на приём · ждёт подтверждения", "Your appointment request · awaiting confirmation"],
 ["Görüş sorğun təsdiq gözləyir", "Ваш запрос на приём ждёт подтверждения", "Your appointment request is awaiting confirmation"],

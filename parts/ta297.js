@@ -539,8 +539,11 @@ const art326=m=>{const d=String(m&&m.dish||'').toLowerCase();if(!d||m.none||/tap
  const sw327=(s,m)=>{const cut=s.at-120;const k=String(m.key||'').replace(':','_');if(!k)return '';
   return n<cut?`<button class="ta7o ta7sw" data-go="#nutrition-swap-${E(k)}" aria-label="${E(t('Yeməyi dəyiş'))}: ${E(t(m.dish))}">${E(t('Dəyiş'))}</button>`
    :`<span class="ta7lk" title="${E(t('Dəyişmək vaxtı keçib'))}">${ic('lock',13)}${E(t('Bağlanıb'))}</span>`;};
+ /* V3.1.495 (A1-6): bu günün naharı artıq KAHI-dan gəlirsə (abunə və ya sifariş) — nahar yerində onu göstər, «Sifariş et» yox */
+  const KL=(()=>{try{const L=M.NC4&&M.NC4.lunch&&M.NC4.lunch((new Date().getDay()+6)%7);if(L&&L.n)return {n:L.n,ph:IMG(L.f),tag:t('Abunə naharın')+(L.st?' · '+t(L.st)+' · DEMO':'')};
+   const T=M.TODAY();const o=(M.ST.orders||[]).find(o=>o&&!o.cancelled&&!o.done&&String((o.when&&o.when.d)||o.at||'').slice(0,10)===T);const i0=o&&(o.items||[]).find(i=>i&&M.BYID[i.id]);if(i0){const b=M.BYID[i0.id];return {n:b.n,ph:IMG(b.img),tag:t('Sifarişin')};}}catch(e){}return null;})();
  const rows=SL.map(s=>slotMeals(ms,s).map(m=>{const it=itemOf(m),on=ea.includes(m.key),ph=(it&&IMG(it.img))||(S325c?art326(m):'');const nowr=s.k===cur&&!on;
-  const L=s.k==='l'?ls():null;const ord=nowr&&it&&!m.blocked&&(s.k!=='l'||(L&&L.open));
+  const L=s.k==='l'?ls():null;const ord=nowr&&it&&!m.blocked&&(s.k!=='l'||(L&&L.open&&!KL));
   return `<div class="ta7row${nowr?' ta7now':''}"><button class="ta7ok" data-act="eat" data-k="${E(m.key)}" aria-pressed="${on}" aria-label="${E(t('Yedim'))}: ${E(t(m.dish))}">${on?ic('check',18):''}</button>
   ${ph?`<img class="ta7th" src="${ph}" alt="">`:`<span class="ta7th" aria-hidden="true"></span>`}
   <button class="ta7nm"${it?` data-go="#nutrition-meal-${E(it.id)}"`:''}><b>${E(t(m.dish))}</b><span class="ta7s">${hm(s.at)} · ${E(t(s.lbl))}${m.blocked?'':' · '+gq(m.kcal)+' '+E(t('kkal'))+E(por(m,it))}${nowr?' · '+E(t('indi')):''}</span></button>
@@ -549,7 +552,10 @@ const art326=m=>{const d=String(m&&m.dish||'').toLowerCase();if(!d||m.none||/tap
  let top='';if(S325c){const tot=ms.length,dn=ms.filter(m=>ea.includes(m.key)).length;
   const ring2=ring.replace('<span class="ta7s">'+E(t('Su')),`<span class="ta7s">${E(t('Öyünlər'))} · ${dn} / ${tot}</span><div class="ta7bar"><i style="width:${tot?Math.round(dn/tot*100):0}%;background:#195435"></i></div><span class="ta7s">`+E(t('Su')));
   const ns=SL.find(x=>x.k===cur);const nm=ns&&slotMeals(ms,ns).find(m=>!ea.includes(m.key));
-  let hero='';if(nm){const it=itemOf(nm),ph=(it&&IMG(it.img))||art326(nm);const L=ns.k==='l'?ls():null;const ord=it&&!nm.blocked&&(ns.k!=='l'||(L&&L.open));
+  let hero='';if(nm&&ns.k==='l'&&KL){hero=`<section class="ta7nx"><div class="ta7nxp">${KL.ph?`<img src="${KL.ph}" alt="">`:''}<span class="ta7nxb">${E(t('Növbəti öyün'))} · ${hm(ns.at)}</span></div>
+   <div class="ta7nxt"><p class="ta7nxs">${E(t(ns.lbl))} · ${E(KL.tag)}</p><b>${E(t(KL.n))}</b><span class="ta7s">${E(t('KAHI gətirir — ayrıca sifariş lazım deyil'))}</span>
+   <div class="ta7nxa"><button class="ta7nxe" data-act="eat" data-k="${E(nm.key)}" aria-pressed="false">${ic('check',18)} ${E(t('Yedim'))}</button></div></div></section>`;}
+  else if(nm){const it=itemOf(nm),ph=(it&&IMG(it.img))||art326(nm);const L=ns.k==='l'?ls():null;const ord=it&&!nm.blocked&&(ns.k!=='l'||(L&&L.open));
    hero=`<section class="ta7nx"><div class="ta7nxp"><img src="${ph}" alt=""><span class="ta7nxb">${E(t('Növbəti öyün'))} · ${hm(ns.at)}</span></div>
    <div class="ta7nxt"><p class="ta7nxs">${E(t(ns.lbl))}</p><b>${E(t(nm.dish))}</b>${nm.blocked?'':`<span class="ta7s">${gq(nm.kcal)} ${E(t('kkal'))}${E(por(nm,it))}</span>`}
    <div class="ta7nxa">${ord?`<button class="ta7nxo" data-c120="cta" data-act="ta297order" data-id="${E(it.id)}">${E(t('Sifariş et'))}</button>`:''}<button class="ta7nxe" data-act="eat" data-k="${E(nm.key)}" aria-pressed="false">${ic('check',18)} ${E(t('Yedim'))}</button></div></div></section>`;}

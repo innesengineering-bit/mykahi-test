@@ -896,6 +896,7 @@ wrapR('care',(h,b)=>{
    else if(stg<2){const btn=r?(ui().cm232ed===r.id?edBox(r.id):`<button class="btn o sm" data-act="cm232ed" data-v="${E(r.id)}">${t('Vaxtı dəyiş')}</button>`):(mxr?`<button class="btn o sm" data-act="cm232rs" data-v="${E(mxr.id)}">${t('Vaxtı dəyiş')}</button>`:'');
     if(btn)h=h.replace(/(<button class="lnk c62cx")/,btn+'$1');}}}
  if(b==='inbox'){const cx=cancelledAll();
+  try{if(bkL().some(actv))h=h.replace(/<section class="card flat"><small class="muted">[^<]*Hələ müraciət yoxdur\.[^<]*<\/small><\/section>/,'');}catch(e){} /* V3.1.495 (A3): aktiv görüş sorğusu varsa «Hələ müraciət yoxdur» yazılmasın */
   h=h.replace(/<small class="muted">[^<]*Hələ müraciət yoxdur\.[^<]*<\/small>/,`<small class="muted">${cx.length?t('Aktiv müraciət yoxdur.'):t('Hələ müraciət yoxdur. Mütəxəssisə, klinikaya və ya analiz üçün sorğu göndərəndə burada görünəcək.')}</small>`);
   if(cx.length){const blk=`<section class="card flat cm231cxl"><b class="cm231hh">${t('Ləğv edilənlər')}</b><div class="list">${cx.map(cxRow).join('')}</div></section>`;
    const i=h.indexOf('<div class="c62four"');h=i>=0?h.slice(0,i)+blk+h.slice(i):h+blk;}}
@@ -1412,7 +1413,8 @@ function bookSec(d){const s=bkS(d.id);const fm=(d.fmt||[]).filter(f=>DUR[f]);if(
 function card3(d){const fs=slotsFor(d.id,null,14)[0];const fm=(d.fmt||[]).filter(f=>DUR[f]).map(f=>t(FMTS[f])).join(' · ');
  return `<button class="card flat li mx26c e3card" data-go="#experts-${E(d.id)}">${photo(d)}<span class="t"><b>${E(d.n)}</b>${roleB(d)}<small class="muted">${E(t(d.r||''))}</small>${fm?`<small>${E(fm)}</small>`:''}<small class="e3fs">${fs?t('İlk boş vaxt')+': '+E(dayS(fs.local_date))+', '+fs.local_time+' ('+t('nümunə')+')':t('Yaxın 14 gündə boş vaxt yoxdur')}</small>${verB(d)}</span><span class="chev">${sv('chev',16)}</span></button>`;}
 const bkRow=b=>`<button class="li" data-go="#experts-bk-${E(b.id)}"><span class="t"><b>${E(docN(b.specialist_id))}</b><small class="muted">${E(dayL(b.local_date))} · ${E(b.local_time)} · ${E(t(FMTS[b.format]||''))}</small></span>${stP(b)}</button>`;
-const legRows=()=>mxReq().filter(x=>x&&x.st!=='x'&&x.st!=='done').map(x=>`<button class="li" data-go="#care-r-m${E(x.id)}"><span class="t"><b>${E(docN(x.doc))}</b><small class="muted">${t('Köhnə sorğu (koordinator zəngi ilə)')}${x.day?' · '+E(fd(x.day)):''}${x.slot?' · '+E(t(x.slot)):''}</small></span><span class="pill s">${t(x.st==='ok'?'Təsdiqləndi':'Göndərildi')}</span></button>`).join('');
+/* V3.1.495 (A1-5): #care-inbox köhnə sorğunu öz siyahısında (allReq) göstərir — burada təkrarlanmasın */
+const legRows=()=>/^#care-inbox/.test(location.hash)?'':mxReq().filter(x=>x&&x.st!=='x'&&x.st!=='done').map(x=>`<button class="li" data-go="#care-r-m${E(x.id)}"><span class="t"><b>${E(docN(x.doc))}</b><small class="muted">${t('Köhnə sorğu (koordinator zəngi ilə)')}${x.day?' · '+E(fd(x.day)):''}${x.slot?' · '+E(t(x.slot)):''}</small></span><span class="pill s">${t(x.st==='ok'?'Təsdiqləndi':'Göndərildi')}</span></button>`).join('');
 function myBk(empty){const L=bkL();const act=L.filter(actv),old=L.filter(b=>!actv(b)).slice(0,3);const lg=legRows();
  if(!L.length&&!lg)return empty?`<section class="card e3my cm230keep"><b class="h2">${t('Görüşlərim')}</b><small class="muted">${t('Görüşlərin burada görünəcək.')}</small></section>`:'';
  return `<section class="card e3my cm230keep"><b class="h2">${t('Görüşlərim')}</b><div class="list">${act.concat(old).map(bkRow).join('')}${lg}</div><button class="lnk" data-go="#care-inbox">${t('Bütün müraciətlərim')} ›</button></section>`;}
