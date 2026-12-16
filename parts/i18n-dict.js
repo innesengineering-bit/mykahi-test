@@ -6943,4 +6943,6 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["{x} ₼ / nahar","{x} ₼ за обед","{x} ₼ per lunch"],
 ["Nahar abunəliyin","Ваша подписка на обеды","Your lunch subscription"],
 ["Sıradakı","Следующий","Up next"],
+["Qeyd etdikcə dolur","Заполняется по мере записей","Fills up as you log"],
+["Həftəlik nəticələr və trend","Недельные итоги и динамика","Weekly results and trend"],
 ];
