@@ -38,7 +38,7 @@ function quizHTML(){const q=U();const z=q.qz;if(!z)return '';const k=z.i;
   return `<section class="card dq332q" aria-live="polite"><b class="h2">${t('Viktorina bitdi')}: ${ok} / ${z.qs.length}</b>
    ${S444&&ok===z.qs.length?`<p>${t(z.rc?'Təbriklər! «Bilik nişanı» qazandın və yeni resept açıldı.':'Təbriklər! «Bilik nişanı» qazandın.')}</p>${badge()}${z.rc?rcpCard(z.rc,1):''}`
    :S444?`<p>${t('Hədiyyə üçün 3 sualın hamısına düz cavab lazımdır. Gələn həftə yeni viktorina açılacaq.')}</p>`
-   :r?`<p>${t('Təbriklər! KAHI-dan hədiyyən')}: <b>−${PCT}%</b> ${t('növbəti sifarişə')}</p><p class="dq332c">${E(r.code)}</p><small class="muted">${t('Kod 14 gün etibarlıdır və «Promo kod» bölməsində saxlanılır.')} ${t('Maketdə endirim ödənişə avtomatik tətbiq olunmur.')}</small>${isOwner()?`<small class="muted">${t('DEMO — endirim məbləği sahib təsdiqini gözləyir.')}</small>`:''}<button class="btn o full" data-go="#codes">${t('Kodlarıma bax')}</button>`
+   :r?`<p>${t('Təbriklər! KAHI-dan hədiyyən')}: <b>−${PCT}%</b> ${t('növbəti sifarişə')}</p><p class="dq332c">${E(r.code)}</p><small class="muted">${t('Kod 14 gün etibarlıdır və «Promo kod» bölməsində saxlanılır.')} ${t('Maketdə endirim ödənişə avtomatik tətbiq olunmur.')}</small><small class="muted">${t('DEMO — endirim məbləği sahib təsdiqini gözləyir.')}</small><button class="btn o full" data-go="#codes">${t('Kodlarıma bax')}</button>`
    :`<p>${t('Hədiyyə üçün 3 sualın hamısına düz cavab lazımdır. Gələn həftə yeni viktorina açılacaq.')}</p>`}
    <button class="btn l full" data-act="dq332x">${t('Bağla')}</button></section>`;}
  const i=z.qs[k];const ans=z.a[k];

@@ -353,7 +353,7 @@ const callLnk=()=>{const th=telHref();return th?`<a class="btn o sm s231cb" href
 function doneHTML(o){const k=stK(o);const pk=isPick(o);
  return `<section class="card center s231done cm230keep"><span class="ic big">${ic('check',28)}</span><h1 class="h1">${t('Sifariş qəbul edildi')}</h1>
  <p class="lead">${t('Maket — sifariş mətbəxə real göndərilmir, ödəniş alınmır.')}</p>
- <dl class="s231kv"><dt>${t('Nömrə')}</dt><dd>${E(o.id)}</dd><dt>${t('Status')}</dt><dd><span class="s231pill ${stCls(o)}">${E(stTxt(o))}</span></dd>
+ <dl class="s231kv"><dt>${t('Nömrə')}</dt><dd>${E(o.id)}</dd><dt>${t('Status')}</dt><dd><span class="s231pill ${stCls(o)}">${E(stTxt(o))}${o.sent?'':' · DEMO'}</span></dd>
  ${o.when?`<dt>${pk?t('Hazır olur'):t('Çatdırılma')}</dt><dd>${E(dayFull(o.when.d))}${o.when.s?' · '+E(o.when.s):''}</dd>`:''}
  <dt>${pk?t('Harada'):t('Ünvan')}</dt><dd>${E(pk?BR:String(o.place||howOf(o)).replace(/^Çatdırılma · /,''))}</dd><dt>${t('Məbləğ')}</dt><dd>${money(o.total)}</dd></dl>
  ${pk?`<small class="muted" style="display:block;margin-top:6px">${ic('pin',14)} ${E(ADDR)} · ${t(HOURS)}</small>${placeActs()}`:''}
@@ -382,7 +382,7 @@ const LSLOT_233=['12:00–12:30','12:30–13:00','13:00–13:30','13:30–14:00'
 const LSLOT=(()=>{try{const c=KAHI_SLOTS.lunch();return win(c.a,c.b,c.st);}catch(e){return LSLOT_233;}})();
 function ordCard(o){const k=stK(o);const id=E(o.id);
  return `<section class="card s231oc cm230keep"><div class="row sp"><b>${t('Sifariş')} ${id}</b><b>${money(o.total)}</b></div>
- <div class="row sp" style="margin-top:4px;gap:8px"><small class="muted">${t('Sifariş verilib')}: ${E(fmtD(o.at))} · ${E(isPick(o)?t('Götürmə')+' · '+BR:t('Çatdırılma'))}</small><span class="s231pill ${stCls(o)}">${E(stTxt(o))}</span></div>
+ <div class="row sp" style="margin-top:4px;gap:8px"><small class="muted">${t('Sifariş verilib')}: ${E(fmtD(o.at))} · ${E(isPick(o)?t('Götürmə')+' · '+BR:t('Çatdırılma'))}</small><span class="s231pill ${stCls(o)}">${E(stTxt(o))}${o.sent?'':' · DEMO'}</span></div>
  ${o.when&&live(o)?`<span class="sm2">${E(whenTxt(o))}</span>`:''}<span class="sm2">${E((o.items||[]).map(x=>(x.n||'')+' × '+x.q).join(', '))}</span>
  <div class="s231row"><button class="btn${live(o)?'':' o'} sm" data-go="#track-${id}">${live(o)?t('Sifarişi izlə'):t('Ətraflı')}</button><button class="btn o sm" data-act="s231re" data-v="${id}">${t('Yenidən sifariş et')}</button>${k===0&&!o.cancelled?`<button class="btn o sm danger" data-act="s231cx" data-v="${id}">${t('Ləğv et')}</button>`:''}${live(o)?callLnk():''}</div>${cxCall(o)}</section>`;}
 /* V3.1.232 · X13: ləğv edilən abunələr tarixçədə */

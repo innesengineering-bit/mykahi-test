@@ -24,10 +24,10 @@ IC.rs='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="curre
 const PLANK=['weights','eaten','swaps','choice','home','shopChk','adj','adjLog','planDay','planView','log','goals','progs'];
 const PROFK=['goal','sex','age','height','weight','activity','tier','setup','diet','allergies','dislikes','meals','special','specialOk','water','sleep','steps','act'];
 const RS=[
- ['plan','Planı sıfırla','Məqsəd, bədən ölçüləri, allergiya, gündəlik və plan silinir. Hesab, sifariş və abunə qalır.',st=>{const F=M.fresh();PLANK.forEach(k=>{st[k]=F[k];});st.profile=st.profile||{};PROFK.forEach(k=>{if(k in F.profile)st.profile[k]=F.profile[k];else delete st.profile[k];});if(st.ui){delete st.ui.e2;delete st.ui.pf;delete st.ui.q23;}}],
+ ['plan','Planı sıfırla','Məqsəd, bədən ölçüləri, allergiya, gündəlik və plan silinir. Hesab, sifariş və abunə qalır.',st=>{const F=M.fresh();PLANK.forEach(k=>{st[k]=F[k];});st.profile=st.profile||{};PROFK.forEach(k=>{if(k in F.profile)st.profile[k]=F.profile[k];else delete st.profile[k];});if(st.ui){delete st.ui.e2;delete st.ui.pf;delete st.ui.q23;}delete st.pj381;}], /* V3.1.494: ödənilmiş fərdi plan da silinir */
  ['cart','Səbəti və sifarişləri təmizlə','Səbət boşalır, sifariş tarixçəsi silinir.',st=>{st.cart=[];st.orders=[];}],
- ['sub','Abunəni sil','Aktiv abunə, fasilə və abunə tarixçəsi silinir.',st=>{st.sub={status:'none'};delete st.s232subs;}],
- ['demo','Demo istifadəçidən çıx','Demo (Aysel, Leyla, Rəşad, Murad) məlumatı silinir, təmiz qonaq kimi açılır.',null],
+ ['sub','Abunəni sil','Aktiv abunə, fasilə və abunə tarixçəsi silinir.',st=>{st.sub={status:'none'};delete st.s232subs;delete st.nc360;}], /* V3.1.494: nahar abunəsi də */
+ ['demo','Demo istifadəçidən çıx','Bu telefondakı bütün məlumat (demo daxil) silinir, təmiz qonaq kimi açılır. Sahib rejimi qalır.',null],
  ['all','Hamısını sıfırla — yeni qeydiyyat','Hesab, plan, sifariş, abunə, sahib rejimi — hamısı silinir. Tətbiq ilk dəfə açılmış kimi olur.',null]];
 function wipeAll(keepOwner){try{M.save=()=>{};}catch(e){}const keep=(()=>{try{return localStorage.getItem('kahi_lang');}catch(e){return null;}})();const own=(()=>{try{return keepOwner?localStorage.getItem('kahi_sahib'):null;}catch(e){return null;}})();
  try{localStorage.clear();if(keep)localStorage.setItem('kahi_lang',keep);if(own)localStorage.setItem('kahi_sahib',own);}catch(e){}
@@ -41,7 +41,8 @@ function rsOpen(){rsClose();const w=document.createElement('div');w.className='s
  ${RS.map(([k,l,d])=>`<button type="button" class="s252o${k==='all'?' d':''}" data-k="${k}"><b>${tt(l)}</b><small>${tt(d)}</small></button>`).join('')}
  <button type="button" class="btn o full s252x">${tt('Bağla')}</button></div>`;
  w.addEventListener('click',e=>{if(e.target===w||e.target.closest('.s252x')){rsClose();return;}const o=e.target.closest('.s252o');if(!o)return;e.preventDefault();e.stopPropagation();
-  if(!o.classList.contains('arm')){w.querySelectorAll('.s252o.arm').forEach(x=>{x.classList.remove('arm');x.querySelector('em')&&x.querySelector('em').remove();});o.classList.add('arm');o.insertAdjacentHTML('beforeend',`<em>${tt('Təsdiq üçün yenidən toxun')}</em>`);return;}
+  if(!o.classList.contains('arm')){w.querySelectorAll('.s252o.arm').forEach(x=>{x.classList.remove('arm');x.querySelector('em')&&x.querySelector('em').remove();});o.classList.add('arm');o.dataset.at=Date.now();o.insertAdjacentHTML('beforeend',`<em>${tt('Təsdiq üçün yenidən toxun')}</em>`);return;}
+  if(Date.now()-(+o.dataset.at||0)<280)return; /* V3.1.494: ikiqat toxunuş təsdiqi keçməsin */
   const k=o.dataset.k;const R=RS.find(x=>x[0]===k);
   if(k==='all')return wipeAll(false);if(k==='demo')return wipeAll(true);
   try{R[3](M.ST);M.save();}catch(err){console.error('s252',err);}rsClose();try{M.render(true);}catch(e){}try{M.toast(tt(R[1])+' — '+tt('hazırdır'));}catch(e){}});

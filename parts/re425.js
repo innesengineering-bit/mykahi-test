@@ -34,11 +34,11 @@ const IC={bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20a
 /* ── Həftəlik hədəf (P1·9) — zəncir yox: həftədə 5 nahardan 4-ü = tamam; fasilə həftəsi sayılmır */
 function weekCount(ref){const a=mon(ref||new Date());const z=new Date(a);z.setDate(z.getDate()+7);let n=0;
  const rt=NC().rt||{};Object.keys(rt).forEach(k=>{const x=new Date(k+'T12:00:00');if(x>=a&&x<z&&rt[k]&&rt[k].ate)n++;});
- (M.ST.orders||[]).forEach(o=>{const x=new Date(o&&(o.at||o.date||o.d)||0);if(x>=a&&x<z)n+=Math.max(1,(o.items||[]).filter(i=>i&&i.id).reduce((s,i)=>s+(+i.q||1),0)>0?1:0);});
+ (M.ST.orders||[]).forEach(o=>{if(!o||o.cancelled)return;const x=new Date(o&&(o.at||o.date||o.d)||0);if(x>=a&&x<z)n+=Math.max(1,(o.items||[]).filter(i=>i&&i.id).reduce((s,i)=>s+(+i.q||1),0)>0?1:0);});
  return Math.min(n,7);}
 /* ── Loyallıq (P1·10) — hər 10 KAHI naharından 1-i hədiyyə (DEMO) */
 function loyalN(){let n=0;const rt=NC().rt||{};Object.keys(rt).forEach(k=>{if(rt[k]&&rt[k].ate)n++;});
- (M.ST.orders||[]).forEach(o=>{(o&&o.items||[]).forEach(i=>{n+=(+i.q||1);});});return n;}
+ (M.ST.orders||[]).forEach(o=>{if(!o||o.cancelled)return;(o.items||[]).forEach(i=>{n+=(+i.q||1);});});return n;} /* V3.1.494: ləğv olunmuş sifariş sayılmır */
 /* ── Həftəlik hesabat (P1·8) */
 function report(){const last=new Date();last.setDate(last.getDate()-7);const rt=NC().rt||{};const a=mon(last);const z=new Date(a);z.setDate(z.getDate()+7);
  let ate=0,rs=0,rn=0;Object.keys(rt).forEach(k=>{const x=new Date(k+'T12:00:00');if(x>=a&&x<z){if(rt[k].ate)ate++;if(rt[k].r){rs+=rt[k].r;rn++;}}});
@@ -71,7 +71,7 @@ function homeBlock(){const c=today();const r=R();const s=sub();const w=weekCount
   ${o?`<button type="button" class="ch rp" data-act="re425again"><span class="i">${ic(IC.again)}</span><span><b>${E(t('Yenə sifariş et'))}</b><small>${E(String((o.items[0]||{}).n||''))}${o.items.length>1?' +'+(o.items.length-1):''}</small></span></button>`:''}
  </div>`:''}</section>`;}
 A.re425x=()=>{const r=R();if(r.day)r.day.x=1;save();M.render&&M.render(true);};
-A.re425again=()=>{const o=lastOrder();if(!o)return;let n=0;o.items.forEach(i=>{try{if(i&&i.id){M.addCart(i.id,+i.q||1);n++;}}catch(e){}});save();
+let agAt=0;A.re425again=()=>{if(Date.now()-agAt<1500)return;agAt=Date.now();const o=lastOrder();if(!o)return;let n=0;const inC=new Set((M.ST.cart||[]).map(c=>c&&(c.id||c[0])));o.items.forEach(i=>{try{if(i&&i.id&&!inC.has(i.id)){M.addCart(i.id,+i.q||1);n++;}}catch(e){}}); /* V3.1.494: ikiqat toxunuş miqdarı ikiqatlamasın */save();
  M.toast&&M.toast(n?t('Son sifarişin səbətə əlavə olundu'):t('Bu yeməklər hazırda menyuda yoxdur'));if(n)(M.go||(h=>location.hash=h))('#nutrition-cart');};
 
 /* ── Simulyasiya olunmuş telefon bildirişi (gündə 1 dəfə, icazə verilibsə) */
