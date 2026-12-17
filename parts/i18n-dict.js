@@ -6949,6 +6949,19 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 /* V3.1.498: WG1 çəki kartı */
 /* V3.1.499: agent C tərcüməsiz sətirlər (dəvət, demo hesablar) */
 /* V3.1.499: AI birbaşa cavablar */
+/* V3.1.500: simulyasiya P2 düzəlişləri */
+["Arıqlamaq üçün hədəf çəki indiki çəkidən az olmalıdır.", "Для похудения целевой вес должен быть меньше текущего.", "To lose weight, your target must be below your current weight."],
+["Kökəlmək üçün hədəf çəki indiki çəkidən çox olmalıdır.", "Для набора веса целевой вес должен быть больше текущего.", "To gain weight, your target must be above your current weight."],
+["Bir porsiya 3000 q-dan çox ola bilməz — rəqəmi yoxla", "Порция не может быть больше 3000 г — проверьте число", "A portion can't be more than 3000 g — check the number"],
+["Teriyaki toyuq", "Курица терияки", "Teriyaki chicken"],
+["Somon bowl", "Боул с лососем", "Salmon bowl"],
+["Yedin", "Съедено", "Eaten"],
+["Yeniləmə", "Продление", "Renewal"],
+["Keçmiş günlər göstərilmir — abunə növbəti iş günündən başlayır.", "Прошедшие дни не показаны — подписка начинается со следующего рабочего дня.", "Past days aren't shown — the subscription starts on the next working day."],
+["Bu sualda kömək edə bilmirəm.", "С этим вопросом я помочь не могу.", "I can't help with that question."],
+["Mən myKAHI köməkçisiyəm: menyu, sifariş, qidalanma planı, allergiya və sağlam vərdişlər barədə soruşa bilərsən.", "Я помощник myKAHI: спрашивайте о меню, заказах, плане питания, аллергии и здоровых привычках.", "I'm the myKAHI assistant: ask me about the menu, orders, your nutrition plan, allergies and healthy habits."],
+["Profili dəyişmək:", "Изменить профиль:", "Edit your profile:"],
+["Profil səhifəsində ad, ünvan, qidalanma seçimləri və allergiyalar var — dəyişmək istədiyin sətrə toxun.", "На странице профиля есть имя, адрес, настройки питания и аллергии — нажмите на строку, которую хотите изменить.", "Your profile page has your name, address, nutrition settings and allergies — tap the line you want to change."],
 ["Dostunu dəvət et:","Пригласите друга:","Invite a friend:"],
 ["Profil → «Dostunu dəvət et». Linki və ya QR kodu paylaş; dostun ilk sifarişində endirim alır, sən də bonus qazanırsan (maketdə DEMO).","Профиль → «Пригласи друга». Поделитесь ссылкой или QR-кодом: друг получит скидку на первый заказ, а вы — бонус (в макете DEMO).","Profile → «Invite a friend». Share the link or QR code: your friend gets a discount on their first order and you earn a bonus (DEMO in the mockup)."],
 ["Bu günün naharı #-dək sifariş olunur", "Обед на сегодня заказывается до #", "Today's lunch can be ordered until #"],
