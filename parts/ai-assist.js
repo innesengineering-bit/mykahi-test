@@ -164,7 +164,7 @@ function answer(query,ctx){ctx=ctx||{};const kb=kbOf(ctx);const lv=LV.includes(c
   if(lv!=='short'){if(a.mission)h+=`<p>${E(a.mission)}</p>`;if((a.problems||[]).length)h+=`<p><b>Hansı problemləri həll edir:</b></p><ul>${li(a.problems,lv==='full'?8:3)}</ul>`;
    if((a.value||[]).length)h+=`<p><b>Sənə nə verir:</b></p><ul>${li(a.value,lv==='full'?8:4)}</ul>`;}
   if(lv==='full'){if((a.audience||[]).length)h+=`<p><b>Kim üçündür:</b> ${E(a.audience.join(', '))}</p>`;if(a.differs)h+=`<p><b>Fərqi:</b> ${E(a.differs)}</p>`;if((a.notYet||[]).length)h+=`<p><b>Hələ yoxdur (dürüst):</b></p><ul>${li(a.notYet,6)}</ul>`;}
-  h+=`<p>Aşağıda 4 tab var: ${(kb.tabs||[]).map(t=>E(t.name)).join(' · ')}.</p>`;
+  h+=`<p>Aşağıda ${(kb.tabs||[]).length} tab var: ${(kb.tabs||[]).map(t=>E(t.name)).join(' · ')}.</p>`;
   return R({text:h,actions:[{label:'Bütün bölmələri izah et',ask:'Bütün bölmələri izah et'},{label:'Addım-addım göstər',ask:'Addım-addım göstər'},{label:'Maksimum necə faydalanım?',ask:'Maksimum necə faydalanım?'}]});}
  if(intent==='tabs'){const T=kb.tabs||[];const h=`<p>Tətbiqdə ${T.length} tab var (aşağıda). Profil və AI Asistan yuxarı sağdadır.</p><ol>${T.map(t=>`<li><b>${E(t.name)}</b> — ${E(t.purpose||'')}${lv!=='short'&&t.when?` <i>${E(t.when)}</i>`:''}${lv==='full'&&t.signature?` · ${E(t.signature)}`:''}</li>`).join('')}</ol>`;
   return R({text:h,actions:T.flatMap(t=>goA(ctx,t.name,t.route)).concat(goA(ctx,'Tətbiq xəritəsi','#ai-map'))});}

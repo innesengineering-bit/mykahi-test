@@ -113,8 +113,8 @@ function onMut(list){if(SAHIB())return;list.forEach(r=>{if(r.type==='childList')
  if(!sched){sched=true;Promise.resolve().then(flush);}}
 function observe(){if(MO)return;MO=new MutationObserver(onMut);MO.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});}
 /* ── qeydlər (dürüstlük): Köməkçi cavabları və hüquqi mətnlər hələlik AZ */
-const NOTE={ru:{ai:'Ответы помощника пока на азербайджанском языке.',legal:'Юридические тексты пока только на азербайджанском языке.',mt:'Машинный перевод — может быть неточным.'},
- en:{ai:'Assistant answers are in Azerbaijani for now.',legal:'Legal texts are in Azerbaijani only for now.',mt:'Machine translation — may be inaccurate.'}};
+const NOTE={ru:{ai:'Ответы ассистента переведены автоматически; редкие ответы могут остаться на азербайджанском.',legal:'Юридические тексты пока только на азербайджанском языке.',mt:'Машинный перевод — может быть неточным.'},
+ en:{ai:'Assistant answers are machine-translated; a few rare answers may still be in Azerbaijani.',legal:'Legal texts are in Azerbaijani only for now.',mt:'Machine translation — may be inaccurate.'}};
 function notes(){
  const L=lang();const v=document.getElementById('view');if(!v)return;
  v.querySelectorAll('.i18n-note').forEach(x=>{if(L==='az'||x.dataset.l!==L)x.remove();});
