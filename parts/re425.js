@@ -66,7 +66,7 @@ function homeBlock(){const c=today();const r=R();const s=sub();const w=weekCount
  return `<section class="re425h" aria-label="${E(t('Sənə xəbər'))}">
  ${c?`<div class="re425n"><span class="i">${ic(IC[c.ic]||IC.bell)}</span><div class="tx"><b>${E(c.ti)}</b><small>${E(c.tx)}</small><div class="ac"><button type="button" class="go" data-go="${c.go}">${E(c.cta)} →</button><button type="button" class="all" data-go="#bildiris">${E(t('Bütün xəbərlər'))}</button></div></div><button type="button" class="x" data-act="re425x" aria-label="${E(t('Bağla'))}">×</button></div>`:''}
  ${(w||L||o||s)?`<div class="re425s">
-  <button type="button" class="ch" data-go="#bildiris" aria-label="${E(t('Həftəlik nahar hədəfi'))}"><span class="i">${ic(IC.target)}</span><span><b>${paused?E(t('Fasilə həftəsi')):(w>=4?'✓ '+E(t('Hədəf tamam')):w+'/4 '+E(t('nahar')))}</b><small>${E(t('Həftəlik nahar hədəfi'))}</small></span></button>
+  <button type="button" class="ch" data-go="#bildiris" aria-label="${E(t('Həftəlik nahar hədəfi'))}"><span class="i">${ic(IC.target)}</span><span><b>${paused?E(t('Fasilə həftəsi')):(w>=4?'✓ '+E(t('Hədəf tamam')):w+'/4 '+E(t('nahar')))}</b><small>${E(t('Bu həftə'))}</small></span></button>
   <button type="button" class="ch" data-go="#bildiris" aria-label="${E(t('Hər 10 nahardan 1-i hədiyyə'))}"><span class="i">${ic(IC.gift)}</span><span><b>${L%10}/10</b><small>${E(t('Hədiyyə nahara'))}</small></span></button>
   ${o?`<button type="button" class="ch rp" data-act="re425again"><span class="i">${ic(IC.again)}</span><span><b>${E(t('Yenə sifariş et'))}</b><small>${E(String((o.items[0]||{}).n||''))}${o.items.length>1?' +'+(o.items.length-1):''}</small></span></button>`:''}
  </div>`:''}</section>`;}
