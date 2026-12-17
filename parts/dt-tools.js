@@ -263,7 +263,8 @@ function entry(){if(!/^#profile$/.test(location.hash||''))return;const v=documen
   c.innerHTML=`<button type="button" class="li dt242eb" data-go="${HASH}"><span class="t"><b>${t('Demo və test alətləri')}</b><small>${t('Planı sıfırla · abunə ssenarisi · tam sıfırlama · geri qaytar')}</small></span>${sv('chev',18)}</button>`;
   c.classList.add('dt242top');const hd=v.querySelector(':scope > header')||v.querySelector('header');
   if(hd)hd.after(c);else v.prepend(c);} /* ən yuxarıda — görünən yerdə */
- const set=v.querySelector('details.set5');if(set&&!set.querySelector('.dt242s')){const L=set.querySelector('.list');if(L){const b=document.createElement('button');b.type='button';b.className='li dt242s';b.dataset.go=HASH;
+ /* V3.1.503 D-14: yuxarıdakı kart kifayətdir — Parametrlərdə ikinci giriş yox */
+ const set=null;if(set&&!set.querySelector('.dt242s')){const L=set.querySelector('.list');if(L){const b=document.createElement('button');b.type='button';b.className='li dt242s';b.dataset.go=HASH;
   b.innerHTML=`<span class="t"><b>${t('Demo və test alətləri')}</b><small>${t('Maket · test')}</small></span>${sv('chev',16)}`;L.prepend(b);}}}
 const go=()=>requestAnimationFrame(entry);
 const st0=()=>{const v=document.getElementById('view');if(v)new MutationObserver(go).observe(v,{childList:true});go();};

@@ -730,7 +730,7 @@ function labBlock(c){const L=c.lab||{};const er=c.err||{};const any=Object.keys(
 function contactBlock(){const c=cdraft();const er=c.err||{};
  return `<section class="cm231cf cm230keep" aria-label="${E(t('Əlaqə məlumatın'))}"><b>${t('Koordinator səninlə necə əlaqə saxlasın?')}</b>
  <label class="f">${t('Adın')}<input type="text" id="cm231nm" data-act="cm231in" data-k="nm" autocomplete="name" maxlength="40" value="${E(c.nm||'')}"${er.nm?' aria-invalid="true"':''}>${er.nm?`<small class="cm231fe" role="alert">${E(t(er.nm))}</small>`:''}</label>
- <label class="f">${t('Telefon')}<span class="cm231ph"><span class="pref">+994</span><input type="tel" id="cm231ph" data-act="cm231in" data-k="ph" inputmode="tel" autocomplete="tel-national" placeholder="50 123 45 67" maxlength="14" value="${E(fmtPh(c.ph||''))}"${er.ph?' aria-invalid="true"':''}></span>${er.ph?`<small class="cm231fe" role="alert">${E(t(er.ph))}</small>`:''}</label>
+ <label class="f">${t('Telefon')}<span class="cm231ph"><span class="pref">+994</span><input type="tel" id="cm231ph" data-act="cm231in" data-k="ph" inputmode="tel" autocomplete="tel-national" placeholder="50 312 48 96" maxlength="14" value="${E(fmtPh(c.ph||''))}"${er.ph?' aria-invalid="true"':''}></span>${er.ph?`<small class="cm231fe" role="alert">${E(t(er.ph))}</small>`:''}</label>
  <small class="muted">${t('Koordinator bu nömrəyə zəng edəcək. Ad və nömrə profilində yadda qalır.')}</small></section>`;} /* F2: analiz dəyərləri yalnız sağlamlıq blokunda (healthBlock) */
 M.INPUT.cm231in=a=>{const c=cdraft();const k=a.dataset.k;c[k]=k==='ph'?digs(a.value):a.value.slice(0,40);if(c.err&&c.err[k]){delete c.err[k];const s=a.closest('label')&&a.closest('label').querySelector('.cm231fe');if(s)s.remove();a.removeAttribute('aria-invalid');}M.save();};
 M.INPUT.cm232lab=a=>{const c=cdraft();const k=a.dataset.k;let v=a.value;if(k!=='dt'&&k!=='oth'){const nv=v.replace(/[^0-9.,]/g,'').replace(/([.,].*)[.,]/g,'$1');if(nv!==v){v=nv;a.value=nv;}}c.lab[k]=v.slice(0,80);
@@ -739,7 +739,7 @@ if(M.CHANGE)M.CHANGE.cm232lab=M.INPUT.cm232lab;
 /* bütün sahələr birdən yoxlanır (X14: xətalar bir-bir yox) */
 function contactOk(){const c=cdraft();const nm=document.getElementById('cm231nm'),ph=document.getElementById('cm231ph');if(nm)c.nm=nm.value.trim().slice(0,40);if(ph)c.ph=digs(ph.value);
  LABF.forEach(f=>{const i=document.getElementById('cm232l_'+f[0]);if(i)c.lab[f[0]]=i.value.slice(0,80);});
- const er={};if(String(c.nm||'').trim().length<2)er.nm='Adını yaz';if(!RX.test(c.ph||''))er.ph='Nömrəni 9 rəqəmlə yaz: məs. 50 123 45 67';else{const d7=String(c.ph||'').replace(/\D/g,'').slice(-7);if(/^(\d)\1+$/.test(d7)||'1234567'.includes(d7)||'7654321'.includes(d7))er.ph='Bu nömrə real görünmür — öz mobil nömrəni yaz';} /* V3.1.499 E-04 */
+ const er={};if(String(c.nm||'').trim().length<2)er.nm='Adını yaz';if(!RX.test(c.ph||''))er.ph='Nömrəni 9 rəqəmlə yaz: məs. 50 312 48 96';else{const d7=String(c.ph||'').replace(/\D/g,'').slice(-7);if(/^(\d)\1+$/.test(d7)||'1234567'.includes(d7)||'7654321'.includes(d7))er.ph='Bu nömrə real görünmür — öz mobil nömrəni yaz';} /* V3.1.499 E-04 */
  LABF.forEach(f=>{const v=String(c.lab[f[0]]||'').trim();if(!v)return;if(f[0]==='dt'){if(v>M.TODAY())er.lab_dt='Tarix gələcəkdə ola bilməz';return;}if(f[0]==='oth')return;
   const n=parseFloat(v.replace(',','.'));if(isNaN(n)||n<f[3]||n>f[4])er['lab_'+f[0]]=t('Dəyər')+' '+f[3]+'–'+f[4]+' '+t('arası olmalıdır');});
  c.err=er;M.save();return !Object.keys(er).length;}
@@ -984,7 +984,7 @@ Object.keys(R).forEach(k=>wrapR(k,h=>{let o=h;FIXR.forEach(([rx,to])=>{rx.lastIn
 /* ═════ DOM keçidi (başqa qatların sonradan çəkdiyi hissələr) */
 function texts(v){const tw=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let n;const L=[];while((n=tw.nextNode()))L.push(n);
  L.forEach(n=>{const s=n.nodeValue;if(!s||!s.trim())return;const pe=n.parentElement;if(!pe||/^(TEXTAREA|SCRIPT|STYLE)$/.test(pe.tagName))return;let o=s;FIXR.forEach(([rx,to])=>{rx.lastIndex=0;if(rx.test(o)){rx.lastIndex=0;o=o.replace(rx,to);}});
-  if(o.indexOf('994')>=0)o=o.replace(/(?:\+?994[\s-]*){1,2}\(?(\d{2})\)?[\s-]*(\d{3})[\s-]*(\d{2})[\s-]*(\d{2})(?!\d)/g,'+994 $1 $2 $3 $4'); /* F18: telefon hər yerdə +994 50 123 45 67 */
+  if(o.indexOf('994')>=0)o=o.replace(/(?:\+?994[\s-]*){1,2}\(?(\d{2})\)?[\s-]*(\d{3})[\s-]*(\d{2})[\s-]*(\d{2})(?!\d)/g,'+994 $1 $2 $3 $4'); /* F18: telefon hər yerdə +994 50 312 48 96 */
   if(o!==s){n.nodeValue=o;if(!o.trim()&&n.parentElement&&/^(SMALL|P|SPAN)$/.test(n.parentElement.tagName)&&!n.parentElement.children.length)n.parentElement.classList.add('cm230x');}});
  v.querySelectorAll('p.ey,.ey').forEach(e=>{if(!e.children.length&&/^\s*nutridoc\s*$/i.test(e.textContent))e.classList.add('cm230x');});}
 function profile(v){if(H()!=='#profile')return;const p=P();
@@ -1402,7 +1402,7 @@ function bookSec(d){const s=bkS(d.id);const fm=(d.fmt||[]).filter(f=>DUR[f]);if(
  <b class="e3st">2 · ${t('Gün və saat')} <small class="muted">(${t('Bakı vaxtı')})</small></b>${pk.html}${fe('slot')}
  <b class="e3st">3 · ${t('Əlaqə və razılıq')}</b>
  <label class="f">${t('Adın')}<input type="text" id="cm231nm" data-act="cm231in" data-k="nm" autocomplete="name" maxlength="40" value="${E(c.nm||'')}"${er.nm?' aria-invalid="true"':''}>${fe('nm')}</label>
- <label class="f">${t('Telefon')}<span class="cm231ph"><span class="pref">+994</span><input type="tel" id="cm231ph" data-act="cm231in" data-k="ph" inputmode="tel" autocomplete="tel-national" placeholder="50 123 45 67" maxlength="14" value="${E(fmtPh(c.ph||''))}"${er.ph?' aria-invalid="true"':''}></span>${fe('ph')}</label>
+ <label class="f">${t('Telefon')}<span class="cm231ph"><span class="pref">+994</span><input type="tel" id="cm231ph" data-act="cm231in" data-k="ph" inputmode="tel" autocomplete="tel-national" placeholder="50 312 48 96" maxlength="14" value="${E(fmtPh(c.ph||''))}"${er.ph?' aria-invalid="true"':''}></span>${fe('ph')}</label>
  <button class="chk wide e3c" data-act="e3bc" aria-pressed="${!!s.bc}"${er.bc?' aria-invalid="true"':''}><span class="bx">${s.bc?sv('check',12):''}</span><span class="grow"><b>${t('Görüş razılığı (məcburi)')}</b><br><small>${t('Görüşü təşkil etmək üçün adım, telefonum, seçdiyim xidmət və vaxt KAHI koordinatoruna və')} ${E(d.n)} ${t('tərəfinə göndərilsin.')}</small></span></button>${fe('bc')}
  <button class="chk wide e3c" data-act="e3hc" aria-pressed="${!!s.hc}"><span class="bx">${s.hc?sv('check',12):''}</span><span class="grow"><b>${t('Sağlamlıq məlumatı (könüllü)')}</b><br><small>${t('Sualımı və analiz nəticələrimi yalnız')} ${E(d.n)} ${t('görsün — KAHI koordinatoru görmür.')}</small></span></button>
  ${s.hc?`<label class="f">${t('Sualın (istəyə bağlı)')}<textarea id="e3msg" data-act="e3msg" maxlength="300" rows="2">${E(s.msg||'')}</textarea><small class="muted">${t('Yalnız')} ${E(d.n)} ${t('görür.')}</small></label>`+labSec(s):`<small class="muted f2hint">${HC_HINT()}.</small>`}
@@ -1505,7 +1505,7 @@ M.INPUT.e3msg=a=>{bkS(curD3()).msg=String(a.value||'').slice(0,300);};
 A.e3book=(a,v)=>{const d=DB3(v);if(!d)return;const s=bkS(v);const c=cdraft();
  const nm=document.getElementById('cm231nm'),ph=document.getElementById('cm231ph'),ms=document.getElementById('e3msg');if(nm)c.nm=nm.value.trim().slice(0,40);if(ph)c.ph=digs(ph.value);if(ms)s.msg=ms.value.slice(0,300);if(!s.hc)s.msg=''; /* F2: sual yalnız health_data ilə */
  if(s.hc)LABF.forEach(f=>{const i=document.getElementById('e3l_'+f[0]);if(i)s.lab[f[0]]=i.value.slice(0,80);});
- const er={};if(String(c.nm||'').trim().length<2)er.nm='Adını yaz';if(!RX.test(c.ph||''))er.ph='Nömrəni 9 rəqəmlə yaz: məs. 50 123 45 67';else{const d7=String(c.ph||'').replace(/\D/g,'').slice(-7);if(/^(\d)\1+$/.test(d7)||'1234567'.includes(d7)||'7654321'.includes(d7))er.ph='Bu nömrə real görünmür — öz mobil nömrəni yaz';} /* V3.1.499 E-04 */
+ const er={};if(String(c.nm||'').trim().length<2)er.nm='Adını yaz';if(!RX.test(c.ph||''))er.ph='Nömrəni 9 rəqəmlə yaz: məs. 50 312 48 96';else{const d7=String(c.ph||'').replace(/\D/g,'').slice(-7);if(/^(\d)\1+$/.test(d7)||'1234567'.includes(d7)||'7654321'.includes(d7))er.ph='Bu nömrə real görünmür — öz mobil nömrəni yaz';} /* V3.1.499 E-04 */
  const pick=slotsFor(v,s.svc,14).find(x=>x.slot_id===s.slot);if(!pick)er.slot='Gün və saatı seç';if(!s.bc)er.bc='Görüş üçün razılıq qutusunu işarələ';if(!gateOk()){GT.err=true;er.gate=1;}
  const lab={};if(s.hc)LABF.forEach(f=>{const x=String(s.lab[f[0]]||'').trim();if(!x)return;if(f[0]==='dt'){if(x>M.TODAY())er.lab_dt='Tarix gələcəkdə ola bilməz';else lab.dt=x;return;}if(f[0]==='oth'){lab.oth=x;return;}
   const n=parseFloat(x.replace(',','.'));if(isNaN(n)||n<f[3]||n>f[4])er['lab_'+f[0]]=t('Dəyər')+' '+f[3]+'–'+f[4]+' '+t('arası olmalıdır');else lab[f[0]]=x;});
@@ -1582,11 +1582,11 @@ if(A.e2int){const oI=A.e2int;A.e2int=function(a,v){const s=S();const on=!!((s.ev
  if(on||(n0&&n0.granted&&RX.test(digs(n0.ph)))){const r=oI.apply(this,arguments);if(!on)done();return r;}
  const Z=M.Z1;if(!Z||!Z.zSheet)return oI.apply(this,arguments);const args=arguments,self=this;const ph0=digs((s.acct||{}).phone)||digs((ui().cm231c||{}).ph)||'';
  const w=Z.zSheet(`<b class="h2">${t('Tarix elan olunanda xəbər verək?')}</b><p>${t('Bu format hələ konseptdir — tarix, yer və qiymət yoxdur. Elan olunanda KAHI sənə SMS göndərəcək.')}</p>
- <label class="f">${t('Telefon')}<span class="cm231ph"><span class="pref">+994</span><input type="tel" id="e3nph" inputmode="tel" autocomplete="tel-national" placeholder="50 123 45 67" maxlength="14" value="${E(fmtPh(ph0))}"></span></label>
+ <label class="f">${t('Telefon')}<span class="cm231ph"><span class="pref">+994</span><input type="tel" id="e3nph" inputmode="tel" autocomplete="tel-national" placeholder="50 312 48 96" maxlength="14" value="${E(fmtPh(ph0))}"></span></label>
  <button type="button" class="chk wide" id="e3nck" aria-pressed="false"><span class="bx"></span><span class="grow"><small>${t('Bu tədbir barədə KAHI-nın mənə SMS ilə xəbər verməsinə razıyam. İstənilən vaxt «Maraq siyahısındasan» düyməsinə toxunub çıxa bilərəm.')}</small></span></button>
  <p class="cm231fe" id="e3ner" role="alert" hidden></p>`,
  [[t('Siyahıya əlavə et'),w=>{const p=digs((w.querySelector('#e3nph')||{}).value);const ck=(w.querySelector('#e3nck')||{getAttribute:()=>''}).getAttribute('aria-pressed')==='true';const er=w.querySelector('#e3ner');
-   if(!RX.test(p)){er.hidden=false;er.textContent=t('Nömrəni 9 rəqəmlə yaz: məs. 50 123 45 67');return false;}
+   if(!RX.test(p)){er.hidden=false;er.textContent=t('Nömrəni 9 rəqəmlə yaz: məs. 50 312 48 96');return false;}
    if(!ck){er.hidden=false;er.textContent=t('Xəbər almaq üçün razılıq qutusunu işarələ');return false;}
    S().e3ntf={granted:true,ph:'+994'+p,at:new Date().toISOString(),v:'1.0'};
    try{LEG().log('NTF','verdi','Lifestyle · Tədbirlər',{v:'1.0',to:'KAHI',note:t('sahələr')+': '+t('telefon')+', '+t('tədbir')});}catch(e){}

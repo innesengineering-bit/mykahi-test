@@ -276,9 +276,9 @@ if(M.svc&&M.svc.createPreviewOrder){const oCP=M.svc.createPreviewOrder;M.svc.cre
  /* V3.1.232 · X2: sifariş anında bugünkü planla üst-üstə düşən yeməklər yadda saxlanır */
  try{if(o&&typeof o==='object'&&!o.s232plan){const ids=planIds();const its=(o.items||[]).filter(x=>x&&ids[x.id]);if(its.length)o.s232plan={d:T0(),ids:its.map(x=>x.id),dish:its.map(x=>ids[x.id])};}}catch(e){}return o;};}
 if(A.order){const oO=A.order;A.order=function(){const w=when();if(w&&w.auto&&(S().cart||[]).length&&H()==='#checkout'){ui().s233need=1;save();M.toast(t('Əvvəlcə vaxtı seç'));M.go('#nutrition-cart');return;}return oO.apply(this,arguments);};}
-/* ═════ V3.1.234 · Z4 — telefon «050 123 45 67» (başdakı 0 silinir); eyni vaxta eyni sifariş — xəbərdarlıq; ödənişdən sonra «geri» */
+/* ═════ V3.1.234 · Z4 — telefon «050 312 48 96» (başdakı 0 silinir); eyni vaxta eyni sifariş — xəbərdarlıq; ödənişdən sonra «geri» */
 /* V3.1.237 (E1) · D1-04: BİR AZ telefon normallaşdırıcısı/yoxlayıcısı — səbət, ödəniş, abunə, giriş hamısı bunu işlədir.
-   Qəbul: «050 123 45 67», «50 123 45 67», «+994 50 123 45 67», «+994 050…», «00994…», tire/mötərizə. Nəticə: 9 rəqəm (operator + nömrə). */
+   Qəbul: «050 312 48 96», «50 312 48 96», «+994 50 312 48 96», «+994 050…», «00994…», tire/mötərizə. Nəticə: 9 rəqəm (operator + nömrə). */
 const AZ_OPS=/^(10|50|51|55|60|70|77|99)\d{7}$/;
 function azPhone(v){let d=dg(v);if(/^00994/.test(d))d=d.slice(5);else if(d.length>=12&&/^994/.test(d))d=d.slice(3);if(d.length===10&&d[0]==='0')d=d.slice(1);
  return {d,ok:AZ_OPS.test(d),f:d.length===9?d.replace(/^(\d{2})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4'):''};}
@@ -1026,7 +1026,7 @@ if(TOP237){try{const vm=document.querySelector('meta[name="viewport"]');if(vm&&!
 
 /* — telefon: xəta YENİDƏN ÇƏKİLİŞSİZ, sahənin altında; fokus sahədə qalır */
 const PH_IDS=['ck42tel','ck92tel','sd46tel','tel'];
-const PH_ERR='Nömrəni operator kodu ilə yaz: məs. 050 123 45 67 və ya 50 123 45 67';
+const PH_ERR='Nömrəni operator kodu ilə yaz: məs. 050 312 48 96 və ya 50 312 48 96';
 const vis237=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
 function phoneField(){for(const id of PH_IDS){const el=document.getElementById(id);if(el&&el.closest('#view')&&vis237(el))return el;}return null;}
 function errSlot(el){const lab=el.closest('label')||el;
@@ -1116,7 +1116,7 @@ window.addEventListener('hashchange',sched);
 document.addEventListener('input',e=>{const el=e.target;if(!el||el.tagName!=='INPUT'||el.type!=='tel'||!el.closest||!el.closest('#view'))return;
  if(el.getAttribute('aria-invalid')==='true'&&azPhone(el.value).ok)phoneClear(el); /* V3.1.237: düz yazılanda xəta silinir */
  const v0=el.value,v1=v0.replace(/[^\d\s+()-]/g,'');if(v1!==v0){const p=Math.max(0,(el.selectionStart||v1.length)-(v0.length-v1.length));el.value=v1;try{el.setSelectionRange(p,p);}catch(z){}}
- /* V3.1.234 · Z4: «050 123 45 67» — başdakı 0 silinir (10 rəqəm 0 ilə başlayırsa) */
+ /* V3.1.234 · Z4: «050 312 48 96» — başdakı 0 silinir (10 rəqəm 0 ilə başlayırsa) */
  {const d0=telD(el.value);if(d0.length===9&&dg(el.value)!==d0&&azPhone(el.value).ok){el.value=telF(d0);try{el.setSelectionRange(el.value.length,el.value.length);}catch(z){}}}
  const d=telD(el.value);if(el.id==='ck42tel'){const c=ui().ck42=ui().ck42||{};c.ph=d;save();}else if(el.id==='sd46tel'||el.id==='ck92tel'){ui().s232ph=d;save();}},true);
 /* X13: «Abunəni dəyiş» açıq/bağlı vəziyyəti yenidən çəkilişdə qalır */

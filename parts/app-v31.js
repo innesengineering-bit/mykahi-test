@@ -135,13 +135,13 @@ function vAuth(b){const A=X().acct;const u=X().ui.auth;
   <button class="btn o full" data-act="docskip">${t('Kodum yoxdur — keç')}</button>`;
  const gt=X().gate&&X().gate.to===X().after?X().gate:null;/* V3.1.42c — ödəniş/sifariş qapısı: geri — gəldiyi addıma, girişdən sonra qaldığı yerə */
  return `${gt?back(gt.back,'Geri'):back('#home','Ana səhifə')}<header>${step(1,3)}<h1 class="h1">${t('Hesabına daxil ol')}</h1><p class="lead">${gt?t('Ödənişdən əvvəl nömrəni təsdiqlə — sifariş və abunə sənin adına yazılır. Sonra qaldığın addıma qayıdırsan.'):t('Planın, sifarişlərin və abunən bütün cihazlarda yadda qalsın.')}</p></header>
- <section class="card"><label class="f">${t('Telefon nömrən')}<span class="row"><span class="pref">+994</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="50 123 45 67" value="${E(A.phone)}" data-enter='[data-act="telok"]'></span></label>
+ <section class="card"><label class="f">${t('Telefon nömrən')}<span class="row"><span class="pref">+994</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="50 312 48 96" value="${E(A.phone)}" data-enter='[data-act="telok"]'></span></label>
  <p class="err" role="alert">${u.err?E(t(u.err)):''}</p><button class="btn full" data-act="telok">${t('SMS kodu göndər')}</button><small class="muted">${t('Nömrə yalnız giriş və sifariş əlaqəsi üçün istifadə olunur.')}</small></section>
  ${M.goal()?note(t('Qonaq kimi qurduğun plan hesabına köçürüləcək.')):''}
  ${gt?'':`<button class="btn o full" data-go="${E(X().after||'#home')}">${t('Qonaq kimi davam et')}</button>`}`;}
 const A=M.ACT;
 A.telok=()=>{const v=(document.getElementById('tel')||{}).value||'';const d=v.replace(/\D/g,'');const u=X().ui.auth;
- if(!/^(10|50|51|55|60|70|77|99)\d{7}$/.test(d)){u.err='Nömrəni 9 rəqəmlə yaz: məs. 50 123 45 67';M.save();M.render(true);return;}
+ if(!/^(10|50|51|55|60|70|77|99)\d{7}$/.test(d)){u.err='Nömrəni 9 rəqəmlə yaz: məs. 50 312 48 96';M.save();M.render(true);return;}
  u.err='';X().acct.phone=d;M.save();toast('Kod göndərildi (maket)');go('#auth-otp');};
 A.otpre=()=>toast('Kod yenidən göndərildi (maket)');
 A.otpok=()=>{const v=((document.getElementById('otp')||{}).value||'').replace(/\D/g,'');const u=X().ui.auth;if(v.length!==6){u.err='Kod 6 rəqəmdən ibarətdir';M.save();M.render(true);return;}u.err='';X().acct.verified=true;u.c=u.c||{terms:false,age:false,health:false,notif:false};M.save();go('#auth-consent');};

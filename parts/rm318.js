@@ -13,13 +13,15 @@ function counts(){let L=[];try{L=M.rmItems?M.rmItems():[];}catch(e){L=[];}
  return {today:L.filter(x=>x.d===T).length,week:L.filter(x=>x.d>=T&&x.d<=W).length};}
 const st=document.createElement('style');st.id='rm318';const P='html body:not(#_a):not(#_b)';st.textContent=`
 ${P} header.top50 .rg196 button.rm318{position:relative;overflow:visible;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;background:#fff;border:0;border:1px solid #E8DFD4;color:#22191D;cursor:pointer;flex:none}
+${P} header.top50 .rg196 button.nt503{position:relative;overflow:visible}${P} header.top50 .rg196 button.nt503 .nt503n{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#A02240;color:#fff;font-size:12px;font-weight:700;line-height:16px;text-align:center;box-sizing:border-box;border:2px solid #FBF6F2}
+${P} #view .list .nd{display:inline-block;width:10px;height:10px;border-radius:50%;background:#A02240;flex:none;margin-right:10px}${P} #view .list .nd.off{background:transparent;border:1px solid #D8D0C4}${P} #view .list button.li:has(.nd.off) b{font-weight:500;color:#525C54}
 ${P} header.top50 .rg196 button.rm318::after{content:none!important;display:none!important}
 ${P} header.top50 .rg196 button.rm318 .rm318n{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#A02240;color:#fff;font-size:12px;font-weight:700;line-height:16px;text-align:center;box-sizing:border-box;border:2px solid #FBF6F2}`;
 const put=()=>{if(!st.isConnected||document.head.lastElementChild!==st)document.head.appendChild(st);};
 function run(){put();const g=document.querySelector('#view header.top50 .rg196');if(!g)return;
  const h=(location.hash||'#home').split('?')[0];const old=g.querySelector('button.rm318');
  const c=/^#(home)?$/.test(h)?counts():{today:0,week:0};
- if(!c.week){if(old)old.remove();return;}
+ if(!c.week||((M.ST&&M.ST.notifs)||[]).some(n=>!n.read)){if(old)old.remove();return;} /* V3.1.503: oxunmamış bildiriş zəngi önə */
  const n=c.today||c.week;const cap=t('Xatırlatma');
  const lbl=t('Xatırlatmalar')+': '+(c.today?t('bu gün')+' '+c.today:t('bu həftə')+' '+c.week);
  if(old&&old.dataset.n===String(n)&&old.dataset.cap===cap)return;

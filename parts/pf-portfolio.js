@@ -336,7 +336,7 @@ function momPage(){const f=PF();const m=f.mom;if(!m.stage)m.stage=SP().includes(
    <small class="muted">${t('Maketdə müraciət heç yerə göndərilmir.')}</small><small class="muted">${t('Abunə və ödəniş — mütəxəssis planı təsdiqləyəndən sonra.')}</small>
    <button class="lnk fit" data-act="pfmreqx">${t('Müraciəti geri götür')}</button></section>`
   :`<section class="card e2rq"><b class="h2">${t('Mütəxəssisə müraciət')}</b>
-   <label class="fl" for="pfmph">${t('Telefon nömrən')}</label><input id="pfmph" class="in" type="tel" inputmode="tel" autocomplete="tel" placeholder="050 123 45 67" value="${E(m.ph||'')}" aria-describedby="pfmerr">
+   <label class="fl" for="pfmph">${t('Telefon nömrən')}</label><input id="pfmph" class="in" type="tel" inputmode="tel" autocomplete="tel" placeholder="050 312 48 96" value="${E(m.ph||'')}" aria-describedby="pfmerr">
    <p class="err" id="pfmerr" role="alert">${m.err?E(t(m.err)):''}</p>
    <label class="e2cb"><input type="checkbox" id="pfmcons"${m.cons?' checked':''}> <span>${t('KAHI koordinatorunun Mom360 üçün bu nömrə ilə mənimlə əlaqə saxlamasına razıyam. Sağlamlıq məlumatı bu müraciətlə göndərilmir.')}</span></label>
    <button class="btn full" data-act="pfmreq">${t('Mütəxəssisə müraciət et')}</button></section>`;
@@ -469,7 +469,7 @@ A.pfmst=(a,v)=>{if(!MST.some(x=>x[0]===v))return;upd(()=>{PF().mom.stage=v;});};
 A.pfmk=(a,v)=>{if(!KN[v])return;upd(()=>{PF().mom.k=v;});};
 A.pfmreq=()=>{const m=PF().mom;const inp=document.getElementById('pfmph');const cb=document.getElementById('pfmcons');m.ph=inp?inp.value:'';m.cons=!!(cb&&cb.checked);
  const ph=phOk(m.ph);const fail=(msg,id)=>{m.err=msg;save();M.render(true);setTimeout(()=>{const i=document.getElementById(id);if(i){i.focus();i.scrollIntoView({block:'center'});}},30);};
- if(!m.stage)return fail('Mərhələni seç','pfmph');if(!ph)return fail('Nömrəni yoxla — məs. 050 123 45 67 və ya +994 50 123 45 67','pfmph');if(!m.cons)return fail('Əlaqə üçün razılığı işarələ','pfmcons');
+ if(!m.stage)return fail('Mərhələni seç','pfmph');if(!ph)return fail('Nömrəni yoxla — məs. 050 312 48 96 və ya +994 50 312 48 96','pfmph');if(!m.cons)return fail('Əlaqə üçün razılığı işarələ','pfmcons');
  m.err='';m.req={ph,stage:m.stage,at:new Date().toISOString()};upd(()=>{},t('Müraciət qeydə alındı — koordinator əlaqə saxlayacaq (maket: heç yerə göndərilmir)'));};
 A.pfmreqx=()=>upd(()=>{PF().mom.req=null;},t('Müraciət geri götürüldü'));
 A.pfkage=(a,v)=>{if(!KAGE.includes(v))return;upd(()=>{const k=S().kid61=S().kid61||{};k.pfAge=v;});};

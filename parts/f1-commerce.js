@@ -287,7 +287,7 @@ const fake=d=>/^(\d)\1+$/.test(d.slice(2))||'1234567'.includes(d.slice(2))||'765
  if(el&&el.closest('#view')&&!/\d/.test(el.value)){phHint(el);return;} /* U21 */
  if(el){const p=P.norm(el.value);if(p.ok&&fake(p.d))return P.fail(el,'Bu nömrə real görünmür — öz mobil nömrəni yaz');}}}catch(e){console.error('f1 tel',e);}return o.apply(this,arguments);};});
 function phHint(el){const lab=el.closest('label')||el;let h=lab.parentNode.querySelector('.f1ph');if(!h){h=document.createElement('small');h.className='f1ph';h.setAttribute('role','status');h.setAttribute('data-ti-own','');lab.after(h);}
- h.textContent=t('Əlaqə nömrəni yaz — məs. 050 123 45 67. Sifariş hazır olanda bu nömrəyə xəbər gəlir.');try{el.focus({preventScroll:true});}catch(e){}try{el.scrollIntoView({block:'center'});}catch(e){}}
+ h.textContent=t('Əlaqə nömrəni yaz — məs. 050 312 48 96. Sifariş hazır olanda bu nömrəyə xəbər gəlir.');try{el.focus({preventScroll:true});}catch(e){}try{el.scrollIntoView({block:'center'});}catch(e){}}
 document.addEventListener('input',e=>{const el=e.target;if(!el||!/^(ck42tel|ck92tel|sd46tel)$/.test(el.id||''))return;const h=el.closest('#view')&&document.querySelector('#view .f1ph');if(h)h.remove();
  if(el.getAttribute('aria-invalid')==='true'){try{M.S231C.phone.clear(el);}catch(z){}}},true);
 /* U22 */

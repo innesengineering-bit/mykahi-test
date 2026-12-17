@@ -108,7 +108,7 @@ function run(){const h=R();const v=document.getElementById('view');if(!v)return;
   const p=prev();const wz=WIZ321.test(h)&&WIZ321.test(bk&&bk.dataset.go||'')&&!/[?&]s321=0\b/.test(QS); /* V3.1.347 (TB1): plan addımında «Geri» əvvəlki ADDIMA aparır — yazı da həmin addımın adı olsun, tarixçədəki ekranın (#sensi və s.) yox */
   if(bk&&wz){const WT={'#nutrition-goal':'Məqsəd','#nutrition-body':'Bədən göstəriciləri','#nutrition-limits':'Allergiyalar','#nutrition-med':'Tibbi göstəricilər'};const ti=t(WT[bk.dataset.go]||'Geri');const sp=[...bk.childNodes].filter(n=>n.nodeType===3).pop();
    if(sp&&sp.nodeValue!==' '+ti)sp.nodeValue=' '+ti;if(bk.getAttribute('aria-label')!==t('Geri')+': '+ti)bk.setAttribute('aria-label',t('Geri')+': '+ti);}
-  else if(bk&&p&&p.e.ti){const sp=[...bk.childNodes].filter(n=>n.nodeType===3).pop();const TI=t(p.e.ti);
+  else if(bk&&p&&p.e.ti){const sp=[...bk.childNodes].filter(n=>n.nodeType===3).pop();const TI=t(TABN[p.e.h]||p.e.ti); /* V3.1.503 D-17: kök tab həmişə öz adı ilə (əvvəlki ekranın başlığı yox) */
    if(sp&&sp.nodeValue!==' '+TI){sp.nodeValue=' '+TI;bk.dataset.nv290l='1';bk.setAttribute('aria-label',t('Geri')+': '+TI);bk.setAttribute('translate','no');}}}
  restore();}
 let q=0;const sch=()=>{if(q)return;q=1;setTimeout(()=>{q=0;run();},70);};
