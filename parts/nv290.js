@@ -37,9 +37,11 @@ function onHash(){const h=R();
   S.push({h,ti:''});}
  if(isRoot(h))S=S.slice(-1); /* kökdə tarixçə sıfırlanır — kökdə «Geri» yoxdur */
  repl=false;lastAct=null;save();}
-let subAt=0;document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#view [data-act],#view button[type=submit]');if(x&&!x.classList.contains('back'))subAt=Date.now();},true);
+let subAt=0;const LI={},LSUB={};/* V3.1.502 (A-04): sonuncu daxiletmədən sonra təsdiq düyməsi basılıbsa, keçid «qaralama» deyil (gecikmiş keçid: ödəniş, gündəliyə əlavə) */
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#view [data-act],#view button[type=submit]');if(x&&!x.classList.contains('back')){subAt=Date.now();if(x.matches('.btn,.btn33,[type=submit],.b37o,.em5')&&!x.matches('.o,.lnk'))LSUB[R()]=Date.now();}},true);
+document.addEventListener('input',e=>{const el=e.target;if(el&&el.matches&&el.matches('#view input,#view textarea,#view select'))LI[R()]=Date.now();},true);
 window.addEventListener('hashchange',e=>{const old=String(e.oldURL||'').split('#')[1];const oldR=old!=null?('#'+old).split('?')[0]:'';
- if(!pass&&oldR&&dirty(oldR)){if(Date.now()-subAt<1500){try{clearD(oldR);}catch(z){}} /* V3.1.495 (A3): uğurlu göndərişdən sonrakı keçid «qaralama» deyil */
+ if(!pass&&oldR&&dirty(oldR)){if(Date.now()-subAt<1500||(LSUB[oldR]&&LSUB[oldR]>=(LI[oldR]||0))){try{clearD(oldR);}catch(z){}} /* V3.1.495 (A3): uğurlu göndərişdən sonrakı keçid «qaralama» deyil */
   else M.toast&&M.toast(t('Dəyişikliklər qaralama kimi saxlanıldı — qayıdanda yerində olacaq'));}
  pass=false;onHash();sch();},true);
 if(!S.length||S[S.length-1].h!==R())onHash();

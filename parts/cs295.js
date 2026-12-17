@@ -32,14 +32,18 @@ const MAP={
  '29,29,29':T.ink,'32,24,26':T.ink,'20,40,28':T.ink};
 const key=c=>{const m=c.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);return m&&(m[4]==null||+m[4]===1)?m[1]+','+m[2]+','+m[3]:null;};
 const on=()=>document.documentElement.classList.contains('ds244')&&!document.documentElement.classList.contains('dsdk');
-function norm(root){if(!on()||!root)return;
- for(const e of root.querySelectorAll('*')){if(e.closest('svg')&&e.tagName.toLowerCase()!=='svg')continue;
-  if(e.dataset.cs295){e.style.removeProperty('color');delete e.dataset.cs295;}
-  const k=key(getComputedStyle(e).color);const v=k&&MAP[k];if(v){e.style.setProperty('color',v,'important');e.dataset.cs295=v;}}}
+/* V3.1.502 (sürət): əvvəl yalnız yeni elementləri OXU, sonra hamısına YAZ — oxu/yaz növbələşməsi hər elementdə üslubu yenidən hesablatdırırdı (ƏSAS keçidində ~200 ms).
+   Bir dəfə yoxlanmış element təkrar yoxlanmır (səhifə dəyişəndə elementlər onsuz da yenidir). */
+const SEEN=new WeakSet();
+function norm(root){if(!on()||!root)return;const W=[];
+ for(const e of root.querySelectorAll('*')){if(SEEN.has(e))continue;SEEN.add(e);if(e.dataset.cs295)continue;if(e.closest('svg')&&e.tagName.toLowerCase()!=='svg')continue;
+  const k=key(getComputedStyle(e).color);const v=k&&MAP[k];if(v)W.push([e,v]);}
+ for(const [e,v] of W){e.style.setProperty('color',v,'important');e.dataset.cs295=v;}}
 let q=0;const run=()=>{q=0;put();norm(document.getElementById('view'));};
 const sch=()=>{if(!q)q=setTimeout(run,60);};
 const start=()=>{run();const v=document.getElementById('view'),t=document.getElementById('tabs');
- if(window.MutationObserver){if(v)new MutationObserver(ms=>{if(ms.every(m=>m.type==='attributes'))return;sch();}).observe(v,{childList:true,subtree:true});}
+ if(window.MutationObserver){if(v)new MutationObserver(ms=>{if(ms.every(m=>m.type==='attributes'))return;sch();}).observe(v,{childList:true,subtree:true});
+  if(v)new MutationObserver(ms=>{let n=0;for(const m of ms){const e=m.target;if(e.nodeType===1){SEEN.delete(e);if(e.dataset.cs295){e.style.removeProperty('color');delete e.dataset.cs295;}n++;}}if(n)sch();}).observe(v,{attributes:true,subtree:true,attributeFilter:['class','aria-pressed','aria-checked','aria-current','aria-selected','disabled']}); /* V3.1.502: vəziyyəti dəyişən element yenidən yoxlanır */}
  window.addEventListener('hashchange',()=>setTimeout(run,120));};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 (window.MK=window.MK||{}).CS295={tokens:T,run};

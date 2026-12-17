@@ -145,7 +145,7 @@ setTimeout(()=>{const o=A.dy4rt;if(typeof o!=='function'||o.__re)return;A.dy4rt=
 
 /* ── Yerləşdirmə */
 function run(){const h=(location.hash||'#home').split('?')[0];const v=document.getElementById('view');if(!v)return;
- if(h==='#home'||h===''||h==='#'||h==='#today'){const s=v.querySelector('section.ti1')||v.querySelector('.ta7')||v.firstElementChild;
+ if(h==='#home'||h===''||h==='#'||h==='#today'){const s=v.querySelector('section.ti1')||v.querySelector('.ta7')||v.querySelector(':scope > :not(.rf502o)')||v.firstElementChild; /* V3.1.502: sahib izah kartına girmir */
   if(s&&!v.querySelector('.re425h')){const z=document.createElement('template');z.innerHTML=homeBlock().trim();const el=z.content.firstElementChild;const hd=s.querySelector(':scope > .ti-hero')||s.querySelector('.ta7hd');(hd?hd.after(el):s.prepend(el));}
   banner();}
  if(/^#(naharplan|nutrition-done)/.test(h)){patchSub(v);if(h==='#nutrition-done'||/Ödəniş qəbul olundu|Payment received|Оплата принята|Sifariş göndərildi/.test(v.textContent||''))if(!R().n.asked)setTimeout(askSheet,700);}
