@@ -22,12 +22,12 @@ const S445=!/[?&]s445=0\b/.test((location.search||'')+(()=>{try{return parent.lo
 const MX=S445?'#mutexessis':'#care';
 const TABN={today:N253?'Əsas':'Bu gün',menu:'Menyu',plan:'Planım',pro:S445?'Sağlamlığım':'Mütəxəssislər',ls:'Lifestyle'};
 const PLX=/[?&]s255=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})())?/^$/:/^#abune-(gofitt|mom360|mutexessis)/; /* V3.1.255: fərdi proqramlar Planım tabında */
-const LSR=/^#(lifestyle|steps|chx(?!-plan)|compass-(today|breath|rhythm|evening|programs?|lifestyle)|wellness)(\b|-|$)/;
+const LSR=/^#(lifestyle|steps|fealiyyet|bag|chx(?!-plan)|compass-(today|breath|rhythm|evening|programs?|lifestyle)|wellness)(\b|-|$)/;
 const MKCAT=/^#nutrition-mk-(menu|home|lunch|bakery|morning|chef)$/;
 
 /* ═════ 1 · Marşrut → tab */
 const NONE=/^#(profile(?!-orders|-doctor)|legal|auth|start|ai(?!-spec|-send)|notif|codes|std|corp|admin|invite|family)(\b|$|-)/;
-const PRO=/^#(derman|hesabat-ay|alyans|saglamliq|mutexessis|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
+const PRO=/^#(derman|hesabat-ay|komandam|alyans|saglamliq|mutexessis|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
 const PRO460=/[?&]s460=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})())?null:/^#compass-xch/; /* V3.1.460 LS6: mütəxəssis çağırışları (#compass-xch-*) Sağlamlığım tabında — mütəxəssis proqramları (#compass-hp-*) kimi */
 const PLAN=/^#(nutrition(-(plan|goal|body|limits|med|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)\b.*)?$|naharplan-aktiv|diary|mom360|chx-plan|chx-plants|compass$|compass-week|sub-metrics|alis-siyahi|qonaqliq|oruc)/;
 const MENU=/^#(nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch|done)|kitchen|checkout|track|lunchbox|balans|naharplan|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders|order)/;
@@ -121,6 +121,10 @@ const CAT=[
  ['plan','#alis-siyahi','Plandan avtomatik siyahı','Bütün planın inqrediyentləri — 3 və ya 7 gün','list'], /* V3.1.505 IP1 */
  ['plan','#qonaqliq','Toy və qonaqlıq','Süfrəyə hazırlıq tövsiyələri','cal'],
  ['','#allergiya-kart','Allergiya kartım','Ofisianta göstər: AZ · RU · EN','info'],
+ ['','#qida-pasport','Qida Pasportu','Allergiya, SensiTest, sevmədiklər, məqsəd — bir yerdə','info'], /* V3.1.507 GA1 */
+ [LSG,'#fealiyyet','Fəaliyyətlərim','Gün rejimi və kiçik fəaliyyətlər — başla, bitir','check'],
+ [LSG,'#bag','Bağım','Yarpaq, bağ, mini-oyun, mükafatlar','leaf'],
+ ['pro','#komandam','Mənim komandam','Mütəxəssislərin və müalicənin davamı','team'],
  ['plan','#oruc','Oruc rejimi','Sahur, iftar və su — Ramazan üçün','cal'], /* V3.1.506 IP2 */
  ['pro','#derman','Dərman və vitamin','Yalnız vaxt xatırlatması','clock'],
  ['pro','#hesabat-ay','Aylıq hesabat','30 günün qeydləri — PDF və ya mətn','info'],
