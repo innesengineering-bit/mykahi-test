@@ -27,9 +27,9 @@ const MKCAT=/^#nutrition-mk-(menu|home|lunch|bakery|morning|chef)$/;
 
 /* ═════ 1 · Marşrut → tab */
 const NONE=/^#(profile(?!-orders|-doctor)|legal|auth|start|ai(?!-spec|-send)|notif|codes|std|corp|admin|invite|family)(\b|$|-)/;
-const PRO=/^#(alyans|saglamliq|mutexessis|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
+const PRO=/^#(derman|hesabat-ay|alyans|saglamliq|mutexessis|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
 const PRO460=/[?&]s460=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})())?null:/^#compass-xch/; /* V3.1.460 LS6: mütəxəssis çağırışları (#compass-xch-*) Sağlamlığım tabında — mütəxəssis proqramları (#compass-hp-*) kimi */
-const PLAN=/^#(nutrition(-(plan|goal|body|limits|med|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)\b.*)?$|naharplan-aktiv|diary|mom360|chx-plan|chx-plants|compass$|compass-week|sub-metrics|alis-siyahi|qonaqliq)/;
+const PLAN=/^#(nutrition(-(plan|goal|body|limits|med|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)\b.*)?$|naharplan-aktiv|diary|mom360|chx-plan|chx-plants|compass$|compass-week|sub-metrics|alis-siyahi|qonaqliq|oruc)/;
 const MENU=/^#(nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch|done)|kitchen|checkout|track|lunchbox|balans|naharplan|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders|order)/;
 function tabOf(h){h=(h||'#home').split('?')[0];if(NONE.test(h))return '';if(N253&&LSR.test(h))return 'ls';if(PLX.test(h))return 'plan';if(PRO.test(h)||(PRO460&&PRO460.test(h)))return 'pro';if(PLAN.test(h))return 'plan';if(MENU.test(h))return 'menu';return 'today';}
 const isRoot=h=>Object.values(ROOT).includes(h)||MKCAT.test(h);
@@ -121,6 +121,9 @@ const CAT=[
  ['plan','#alis-siyahi','Plandan avtomatik siyahı','Bütün planın inqrediyentləri — 3 və ya 7 gün','list'], /* V3.1.505 IP1 */
  ['plan','#qonaqliq','Toy və qonaqlıq','Süfrəyə hazırlıq tövsiyələri','cal'],
  ['','#allergiya-kart','Allergiya kartım','Ofisianta göstər: AZ · RU · EN','info'],
+ ['plan','#oruc','Oruc rejimi','Sahur, iftar və su — Ramazan üçün','cal'], /* V3.1.506 IP2 */
+ ['pro','#derman','Dərman və vitamin','Yalnız vaxt xatırlatması','clock'],
+ ['pro','#hesabat-ay','Aylıq hesabat','30 günün qeydləri — PDF və ya mətn','info'],
  [LSG,'#chx-plan','Vərdiş planım','3 addımda: məqsəd, «əgər… onda…», xatırlatma','check'],
  ...(S445?[['pro','#saglamliq','Sağlamlıq qovluğum','Analizlər, həkim rəyləri, növbəti addım — yalnız bu telefonda','lock',1],['pro','#mutexessis','Mütəxəssis dəstəyi','Görüşlər və tövsiyələr','team',1]]:[]),
  ['pro','#experts','Mütəxəssis tap','Həkim-dietoloq, qastroenteroloq — vaxt seç','team',1],
