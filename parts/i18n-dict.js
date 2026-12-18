@@ -8303,4 +8303,5 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["İlk görüş, ölçülər, lazım olsa analiz", "Первая встреча, замеры, при необходимости анализы", "First visit, measurements, tests if needed"],
 ["İnsulin və ya şəkər dərmanı qəbul edirəm", "Я принимаю инсулин или сахароснижающие препараты", "I take insulin or blood-sugar medicine"],
 ["12 həftəlik pilot proqram", "12-недельная пилотная программа", "12-week pilot programme"],
+["Qısa dərslər, kurslar və tapşırıqlar", "Короткие уроки, курсы и задания", "Short lessons, courses and tasks"],
 ];

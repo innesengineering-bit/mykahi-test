@@ -50,7 +50,7 @@ function redir(h){
  if(/^#ai-spec$/.test(h))return MX; /* V3.1.313 (sahib 2026-12-07): mütəxəssisin AI asistanı (#ai-spec-<id>) müştəriyə açıqdır; ümumi siyahı yox */
  const as=h.match(/^#ai-send-([a-z]+)/);if(as)return '#experts-'+as[1];
  if(/^#ai-m-/.test(h))return '#ai-map';
- if(/^#(events|academy)(-|$)/.test(h))return '#home'; /* V3.1.422: KAHI Shop müştəriyə açıq (MENYU Alətlər) */
+ if(/^#events(-|$)/.test(h))return '#home'; /* V3.1.509 (sahib 2026-12-19 «Bəli, aç»): Academy müştəriyə açıq */ /* V3.1.422: KAHI Shop müştəriyə açıq (MENYU Alətlər) */
  if(/^#alliance(-|$)/.test(h))return MX;
  if(h==='#compass-today')return '#home'; /* U15: «Sağlamlığım» gündəlik qeydi — müştəri tablarında yoxdur */
  if(h==='#compass-programs')return '#chx';
@@ -58,7 +58,7 @@ function redir(h){
  if(h==='#experts-need')return '#experts';
  return null;}
 /* keçidlərdə gizlənənlər (yönləndirmə hədəfinə «ölü» toxunuş olmasın) */
-const HIDEGO=N253?/^#(events|academy|ai-spec(?!-)|alliance|nd-code|nd-menu)/:/^#(events|academy|ai-spec(?!-)|alliance|nd-code|nd-menu|lifestyle$)/;
+const HIDEGO=N253?/^#(events|ai-spec(?!-)|alliance|nd-code|nd-menu)/:/^#(events|ai-spec(?!-)|alliance|nd-code|nd-menu|lifestyle$)/;
 
 /* ═════ Vəziyyət: tab yığınları + başlıq yığını + başlıqlar + sürüşmə yeri */
 const K='f1nav240';
@@ -299,7 +299,7 @@ const markDay=()=>{try{const d=dToday();if(d&&localStorage.getItem(DK)!==d)local
 /* ═════ Stil */
 const css=document.createElement('style');css.id='f1nav240';
 css.textContent=`html.cm230 .f1h:not(#_a){display:none!important}
-${['#events','#academy','#ai-spec','#alliance-partner','#nd-code'].map(g=>g==='#ai-spec'?'html.cm230 #view [data-go="#ai-spec"]:not(.back)':`html.cm230 #view [data-go^="${g}"]:not(.back)`).join(',')}{display:none!important}
+${['#events','#ai-spec','#alliance-partner','#nd-code'].map(g=>g==='#ai-spec'?'html.cm230 #view [data-go="#ai-spec"]:not(.back)':`html.cm230 #view [data-go^="${g}"]:not(.back)`).join(',')}{display:none!important}
 .f1em{display:flex;flex-direction:column;gap:6px;border:1px solid #E7B9B2;background:#FFF4F2;color:#5A1A12;margin:10px 0}
 .f1em b{font-size:15px}.f1em span{font-size:14px;line-height:1.4}
 .f1em .f1emb{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;background:#9B1C1C;color:#fff;border-radius:20px;text-decoration:none;font-weight:700}
