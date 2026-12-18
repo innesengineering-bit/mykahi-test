@@ -448,7 +448,7 @@ wrapA('bodynext',function(o,args){const v=document.getElementById('view');const 
  if(a==null)er.age='Yaşını yaz';else if(a<18)er.age='18 yaşdan kiçiklər üçün plan avtomatik qurulmur';else if(a>90)er.age='Yaş 18–90 arası olmalıdır';
  if(h==null)er.height='Boyunu yaz (sm)';else if(h<130||h>220)er.height='Boy 130–220 sm arası olmalıdır';
  if(w==null)er.weight='Çəkini yaz (kq)';else if(w<35||w>250)er.weight='Çəki 35–250 kq arası olmalıdır';
- if(Object.keys(er).length){p.age=a;p.height=h;p.weight=w;ui().cm231be=er;M.save();M.render(true);scrollEl('#view [aria-invalid="true"],#view .cm231fe');return;}
+ if(Object.keys(er).length){if(!er.age)p.age=a;if(!er.height)p.height=h;if(!er.weight)p.weight=w; /* V3.1.510: səhv dəyər profilə yazılmır (35 ssenari, N3) */ui().cm231be=er;M.save();M.render(true);scrollEl('#view [aria-invalid="true"],#view .cm231fe');return;}
  delete ui().cm231be;
  /* X22 (V3.1.233): uğurlu «Davam» — qaralama təsdiqlənir; xülasədən/plandan «Dəyiş» ilə gəlibsə həmin ekrana qayıdır (3–4-cü addımlar təkrar keçilmir) */
  const snap=ui().cm233bd;delete ui().cm233bd;const r=o.apply(this,args);
