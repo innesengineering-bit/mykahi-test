@@ -27,7 +27,7 @@ const MKCAT=/^#nutrition-mk-(menu|home|lunch|bakery|morning|chef)$/;
 
 /* ═════ 1 · Marşrut → tab */
 const NONE=/^#(profile(?!-orders|-doctor)|legal|auth|start|ai(?!-spec|-send)|notif|codes|std|corp|admin|invite|family)(\b|$|-)/;
-const PRO=/^#(derman|hesabat-ay|komandam|alyans|saglamliq|mutexessis|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
+const PRO=/^#(metabolik|paylasim|derman|hesabat-ay|komandam|alyans|saglamliq|mutexessis|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
 const PRO460=/[?&]s460=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})())?null:/^#compass-xch/; /* V3.1.460 LS6: mütəxəssis çağırışları (#compass-xch-*) Sağlamlığım tabında — mütəxəssis proqramları (#compass-hp-*) kimi */
 const PLAN=/^#(nutrition(-(plan|goal|body|limits|med|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)\b.*)?$|naharplan-aktiv|diary|mom360|chx-plan|chx-plants|compass$|compass-week|sub-metrics|alis-siyahi|qonaqliq|oruc)/;
 const MENU=/^#(nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch|done)|kitchen|checkout|track|lunchbox|balans|naharplan|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders|order)/;
@@ -125,6 +125,8 @@ const CAT=[
  [LSG,'#fealiyyet','Fəaliyyətlərim','Gün rejimi və kiçik fəaliyyətlər — başla, bitir','check'],
  [LSG,'#bag','Bağım','Yarpaq, bağ, mini-oyun, mükafatlar','leaf'],
  ['pro','#komandam','Mənim komandam','Mütəxəssislərin və müalicənin davamı','team'],
+ ['pro','#metabolik','Metabolik Yol','12 həftəlik pilot proqram · müraciət','team'],
+ ['pro','#paylasim','Nəticələrimi kim görür?','Analiz nəticələri üçün paylaşım icazələri','list'],
  ['plan','#oruc','Oruc rejimi','Sahur, iftar və su — Ramazan üçün','cal'], /* V3.1.506 IP2 */
  ['pro','#derman','Dərman və vitamin','Yalnız vaxt xatırlatması','clock'],
  ['pro','#hesabat-ay','Aylıq hesabat','30 günün qeydləri — PDF və ya mətn','info'],
