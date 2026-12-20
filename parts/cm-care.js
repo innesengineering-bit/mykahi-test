@@ -1280,11 +1280,14 @@ wrapR('experts',(h,b)=>{if(b&&b!=='all')return h;return h.replace(/(<button[^>]*
 const MONF=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'];
 const TX233=[[/Culinary Medicine-(?:in|nin)\b/g,'Kulinar tibb (sağlam yemək bişirmə) istiqamətinin'],[/Culinary Medicine(?![-\w])/g,'Kulinar tibb (sağlam yemək bişirmə)'],[/Culinary Medicine-[^\s,.]*/g,'Kulinar tibb (sağlam yemək bişirmə)'],[/obezitologiya(?! \()/g,'obezitologiya (artıq çəkinin müalicəsi)'],[/Obezitologiya(?! \()/g,'Obezitologiya (artıq çəkinin müalicəsi)'],
  [/insulin rezistentliyi(?! \()/g,'insulin rezistentliyi (bədənin insulinə zəif cavabı)'],[/Mütəxəssisin AI asistanı/g,'Mütəxəssisin sual-cavab köməkçisi'],[/^\s*Hələ doldurulmayıb — 20 saniyə\s*$/,'Adını əlavə et (20 san)']];
+/* V3.1.520 PK9: TX233 izahları (Culinary Medicine → «Kulinar tibb (…)») yalnız AZ-da — RU/EN-də tərcümə olunmuş mətnə AZ yazı qarışırdı. ?s520=0 köhnə */
+const K520=/[?&]s520=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})());
+const AZ520=()=>{try{return !M.I18N||M.I18N.lang()==='az';}catch(e){return true;}};
 function dom233(v){const h=H();
  const tw=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let nd;const L=[];while((nd=tw.nextNode()))L.push(nd);
  const isoOn=/^#(experts|care|nd)/.test(h);const docP=/^#experts-/.test(h)||/^#profile/.test(h);
  L.forEach(n=>{const s=n.nodeValue;if(!s||!s.trim())return;const pe=n.parentElement;if(!pe||/^(TEXTAREA|SCRIPT|STYLE|OPTION)$/.test(pe.tagName))return;let o=s;
-  if(docP)TX233.forEach(([rx,to])=>{rx.lastIndex=0;if(rx.test(o)){rx.lastIndex=0;o=o.replace(rx,t(to));}});
+  if(docP&&(AZ520()||K520))TX233.forEach(([rx,to])=>{rx.lastIndex=0;if(rx.test(o)){rx.lastIndex=0;o=o.replace(rx,t(to));}});
   if(isoOn&&o.indexOf('Qiymət tezliklə')>=0)o=o.replace(/(?:…\s*)?Qiymət tezliklə\.?/g,PRICE_TX+'.'); /* X30: sonradan çəkilən qiymət yazısı */
   if(isoOn&&/\b20\d\d-\d\d-\d\d\b/.test(o))o=o.replace(/\b(20\d\d)-(\d\d)-(\d\d)\b/g,(m0,y,mo,d)=>(+d)+' '+t(MONF[(+mo)-1]||''));
   if(o!==s)n.nodeValue=o;});
