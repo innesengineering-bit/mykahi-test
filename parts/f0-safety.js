@@ -41,7 +41,7 @@ window.KAHI_F0_MEATLESS_FIXED=FIXED;
 const isLB=it=>!!it&&(it.lb||/^LB-/.test(String(it.id||'')));
 const lbTy=it=>{const m=/^LB-([A-Z])/.exec(String(it&&it.id||''));if(m)return m[1];const n=fold(it&&it.n);return /baliq/.test(n)?'B':/etli/.test(n)?'E':/toyuq/.test(n)?'T':'';};
 const LBAL={B:['Balıq'],T:['Soya','Qlüten'],E:[]}; /* Balıqlı = balıq; Toyuqlu = teriyaki sousu (adətən soya + buğda) */
-const lbAl=ty=>(LBAL[ty]||[]).slice();
+const lbAl=ty=>{/* V3.1.514 CL: günün naharının tərkibi (M.LUNCH514, nc360 cədvəli); yoxdursa köhnə sabit siyahı */try{if(M.LUNCH514&&!/[?&]s514=0\b/.test(location.search+(()=>{try{return parent.location.search||''}catch(e){return ''}})())){const a=M.LUNCH514.al(ty);if(Array.isArray(a))return a.slice();}}catch(e){}return (LBAL[ty]||[]).slice();};
 
 /* ── pulsuz mətnli allergiya: ad + təsvir + tərkib (M.freeHit yalnız tərkibə baxır) */
 const STOP=new Set(['ile','ve','var','yox','olan','cox','ucun','allergiya','allergiyam','allerjim','allerji','hessasliq','hessasam','qida','meyve']);

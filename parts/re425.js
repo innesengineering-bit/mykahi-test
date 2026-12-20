@@ -31,14 +31,16 @@ const IC={bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20a
  again:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/>',
  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>'};
 
+/* V3.1.514 CL P9-F1: sayğaclarda yalnız nahar — KAHI naharı / LançBox (id «LB-…», hy487 ilə eyni); salat, bal və s. nahar sayılmır. ?s514=0 köhnə (hər məhsul) */
+const isL514=i=>/[?&]s514=0\b/.test(QS)?!!i:!!(i&&/^LB-/.test(String(i.id||'')));
 /* ── Həftəlik hədəf (P1·9) — zəncir yox: həftədə 5 nahardan 4-ü = tamam; fasilə həftəsi sayılmır */
 function weekCount(ref){const a=mon(ref||new Date());const z=new Date(a);z.setDate(z.getDate()+7);let n=0;
  const rt=NC().rt||{};Object.keys(rt).forEach(k=>{const x=new Date(k+'T12:00:00');if(x>=a&&x<z&&rt[k]&&rt[k].ate)n++;});
- (M.ST.orders||[]).forEach(o=>{if(!o||o.cancelled)return;const x=new Date(o&&(o.at||o.date||o.d)||0);if(x>=a&&x<z)n+=Math.max(1,(o.items||[]).filter(i=>i&&i.id).reduce((s,i)=>s+(+i.q||1),0)>0?1:0);});
+ (M.ST.orders||[]).forEach(o=>{if(!o||o.cancelled)return;const x=new Date(o&&(o.at||o.date||o.d)||0);if(x>=a&&x<z)n+=(o.items||[]).some(i=>i&&isL514(i))?1:0;});
  return Math.min(n,7);}
 /* ── Loyallıq (P1·10) — hər 10 KAHI naharından 1-i hədiyyə (DEMO) */
 function loyalN(){let n=0;const rt=NC().rt||{};Object.keys(rt).forEach(k=>{if(rt[k]&&rt[k].ate)n++;});
- (M.ST.orders||[]).forEach(o=>{if(!o||o.cancelled)return;(o.items||[]).forEach(i=>{n+=(+i.q||1);});});return n;} /* V3.1.494: ləğv olunmuş sifariş sayılmır */
+ (M.ST.orders||[]).forEach(o=>{if(!o||o.cancelled)return;(o.items||[]).forEach(i=>{if(isL514(i))n+=(+i.q||1);});});return n;} /* V3.1.494: ləğv olunmuş sifariş sayılmır */
 /* ── Həftəlik hesabat (P1·8) */
 function report(){const last=new Date();last.setDate(last.getDate()-7);const rt=NC().rt||{};const a=mon(last);const z=new Date(a);z.setDate(z.getDate()+7);
  let ate=0,rs=0,rn=0;Object.keys(rt).forEach(k=>{const x=new Date(k+'T12:00:00');if(x>=a&&x<z){if(rt[k].ate)ate++;if(rt[k].r){rs+=rt[k].r;rn++;}}});
@@ -119,7 +121,7 @@ function vB(){const r=R();const s=sub();const w=weekCount();const L=loyalN();con
  </section>
  <section class="re425c"><h2>${E(t('Dostunu dəvət et'))}</h2><p>${E(t('Dostuna ilk abunəyə −15%, sənə isə dostun abunə olanda 1 nahar hədiyyə (DEMO).'))}</p>
   <a class="re425k" href="https://wa.me/?text=${inv}" target="_blank" rel="noopener">${ic(IC.wa)} ${E(t('WhatsApp ilə dəvət göndər'))}</a></section>
- <section class="re425c"><h2>${E(t('Telefon ekranında'))}</h2><div class="re425v"><div class="wd"><small>myKAHI</small><b>${s?E(t('Bu gün')+': '+t(((lunchOf(new Date())||{}).n)||'—')):E(t('Bu günün naharı'))}</b><span>${s?E(t('12:30 · Yoldadır')):E(t('14:00-dək sifariş et'))}</span></div><p class="mu">${E(t('Vidjet və kilid ekranında çatdırılma izləmə — APK və iPhone tətbiqində (növbəti mərhələ).'))}</p></div></section>`;}
+ <section class="re425c"><h2>${E(t('Telefon ekranında'))}</h2><div class="re425v"><div class="wd"><small>myKAHI</small><b>${s?E(t('Bu gün')+': '+t(((lunchOf(new Date())||{}).n)||'—')):E(t('Bu günün naharı'))}</b><span>${s?E(t('12:30 · Yoldadır')):E(/[?&]s514=0\b/.test(location.search+location.hash+(()=>{try{return parent.location.search||''}catch(e){return ''}})())?t('14:00-dək sifariş et'):t('15:30-dək sifariş et'))/* V3.1.514a CL P1-F9: vidjet önizləməsi də LançBox kəsimi 15:30 (ES1) */}</span></div><p class="mu">${E(t('Vidjet və kilid ekranında çatdırılma izləmə — APK və iPhone tətbiqində (növbəti mərhələ).'))}</p></div></section>`;}
 if(M.ROUTES)M.ROUTES.bildiris=()=>['home',vB()];
 A.re425set=(el,v)=>{const r=R();const k=v||(el&&el.dataset&&el.dataset.v);r.n[k]=r.n[k]?0:1;if(k==='on'&&r.n.on){r.n.asked=1;try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});}catch(e){}}
  if(k==='wa'&&r.n.wa){r.n.on=1;const tel=String((NC().f||{}).tel||'').replace(/\D/g,'').slice(-9);if(tel.length===9&&!r.n.waN)r.n.waN=tel;}save();M.render(true);};
@@ -195,4 +197,8 @@ ${P} .re425v{display:grid;gap:8px}${P} .re425v .wd{display:grid;gap:2px;width:17
 .re425q .p{border:0;background:#9E2045;color:#FFFFFF}.re425q .w{border:1.5px solid #173E32;background:#FFFFFF;color:#173E32}.re425q .l{border:0;background:none;color:#5F685E;font-weight:600}
 `;document.head.appendChild(st);
 M.RE425={today,cand,weekCount,loyalN,report,askSheet};
+/* V3.1.514a CL P9-F6: iki «Bildirişlər» səhifəsi bir oldu — #notif əsas səhifədir (cl514a), #bildiris ora yönləndirilir; bu səhifənin bölmələri (hədəf, hədiyyə, ayarlar, WhatsApp) #notif-in altında göstərilir.
+   Boş «Xəbərlər» bölməsi göstərilmir (yuxarıdakı siyahı ilə ziddiyyət — «Hələ xəbər yoxdur»). */
+M.RE425.body514=()=>{let h=vB();const i=h.indexOf('</header>');if(i>=0)h=h.slice(i+9);
+ return h.replace(new RegExp('<section class="re425c"><h2>'+E(t('Xəbərlər'))+'</h2><p class="mu">[^<]*</p></section>'),'');};
 })();

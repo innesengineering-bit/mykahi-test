@@ -295,7 +295,8 @@ if(A.order){const oO2=A.order;A.order=function(){normTel();const self=this,args=
 if(A.ckgo){const oG2=A.ckgo;A.ckgo=function(){normTel();try{const el=document.getElementById('ck42tel');if(el){const c=ui().ck42=ui().ck42||{};c.ph=telD(el.value);save();}}catch(e){}return oG2.apply(this,arguments);};}
 if(A.subnext2){const oN2=A.subnext2;A.subnext2=function(){normTel();return oN2.apply(this,arguments);};}
 if(A.subpay){const oSp=A.subpay;A.subpay=function(){normTel();return oSp.apply(this,arguments);};}
-function paidCard(){const L=ui().s234last;if(!L||!L.id||(S().cart||[]).length)return '';const o=ordBy(L.id);if(!o||o.cancelled||Date.now()-(+L.ts||0)>3*3600e3)return '';
+function paidCard(){const L=ui().s234last;if(L&&(S().cart||[]).length&&!/[?&]s514=0\b/.test(location.search+location.hash+(()=>{try{return parent.location.search||''}catch(e){return ''}})())){delete ui().s234last;}/* V3.1.514a CL P1-N1: səbətə yenidən yemək düşübsə köhnə «Sifariş verildi» banneri bitir — əl ilə boşaldılan səbətdə görünmür */
+ if(!L||!L.id||(S().cart||[]).length)return '';const o=ordBy(L.id);if(!o||o.cancelled||Date.now()-(+L.ts||0)>3*3600e3)return '';
  return `<section class="card s234pd cm230keep" role="status"><b class="h2">${ic('check',18)} ${t('Sifariş verildi')} · ${E(o.id)}</b><small class="muted">${o.when?E(whenTxt(o))+' · ':''}${money(o.total)}. ${t('Səbət boşaldı — sifarişin «Sifarişlərim»dədir.')}</small>
  <div class="s231row"><button class="btn sm" data-go="#profile-orders">${t('Sifarişlərim')}</button><button class="btn o sm" data-go="#track-${E(o.id)}">${t('Statusu izlə')}</button></div></section>`;}
 if(A.ckgo){const oG=A.ckgo;A.ckgo=function(){const w=when();
@@ -343,7 +344,10 @@ A.s231cx=(a,v)=>{const o=ordBy(v||(a&&a.dataset.v));if(!o||o.cancelled)return;
  sheet(`<b class="h2">${t('Sifarişi ləğv etmək istəyirsən?')}</b><div class="s231it"><b>${E(o.id)} · ${money(o.total)}</b><small>${E((o.items||[]).map(x=>(x.n||'')+' × '+x.q).join(', '))}</small></div>
  <p>${t('Mətbəx hələ hazırlamağa başlamayıb, ona görə ləğv pulsuzdur.')}</p><div class="s231it"><b>${t('Geri qaytarılacaq')}: ${money(o.total)}</b><small>${t('tam məbləğ — ödədiyin karta, 7 iş günü ərzində')} · ${t('maket: real ödəniş alınmayıb')}</small></div>`,
  [[t('Sifarişi ləğv et'),()=>{o.how0=o.how0||o.how;o.pickup0=o.pickup0||!!o.pickup||/^(Götürmə)/.test(o.how||'');o.pickup=false;o.how=t('Ləğv edildi')+' · '+(o.how0||'');
-   o.cancelled=true;o.status='cancelled';o.cancelAt=T0();o.stage=3;save();M.render(true);M.toast(t('Sifariş ləğv edildi'));},'danger'],[t('Xeyr, saxla'),null,'o']]);};
+   o.cancelled=true;o.status='cancelled';o.cancelAt=T0();o.stage=3;
+   /* V3.1.514a CL P9-N1: ləğv bildirişlərdə də görünür (tətbiqdaxili siyahı, DEMO — push yoxdur) */
+   if(!/[?&]s514=0\b/.test(location.search+location.hash+(()=>{try{return parent.location.search||''}catch(e){return ''}})()))try{const X=S();X.notifs=X.notifs||[];X.notifs.unshift({id:'n'+Date.now()+Math.random().toString(36).slice(2,5),at:(M.TODAY?M.TODAY():T0()),t:t('Sifariş ləğv edildi')+' · '+o.id,s:money(o.total)+' · '+t('geri qaytarılır — 7 iş günü ərzində (DEMO)'),k:'order',go:'#profile-orders',read:false});X.notifs=X.notifs.slice(0,30);}catch(e){}
+   save();M.render(true);M.toast(t('Sifariş ləğv edildi'));},'danger'],[t('Xeyr, saxla'),null,'o']]);};
 
 /* V3.1.232 · X13: «Hazırlanır» mərhələsində ləğv düyməsi səssiz yox olmur — əvəzində zəng yolu */
 const cxCall=o=>{if(!o||o.cancelled||stK(o)<1||stK(o)>=3)return '';const th=telHref();

@@ -27,7 +27,7 @@ function swap(root,map){if(!root)return;const mp=new Map();map.forEach(([a,b])=>
   if(n.nodeValue.trim()!==v)n.nodeValue=v;});}
 function run(){const p=(location.hash||'#home').split('?')[0];
  if(/^#nutrition-(mk|kitchen)$/.test(p))swap(document.querySelector('#view section.k34'),MENU);
- if(p==='#home'||p===''||p==='#')swap(document.querySelector('#view .d256'),HOME);}
+ if(p==='#home'||p===''||p==='#')swap(document.querySelector('#view .d256'),/[?&]s514=0\b/.test(location.search+((()=>{try{return parent.location.search}catch(e){return ''}})()))?HOME:HOME.filter(x=>!/(iniz|ınız|unuz|ünüz|\bedin\b)/.test(x[1])));} /* V3.1.514b CL P8: ƏSAS-da «siz» yox — tətbiq hər yerdə «sən» deyir */
 let q=0;const sch=()=>{if(q)return;q=1;setTimeout(()=>{q=0;run();},50);};
 const v=document.getElementById('view')||document.body;new MutationObserver(sch).observe(v,{childList:true,subtree:true});
 window.addEventListener('hashchange',sch);sch();

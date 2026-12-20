@@ -795,7 +795,11 @@ wrapA('mx26req',function(o,args){const u=mxU();const eid=u.cm230edit;const v=(ar
   delete u.cm232e;u.okFor='';u.hc=false;u.hcFor='';M.save();M.render(true);
   if(M.toast)M.toast((eid?t('Vaxt dəyişdirildi'):t('Müraciət göndərildi'))+' — '+okTxt().replace(/^R/,'r'));}
  return r;});
-A.cm231svc=(a,v)=>{const u=mxU();u.svc=v;u.tab='book';u.err='';M.save();M.render(true);scrollEl('#view .seg');};
+A.cm231svc=(a,v)=>{const u=mxU();u.svc=v;u.tab='book';u.err='';M.save();
+ /* V3.1.514b CL P8-F5: forma açılanda xidmət seçili gəlsin və ekran formaya sürüşsün (əvvəl yalnız tab sırasına) */
+ if(S514){try{const m=/^#experts-([^-?]+)$/.exec((location.hash||'').split('?')[0]);if(m&&(v==='online'||v==='clinic')){const s=bkS(m[1]);if(s.svc!==v){s.svc=v;s.slot='';s.day='';}}}catch(e){}}
+ M.render(true);if(!S514){scrollEl('#view .seg');return;}
+ raf(()=>setTimeout(()=>{const e=document.querySelector('#view #e3bk')||document.querySelector('#view .seg');if(!e)return;e.scrollIntoView({behavior:'smooth',block:'start'});const h=e.querySelector('.h2');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true});}catch(x){}}},120));};
 const cancelledMx=doc=>mxReq().filter(x=>x&&x.st==='x'&&(!doc||x.doc===doc));
 if(R.experts){const oE0=R.experts;R.experts=function(b){const u=mxU();if((!b||b==='all')&&u.tp==='metab')u.tp='';
  if(b&&b!=='all'&&u.ok&&u.okFor!==b&&!(u.cm230edit&&u.cm230doc===b)){u.ok=false;u.okFor='';}
@@ -1329,8 +1333,11 @@ const D3=()=>{try{return (M.MX26&&M.MX26.D)||[];}catch(e){return [];}};
 const DB3=id=>D3().find(d=>d&&d.id===id)||null;
 /* rol: NutriDoc E1 `clinical` bayrağı (və ya gələcək `kind:'coach'`) gələnə qədər rol mətnindən. Həkim / Dietoloq = klinik */
 const CLIN_RX=/həkim|dietoloq|qastroenteroloq|endokrinoloq|kardioloq|nutrisioloq/i;
+/* V3.1.514b CL P8-F4: ixtisasın BİR mənbəyi — həkimin öz `r` mətni (app.html MX26.D). Kart, siyahı və profil eyni qısa adı göstərir; dietoloqu endokrinoloq kimi yazmırıq */
+const S514=!/[?&]s514=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})());
+const specOf=d=>{const r=String(d&&d.r||'');return /dietoloq/i.test(r)?'Həkim-dietoloq':/qastroenteroloq/i.test(r)?'Qastroenteroloq':/endokrinoloq/i.test(r)?'Endokrinoloq':'Həkim';};
 function roleOf(d){if(!d)return {clinical:true,label:''};let c;if(typeof d.clinical==='boolean')c=d.clinical;else if(d.kind)c=d.kind!=='coach';else c=CLIN_RX.test(String(d.r||''));
- return {clinical:c,label:c?(/dietoloq/i.test(d.r||'')?t('Həkim-dietoloq'):t('Həkim')):String(d.r||t('Məşqçi'))};}
+ return {clinical:c,label:c?(S514?t(specOf(d)):(/dietoloq/i.test(d.r||'')?t('Həkim-dietoloq'):t('Həkim'))):String(d.r||t('Məşqçi'))};}
 const roleB=d=>{const r=roleOf(d);return r.clinical?`<span class="e3rl c">${t('Klinik')} · ${E(r.label)}</span>`:`<span class="e3rl n">${t('Qeyri-klinik')} · ${t('tibbi məsləhət vermir')}</span>`;};
 /* yoxlama nişanı YALNIZ datadan (contract CR-02 verification{status,method,verified_at}); yoxdursa dürüst «yoxlanılır» — uydurma nişan yox */
 const verB=d=>{const v=d&&d.verification;if(v&&v.status==='verified')return `<small class="e3vf ok">✓ ${t('Qeydiyyat yoxlanılıb')}${v.method?' · '+E(v.method):''}${v.verified_at?' · '+E(fd(v.verified_at)):''}</small>`;return `<small class="e3vf">${t('Kvalifikasiya məlumatı yoxlanılır')}</small>`;};
@@ -1399,7 +1406,7 @@ function bookSec(d){const s=bkS(d.id);const fm=(d.fmt||[]).filter(f=>DUR[f]);if(
  return `<section class="card e3bk cm230keep" id="e3bk"><b class="h2">${t('Görüş sorğusu')}</b><p class="e3sim" role="note">ⓘ ${E(SLOT_NOTE)}</p>
  <b class="e3st">1 · ${t('Xidmət')}</b><div class="chips">${SV3.filter(x=>fm.includes(x[0])).map(x=>`<button class="chip" data-act="e3svc" data-v="${x[0]}" aria-pressed="${s.svc===x[0]}">${t(x[1])} · ${t(x[2])}</button>`).join('')}</div>
  <small class="muted">${t('Fərdi plan və izləmə — ilk görüşdən sonra mütəxəssis təklif edir.')}</small>
- <b class="e3st">2 · ${t('Gün və saat')} <small class="muted">(${t('Bakı vaxtı')})</small></b>${pk.html}${fe('slot')}
+ <b class="e3st">2 · ${t('Gün və saat')} <small class="muted">(${t('Bakı vaxtı')})</small></b>${s.svcNote&&!pick?`<p class="note w e3svn" role="status">${E(t('Seçdiyin vaxt'))} (${E(s.svcNote)}) ${E(t('bu xidmətdə boş deyil — yeni vaxt seç.'))}</p>`:''}${pk.html}${fe('slot')}
  <b class="e3st">3 · ${t('Əlaqə və razılıq')}</b>
  <label class="f">${t('Adın')}<input type="text" id="cm231nm" data-act="cm231in" data-k="nm" autocomplete="name" maxlength="40" value="${E(c.nm||'')}"${er.nm?' aria-invalid="true"':''}>${fe('nm')}</label>
  <label class="f">${t('Telefon')}<span class="cm231ph"><span class="pref">+994</span><input type="tel" id="cm231ph" data-act="cm231in" data-k="ph" inputmode="tel" autocomplete="tel-national" placeholder="50 312 48 96" maxlength="14" value="${E(fmtPh(c.ph||''))}"${er.ph?' aria-invalid="true"':''}></span>${fe('ph')}</label>
@@ -1426,13 +1433,13 @@ function vNeed(){return `${M.back('#care','Mütəxəssislər')}<header><p class=
 const S326=!/[?&]s326=0\b/.test(location.search+((()=>{try{return parent.location.search}catch(e){return ''}})()));
 window.SE326=S326;
 const S316=!/[?&]s315=0\b/.test(location.search+((()=>{try{return parent.location.search}catch(e){return ''}})()));
-function vList3(){const u=mxU();const q=String(u.q||'').trim();const nd=S316?null:NBY(u.e3need||'');const hit=q?searchDocs(q):null;
+function vList3(){const u=mxU();const q=String(u.q||'').trim();const nd=(S316&&!S514)?null:NBY(u.e3need||''); /* V3.1.514b CL P8-F9: ehtiyac/ixtisas çipləri */const hit=q?searchDocs(q):null;
  let L=D3().slice();if(nd)L=L.filter(d=>nd[3].includes(d.id));if(hit)L=L.filter(d=>hit.has(d.id));
  const cl=L.filter(d=>roleOf(d).clinical),co=L.filter(d=>!roleOf(d).clinical),coAll=D3().filter(d=>!roleOf(d).clinical);const sport=nd&&nd[0]==='sport';
  return `${M.back('#care','Mütəxəssislər')}<i class="v151" hidden></i><header><p class="ey">${t('Mütəxəssislər')}</p><h1 class="h1">${t('Mütəxəssis tap')}</h1><p class="lead">${t(S316?'Adla və ya ixtisasla axtar — uyğun vaxt üçün müraciət edirsən.':'Ehtiyacını seç və ya axtar — uyğun vaxt üçün müraciət edirsən.')}</p></header>
  ${ui().w6lab?`<p class="note z7s w6b cm230keep">${t('Analiz nəticəni göndərmək üçün: mütəxəssisi seç → gün və saatı seç → «Sağlamlıq məlumatı (könüllü)» razılığını işarələ və rəqəmləri yaz. Həkim kodu lazım deyil.')}</p>`:''}
  <label class="f">${t('Axtar')}<input id="mx26q" type="search" autocomplete="off" placeholder="${E(t('Ad, ixtisas və ya ehtiyac: məs. qan şəkəri'))}" value="${E(u.q||'')}" data-act="mx26q"></label>
- ${S316?'':`<b class="h2">${t('Nəyə kömək lazımdır?')}</b><div class="chips e3nd">${NEEDS.map(n=>`<button class="chip" data-act="e3need" data-v="${n[0]}" aria-pressed="${!!nd&&nd[0]===n[0]}">${t(n[1])}</button>`).join('')}</div>`}
+ ${S316&&!S514?'':`<b class="h2">${t('Nəyə kömək lazımdır?')}</b><div class="chips e3nd" role="group" aria-label="${E(t('Ehtiyaca görə süz'))}">${NEEDS.map(n=>`<button class="chip" data-act="e3need" data-v="${n[0]}" aria-pressed="${!!nd&&nd[0]===n[0]}">${t(n[1])}</button>`).join('')}</div>`}
  ${nd&&nd[0]==='metab'?`<p class="note e3met">${t('Endokrinoloq hələ qoşulmayıb — tezliklə. Hələlik metabolik sindrom və insulin rezistentliyi üzrə Dr. Emil Hidayətli kömək edə bilər.')}</p>`:''}
  ${nd||q?`<p class="cm231x e3flt">${[nd?'«'+E(t(nd[1]))+'»':'',q?'«'+E(q)+'»':''].filter(Boolean).join(' + ')} ${t('üzrə')}: ${cl.length+co.length} ${t('mütəxəssis')} · <button class="lnk" data-act="e3clr">${t('Sıfırla')}</button></p>`:''}
  <section class="e3cat"><div class="row sp"><b class="h2">${t(CATS[0].n)}</b><small class="muted">${cl.length}</small></div><small class="muted">${t(CATS[0].d)}</small>
@@ -1458,7 +1465,7 @@ function vBk(id){const b=bkL().find(x=>x&&x.id===id);const bk0=M.back('#experts'
  if(!b)return bk0+`<section class="cm233e cm230keep"><h1 class="h1">${t('Görüş tapılmadı')}</h1><p>${t('Bu keçid köhnədir və ya görüş bu cihazda yoxdur.')}</p><button class="btn full" data-go="#experts">${t('Mütəxəssislər')}</button></section>`;
  const d=DB3(b.specialist_id)||{n:b.specialist_id,r:''};const free=(Date.parse(b.start)-Date.now())>1440*60000;
  const acts=!actv(b)?'':BK.cx===b.id?`<div class="cm231cx" role="alertdialog" aria-label="${E(t('Görüşü ləğv etmək istəyirsən?'))}"><b>${t('Görüşü ləğv etmək istəyirsən?')}</b><small>${free?t('Görüşə 24 saatdan çox var — ləğv pulsuzdur.'):t('Görüşə 24 saatdan az qalıb. Ləğv etmək olar — pilotda cərimə yoxdur, amma mütəxəssisin vaxtı boş qalır.')}</small><div class="row"><button class="btn sm danger" data-act="e3cxok" data-v="${E(b.id)}">${t('Görüşü ləğv et')}</button><button class="btn o sm" data-act="e3cxno">${t('Xeyr, saxla')}</button></div></div>`
-  :`<div class="row wrap e3act"><button class="btn o sm" data-act="e3rs" data-v="${E(b.id)}">${t('Vaxtı dəyiş')}</button><button class="btn o sm danger" data-act="e3cx" data-v="${E(b.id)}">${t('Görüşü ləğv et')}</button></div>`;
+  :`<div class="row wrap e3act"><button class="btn o sm" data-act="e3rs" data-v="${E(b.id)}">${t('Vaxtı dəyiş')}</button><button class="btn o sm danger" data-act="e3cx" data-v="${E(b.id)}">${t(b.status==='requested'?'Sorğunu geri çək':'Görüşü ləğv et')}</button></div>`;
  let rs='';if(BK.rs===b.id&&actv(b)){const pk=pickerHTML(b.specialist_id,b.format,BK.rday,BK.rslot,'e3rday','e3rslot');BK.rday=pk.day;
   rs=`<section class="card e3bk cm230keep" id="e3rs"><b class="h2">${t('Yeni vaxt seç')}</b><small class="muted">${E(t(FMTN[b.format]))} · ${t('Bakı vaxtı')}</small><p class="e3sim">ⓘ ${E(SLOT_NOTE)}</p>${pk.html}<div class="row wrap"><button class="btn sm${BK.rslot?'':' cm231off'}" data-act="e3rsok" data-v="${E(b.id)}">${t('Yeni vaxtı təsdiqlə')}</button><button class="btn o sm" data-act="e3rsx">${t('Dəyişmədən çıx')}</button></div></section>`;}
  return `${bk0}<header><p class="ey">${t(vst(b)==='requested'||b.status==='rescheduled'?'Görüş sorğusu':'Görüş')}</p><h1 class="h1">${E(d.n)}</h1><div class="row wrap e3hd">${stP(b)}${roleB(d)}</div></header>
@@ -1492,9 +1499,15 @@ A.e3all=()=>{const u=mxU();u.e3need='';u.q='';M.save();M.go('#experts');};
 A.e3clr=()=>{const u=mxU();u.e3need='';u.q='';M.save();M.render(true);};
 A.e3ab=()=>{const u=mxU();u.e3ab=u.e3ab?0:1;M.save();M.render(true);};
 const curD3=()=>{const m=/^#experts-([^-?]+)$/.exec(H());return m?m[1]:'';};
-A.e3svc=(a,v)=>{const s=bkS(curD3());s.svc=v;s.slot='';s.day='';if(s.err)delete s.err.slot;M.render(true);};
-A.e3day=(a,v)=>{const s=bkS(curD3());s.day=v;s.slot='';M.render(true);};
-A.e3slot=(a,v)=>{const s=bkS(curD3());s.slot=v;if(s.err)delete s.err.slot;M.render(true);};
+A.e3svc=(a,v)=>{const doc=curD3();const s=bkS(doc);
+ /* V3.1.514b CL P8-F6: xidmət dəyişəndə seçilmiş vaxt səssizcə itmir — eyni gün və saat yeni xidmətdə boşdursa qalır, yoxdursa qeyd göstərilir */
+ const old=S514&&s.slot?slotsFor(doc,s.svc,14).find(x=>x.slot_id===s.slot):null;s.svcNote='';
+ if(old&&v!==s.svc){const nl=slotsFor(doc,v,14);const same=nl.find(x=>x.local_date===old.local_date&&x.local_time===old.local_time);s.svc=v;
+  if(same){s.slot=same.slot_id;s.day=same.local_date;}else{s.slot='';s.day=nl.some(x=>x.local_date===old.local_date)?old.local_date:'';s.svcNote=dayS(old.local_date)+', '+old.local_time;}}
+ else{s.svc=v;s.slot='';s.day='';}
+ if(s.err)delete s.err.slot;M.render(true);};
+A.e3day=(a,v)=>{const s=bkS(curD3());s.day=v;s.slot='';s.svcNote='';M.render(true);};
+A.e3slot=(a,v)=>{const s=bkS(curD3());s.slot=v;s.svcNote='';if(s.err)delete s.err.slot;M.render(true);};
 A.e3quick=(a,v)=>{const doc=(a&&a.dataset&&a.dataset.d)||curD3();const x=slotsFor(doc,null,14).find(z=>z.slot_id===v);const s=bkS(doc);if(x){s.svc=x.format;s.day=x.local_date;s.slot=x.slot_id;}M.render(true);scrollEl('#e3bk');};
 A.e3bc=()=>{const s=bkS(curD3());s.bc=!s.bc;if(s.err)delete s.err.bc;M.render(true);};
 A.e3hc=()=>{const s=bkS(curD3());const ms=document.getElementById('e3msg');if(ms)s.msg=ms.value.slice(0,300);s.hc=!s.hc;if(!s.hc){s.lab={};s.msg='';if(s.err)Object.keys(s.err).forEach(k=>{if(/^lab_/.test(k))delete s.err[k];});}M.render(true);if(s.hc)scrollEl('#view .e3lab');};
@@ -1621,7 +1634,7 @@ a.btn.e3cl{text-decoration:none;display:inline-flex;align-items:center;justify-c
 @media (max-width:360px){.e3lab .g{grid-template-columns:1fr}}`;document.head.appendChild(c);})();
 /* ana ekran «Görüşün» kartı (customer-mode.js) üçün */
 M.E3={bookings:()=>bkL().slice(),next:()=>{const b=bkL().filter(b=>actv(b)&&Date.parse(b.end)>Date.now()).sort((x,y)=>Date.parse(x.start)-Date.parse(y.start))[0]||null;return b?Object.assign({},b,{status:vst(b)}):null;}, /* F2: köhnə simulyasiya «confirmed» → «requested» (ana ekran) */
- docName:id=>docN(id),when:b=>dayL(b.local_date)+', '+b.local_time,fmtName:f=>t(FMTS[f]||''),stName:s=>t((STN[s&&typeof s==='object'?vst(s):s]||[s])[0]),slotsFor,searchDocs,roleOf,NEEDS,STN,
+ docName:id=>docN(id),when:b=>dayL(b.local_date)+', '+b.local_time,fmtName:f=>t(FMTS[f]||''),stName:s=>t((STN[s&&typeof s==='object'?vst(s):s]||[s])[0]),slotsFor,searchDocs,roleOf,NEEDS,STN,spec:id=>{const d=DB3(id);return d?specOf(d):'';},
  isReq:b=>vst(b)!=='confirmed',MK_NOTE}; /* F2: ana ekranda «Sorğun» vs «Görüşün» + maket qeydi */
 let q=false;
 function run(){q=false;const v=document.getElementById('view');if(!v)return;try{w6dom(v);}catch(e){console.error('w6',e);}

@@ -22,7 +22,7 @@ const S445=!/[?&]s445=0\b/.test((location.search||'')+(()=>{try{return parent.lo
 const MX=S445?'#mutexessis':'#care';
 const TABN={today:N253?'Əsas':'Bu gün',menu:'Menyu',plan:'Planım',pro:S445?'Sağlamlığım':'Mütəxəssislər',ls:'Lifestyle'};
 const PLX=/[?&]s255=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})())?/^$/:/^#abune-(gofitt|mom360|mutexessis)/; /* V3.1.255: fərdi proqramlar Planım tabında */
-const LSR=/^#(restoran|lifestyle|steps|fealiyyet|bag|chx(?!-plan)|compass-(today|breath|rhythm|evening|programs?|lifestyle)|wellness)(\b|-|$)/;
+const LSR=/^#(academy|restoran|lifestyle|steps|fealiyyet|bag|chx(?!-plan)|compass-(today|breath|rhythm|evening|programs?|lifestyle)|wellness)(\b|-|$)/;
 const MKCAT=/^#nutrition-mk-(menu|home|lunch|bakery|morning|chef)$/;
 
 /* ═════ 1 · Marşrut → tab */
@@ -193,7 +193,7 @@ if(R.ai){const oA=R.ai;R.ai=function(b,c){const r=oA.apply(this,arguments);if(!o
  if(bt&&bt!=='#profile')M.go=x=>g(x==='#profile'?bt:x);try{return o.apply(this,arguments);}finally{M.go=g;}};});
 
 /* ═════ 2 · Geri: hədəf və etiket */
-function label(h){if(!h)return t('Geri');const tr=/^#ai-tour-(\d)/.exec(h);if(tr)return t('Tur')+' · '+tr[1]+' / '+TOUR.length;const T=tabOf(h);if(isRoot(h))return t(TABN[T]);if(h==='#profile')return t('Profilim');if(h==='#ai')return t('AI Asistan');
+function label(h){if(!h)return t('Geri');if(h==='#nutrition-kitchen'&&!/[?&]s514=0\b/.test(location.search+(()=>{try{return parent.location.search||''}catch(e){return ''}})()))h='#nutrition-mk'; /* V3.1.514 CL P1-F6/P9-F9: köhnə Mətbəx ünvanı MENYU kökünə yönəlir — yazı «Geri: Geri» yox, «Menyu» */const tr=/^#ai-tour-(\d)/.exec(h);if(tr)return t('Tur')+' · '+tr[1]+' / '+TOUR.length;const T=tabOf(h);if(isRoot(h))return t(TABN[T]);if(h==='#profile')return t('Profilim');if(h==='#ai')return t('AI Asistan');
  const c=CAT.find(x=>x[1]===h);return c?t(c[2]):(ST.tt[h]||t('Geri'));}
 function backOf(h,own){const T=tabOf(h);
  if(!T){const i=ST.hs.indexOf(h);let p=i>0?ST.hs[i-1]:'#home';return p===h?'#home':p;}
@@ -206,7 +206,9 @@ function fixBack(v,h){const bks=[...v.querySelectorAll(':scope > button.back, :s
  if(!bk){v.insertAdjacentHTML('afterbegin',`<button class="back f1b" data-go="#home">${sv('back',18)} </button>`);bk=v.querySelector(':scope > button.back');}
  if(bk.dataset.act&&!bk.dataset.go)return;
  const own=bk.dataset.f1own||bk.dataset.go;bk.dataset.f1own=own;
- const to=backOf(h,S445&&own==='#care'&&tabOf(h)==='pro'&&!/^#(saglamliq|mutexessis)/.test(h)?'#mutexessis':own)||ROOT[tabOf(h)]||'#home'; /* V3.1.445: mütəxəssis ekranlarının öz valideyni #mutexessis */const lb=label(to);
+ let to=backOf(h,S445&&own==='#care'&&tabOf(h)==='pro'&&!/^#(saglamliq|mutexessis)/.test(h)?'#mutexessis':own)||ROOT[tabOf(h)]||'#home'; /* V3.1.445: mütəxəssis ekranlarının öz valideyni #mutexessis */let lb=label(to);
+ /* V3.1.514 CL P3-F6: tətbiq yenidən açılanda adı bilinməyən hədəf («Geri: Geri») — tabın kökünə, adı ilə */
+ if(lb===t('Geri')&&!/[?&]s514=0\b/.test(location.search)){const R=ROOT[tabOf(h)]||'#home';if(R!==h){to=R;lb=label(R);}}
  if(bk.classList.contains('f1h'))bk.classList.remove('f1h');bks.forEach(b=>{if(b!==bk&&!b.classList.contains('f1h'))b.classList.add('f1h');}); /* V3.1.492: yalnız fərq olanda — eyni sinfi yenidən yazmaq da mutasiyadır (#naharplan-da dövr) */
  if(bk.dataset.go!==to)bk.dataset.go=to;
  const tn=[...bk.childNodes].filter(n=>n.nodeType===3);const cur=tn.map(n=>n.nodeValue).join('').trim();

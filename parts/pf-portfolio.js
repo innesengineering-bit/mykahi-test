@@ -104,7 +104,7 @@ function avg(tier,kind){let kc=0,p=0,n=0;for(let d=1;d<=5;d++){const L=dayMeals(
 const dl=k=>{try{const d=new Date(k+'T12:00:00');return d.getDate()+' '+['yan','fev','mar','apr','may','iyn','iyl','avq','sen','okt','noy','dek'][d.getMonth()];}catch(e){return k;}};
 
 /* ── Hamiləlik təhlükəsizlik süzgəci (🩺 siyahı Dr. Emil təsdiqi gözləyir) — yemək adı + tərkib açar sözləri */
-const PRX=[[/tuna|ton balı/i,'Tuna — civə riski','preg,bf'],[/hisə verilmiş|hissə verilmiş|füme|suşi|sushi/i,'Hisə verilmiş və ya çiy balıq','preg'],
+const PRX=[[/tuna|ton balı/i,'Tuna — növü dəqiqləşməyib (civə limiti: dietoloqla)','preg,bf'],[/hisə verilmiş|hissə verilmiş|füme|suşi|sushi/i,'Hisə verilmiş və ya çiy balıq','preg'],
  [/benedikt|benedict|göz yumurta/i,'Az bişmiş yumurta (sarısı axır)','preg'],[/sezar sousu/i,'Çiy yumurta ola bilən sous','preg'],
  [/ciyər|paştet|pate\b/i,'Ciyər və paştet','preg'],[/brie|kamamber|camembert|gorgonzola|rokfor|pasterizə olunmamış/i,'Yumşaq və ya pasterizə olunmamış pendir','preg'],
  [/rostbif|roast ?beef|az bişmiş|qanlı/i,'Az bişmiş ət','preg'],[/tiramisu|san sebastian/i,'Az bişmiş yumurtalı desert','preg']];
@@ -222,7 +222,7 @@ function gfRules(k){const g=GFR[k];if(!g)return `<p class="pf318gh">${sv('info',
  <dl class="pf318m">${row('Kalori',g.k)}${row('Zülal',g.p)}${row('Karbohidrat',g.c)}${row('Yağ',g.f)}${row('Lif','≥25 q/gün')}${row('Öyün sayı',String(g.m))}</dl>
  <ul class="pf318r">${g.r.map(x=>`<li>${E(t(x))}</li>`).join('')}</ul>
  <h3 class="pf318h3">${E(t('Menyu tərkibi · nümunə gün'))}</h3>
- <div class="pf318l">${its.map(x=>{const im=x.img?IMG(x.img):'';return `<a class="pf318i" data-go="#nutrition-meal-${E(x.id)}">${im?`<img src="${E(im)}" alt="" loading="lazy">`:'<span class="pf318ph"></span>'}<span><b>${E(t(x.n))}</b><small>${Math.round(+x.kcal||0)} ${E(t('kkal'))} · ${Math.round(+x.pr||0)} ${E(t('q zülal'))}</small></span>${sv('chev',16)}</a>`;}).join('')}</div>
+ <div class="pf318l">${/* V3.1.514 T3 YENİ-9: müştəri adında daxili kod «(BL)», «(CitoMed)» yox */''}${its.map(x=>{const im=x.img?IMG(x.img):'';return `<a class="pf318i" data-go="#nutrition-meal-${E(x.id)}">${im?`<img src="${E(im)}" alt="" loading="lazy">`:'<span class="pf318ph"></span>'}<span><b>${E(t(String(x.n||'').replace(/\s*\((BL|CitoMed|Citomed)\)\s*$/,'')))}</b><small>${Math.round(+x.kcal||0)} ${E(t('kkal'))} · ${Math.round(+x.pr||0)} ${E(t('q zülal'))}</small></span>${sv('chev',16)}</a>`;}).join('')}</div>
  <p class="pf318t">${E(t('Cəmi təxminən'))} <b>${Math.round(sum[0])} ${E(t('kkal'))}</b> · <b>${Math.round(sum[1])} ${E(t('q zülal'))}</b> — ${E(t('porsiya sənin hədəfinə görə dəyişir'))}</p>
  <small class="pf318s">${E(t('Mənbə'))}: ${E(g.src)} · WHO · EFSA. ${E(t('Rəqəmlər bələdçidir; KAHI dietoloqu təsdiqləyir. Hamiləlik, xəstəlik və 18 yaşdan aşağı — mütəxəssislə.'))}</small></section>`;}
 (function(){if(document.getElementById('pf318css'))return;const st=document.createElement('style');st.id='pf318css';const P='html body:not(#_a):not(#_b):not(#_c)';st.textContent=`
@@ -313,7 +313,12 @@ function gfPlan(){const f=PF();if(!G5[f.goal])f.goal='keep';const g=G5[f.goal];c
  return ['nutrition',`${hd}${tiles}${who}${res}${kinds}${days}${sum}`];}
 
 /* ═════ Mom360 ═════ */
-const MST=[['preg','Hamiləlik','Trimestrdən asılı olmayaraq təhlükəli yeməklər menyuya düşmür'],['post','Doğuşdan sonra','Bərpa dövrü — mütəxəssis planı fərdi qurur'],['bf','Südvermə','Civəli balıq menyuya düşmür']];
+/* V3.1.514b CL P5-F2/N1: trimestr (istəyə bağlı) — müraciətdə və Görüşlərim-də göstərilir. ?s514=0 köhnə */
+const S514=!/[?&]s514=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})());
+const TRI={t1:'1-ci trimestr',t2:'2-ci trimestr',t3:'3-cü trimestr'};
+const momReqLbl=r=>r?[t((MST.find(x=>x[0]===r.stage)||[])[1]||''),r.tri&&TRI[r.tri]?t(TRI[r.tri]):''].filter(Boolean).join(' · '):'';
+M.PF514={momReqLbl};
+const MST=[['preg','Hamiləlik','Trimestrdən asılı olmayaraq təhlükəli yeməklər menyuya düşmür'],['post','Doğuşdan sonra','Bərpa dövrü — mütəxəssis planı fərdi qurur'],['bf','Əmizdirmə','Civəli balıq menyuya düşmür']];
 const phOk=s=>{try{const H=M.S231C&&M.S231C.phone;if(H&&H.norm){const r=H.norm(s);return r&&r.ok&&r.d&&r.d.length===9?'+994'+r.d:null;}}catch(e){}
  const d=String(s||'').replace(/\D/g,'');let n=d;if(n.startsWith('994'))n=n.slice(3);else if(n.startsWith('0'))n=n.slice(1);return n.length===9&&/^(10|50|51|55|60|70|77|99)/.test(n)?'+994'+n:null;};
 const phShow=p=>p?p.replace(/^\+994(\d{2})(\d{3})(\d{2})(\d{2})$/,'+994 $1 $2 $3 $4'):'';
@@ -325,6 +330,17 @@ function momPage(){const f=PF();const m=f.mom;if(!m.stage)m.stage=SP().includes(
    :`<div class="li"><span class="t"><small class="muted">${E(t(x.m.slot))}</small><b>${E(x.m.dish)}</b></span><small class="e2nm">${Math.round(x.m.kcal)} ${t('kkal')}</small></div>`).join('')}</div>
   ${(()=>{const W=momWeek(st,k);return W.length?`<details class="pf6wk"><summary><b>${t('Bu həftə süzgəcdən çıxan yeməklər')}: ${W.length}</b></summary><div class="list">${W.map(x=>`<div class="li"><span class="t"><small class="muted">${E(t(x.d))} · ${E(t(x.m.slot))}</small><b><s>${E(x.m.dish)}</s></b><small class="pf6wh">⚠ ${E(t(x.why))}</small>${x.alt?`<small>${t('Əvəz')}: <b>${E(x.alt.dish)}</b></small>`:''}</span></div>`).join('')}</div></details>`:`<small class="muted">${t('Bu həftənin menyusunda süzgəcə düşən yemək yoxdur.')}</small>`;})()}
   <small class="muted">${t('Mənbə: KAHI menyusu, 2000 kkal dəsti. Son plan mütəxəssis təsdiqindən sonra.')}</small></section>`:'';
+ /* V3.1.514b CL P6-F4: «Doğuşdan sonra» nümunə günü hamiləlik ilə eyni deyil — Mom360 doğuşdan sonra menyusundan (m360data.js menus.pp; DEMO, dietoloq təsdiqi gözləyir) */
+ const PP=S514&&st==='post'&&window.M360DATA&&window.M360DATA.menus&&window.M360DATA.menus.pp;
+ const dayPP=PP?(()=>{const X=window.M360DATA;const BYR={};X.recipes.forEach(r=>{BYR[r.id]=r;});const di=(new Date().getDay()+6)%7;const dd=PP.days[di]||PP.days[0];const sc=dd.sc||1;
+  const want={lunch:['lunch'],two:['lunch','dinner'],full:['breakfast','lunch','dinner']}[k]||['lunch'];const SLN={breakfast:'Səhər yeməyi',lunch:'Nahar',dinner:'Şam yeməyi'};
+  const lg=(()=>{try{if(localStorage.getItem('kahi_sahib')==='1')return 'az';const l=localStorage.getItem('kahi_lang');return l==='ru'||l==='en'?l:'az';}catch(e){return 'az';}})();const nmR=r=>(r.n&&(r.n[lg]||r.n.az))||r.id;
+  const L=dd.r.map((id,i)=>({id,slot:X.slots[i],r:BYR[id]})).filter(x=>x.r&&want.includes(x.slot));
+  return `<section class="card pf6md"><div class="row sp"><b class="h2">${t('Nümunə gün — doğuşdan sonra')}</b></div>
+  <div class="chips">${KO.map(x=>`<button class="chip" data-act="pfmk" data-v="${x}" data-stay="1" aria-pressed="${x===k}">${E(t(KN[x]))}</button>`).join('')}</div>
+  <div class="list">${L.map(x=>`<button type="button" class="li" data-go="#mom360-resept-${E(x.id)}"><span class="t"><small class="muted">${E(t(SLN[x.slot]))}</small><b data-i18n-skip>${E(nmR(x.r))}</b></span><small class="e2nm">${Math.round(x.r.k*sc)} ${t('kkal')}</small></button>`).join('')}</div>
+  <small class="muted">${t('Mənbə: Mom360 doğuşdan sonra menyusu (evdə bişirmək üçün reseptlər), porsiya')} ×${String(sc).replace('.',',')}. ${t('Son plan mütəxəssis təsdiqindən sonra.')}</small>
+  <button class="lnk" data-go="#mom360-menyu-pp">${t('Həftəlik menyu')} ›</button></section>`;})():'';
  const rules=`<section class="card pf6sf"><b class="h2">${t('Təhlükəsizlik süzgəci')}</b><span class="pill w">🩺 ${t('siyahını dietoloq yoxlayır')}</span>
   <ul class="e2ul">${PRX.filter(x=>!st||st==='post'?true:x[2].split(',').includes(st)).map(x=>`<li>${E(t(x[1]))}${x[2]==='preg'?' — '+t('hamiləlikdə'):''}</li>`).join('')}</ul>
   <small class="muted">${t('Süzgəc yemək adına və tərkibinə görə işləyir. Allergiyan varsa ayrıca nəzərə alınır.')}</small></section>`;
@@ -332,10 +348,11 @@ function momPage(){const f=PF();const m=f.mom;if(!m.stage)m.stage=SP().includes(
  const price=`<section class="card"><b class="h2">${t('Qiymət')}</b><div class="e2pr e2p3">${L.map(([x,v])=>`<span><small>${E(t(KN[x]))}</small><b>${v==null?'—':fm(v)}</b></span>`).join('')}</div>
   <small class="muted">${t('Aylıq, 20 iş günü. Ödəniş yalnız mütəxəssis planı təsdiqləyəndən sonra.')}</small></section>`;
  const form=m.req?`<section class="card e2rq" aria-live="polite"><div class="row sp"><b class="h2">${t('Müraciətin qeydə alınıb')}</b><span class="pill ok">${t('maket')}</span></div>
-   <small>${t('Koordinator bu nömrə ilə əlaqə saxlayacaq')}: <b>${E(phShow(m.req.ph))}</b> · ${E(t((MST.find(x=>x[0]===m.req.stage)||[])[1]||''))}</small>
+   <small>${t('Koordinator bu nömrə ilə əlaqə saxlayacaq')}: <b>${E(phShow(m.req.ph))}</b> · ${E(S514?momReqLbl(m.req):t((MST.find(x=>x[0]===m.req.stage)||[])[1]||''))}</small>
    <small class="muted">${t('Maketdə müraciət heç yerə göndərilmir.')}</small><small class="muted">${t('Abunə və ödəniş — mütəxəssis planı təsdiqləyəndən sonra.')}</small>
    <button class="lnk fit" data-act="pfmreqx">${t('Müraciəti geri götür')}</button></section>`
   :`<section class="card e2rq"><b class="h2">${t('Mütəxəssisə müraciət')}</b>
+   ${S514&&st==='preg'?`<b class="fl">${t('Trimestr (istəyə bağlı)')}</b><div class="chips" role="group" aria-label="${E(t('Trimestr (istəyə bağlı)'))}">${Object.keys(TRI).map(x=>`<button class="chip" data-act="pfmtri" data-v="${x}" data-stay="1" aria-pressed="${m.tri===x}">${E(t(TRI[x]))}</button>`).join('')}</div>`:''}
    <label class="fl" for="pfmph">${t('Telefon nömrən')}</label><input id="pfmph" class="in" type="tel" inputmode="tel" autocomplete="tel" placeholder="050 312 48 96" value="${E(m.ph||'')}" aria-describedby="pfmerr">
    <p class="err" id="pfmerr" role="alert">${m.err?E(t(m.err)):''}</p>
    <label class="e2cb"><input type="checkbox" id="pfmcons"${m.cons?' checked':''}> <span>${t('KAHI koordinatorunun Mom360 üçün bu nömrə ilə mənimlə əlaqə saxlamasına razıyam. Sağlamlıq məlumatı bu müraciətlə göndərilmir.')}</span></label>
@@ -348,19 +365,19 @@ function momPage(){const f=PF();const m=f.mom;if(!m.stage)m.stage=SP().includes(
   const steps=['Mərhələni seçib müraciət edirsən.','Koordinator zəng edir.','Mütəxəssis planı təsdiqləyir.','Sonra abunə və ödəniş.'];
   return ['nutrition',`${BK('plan')}<section class="pf275 pf280">
   <div class="pf275hd"><span class="pf275br">Mom360</span><span class="pf275ic">${sv('heart',20)}</span></div>
-  <h1 class="pf275h1">${t('Hər mərhələdə sənə uyğun qidalanma')}</h1><p class="pf275ld">${t('Hamiləlik, doğuşdan sonra və südvermə dövründə — mütəxəssis nəzarəti ilə.')}</p>
+  <h1 class="pf275h1">${t('Hər mərhələdə sənə uyğun qidalanma')}</h1><p class="pf275ld">${t('Hamiləlik, doğuşdan sonra və əmizdirmə dövründə — mütəxəssis nəzarəti ilə.')}</p>
   <h2 class="pf275h2">${t('Hansı mərhələdəsən?')}</h2>
   <div class="pf275g" role="radiogroup" aria-label="${E(t('Mərhələn'))}">${MST.map(tile).join('')}</div>
   <ol class="pf280s">${steps.map((x,i)=>`<li><span>${i+1}</span>${t(x)}</li>`).join('')}</ol>
   <p class="pf275cap">${sv('info',14)} ${t('Tətbiq tibbi qərar vermir. Diaqnoz və dərman yalnız həkimlədir.')}</p></section>
-  ${form}${day}
+  ${form}${dayPP||day}
   <details class="card pf275d"><summary>${t('Təhlükəsizlik süzgəci və qiymət')}</summary>${rules.replace('<section class="card pf6sf">','<div class="pf6sf">').replace(/<\/section>$/,'</div>')}${price.replace('<section class="card">','<div>').replace(/<\/section>$/,'</div>')}</details>`];}
- return ['nutrition',`${BK('plan')}<header><p class="ey">${t('Mütəxəssislə')} · Mom360</p><h1 class="h1">Mom360</h1><p class="lead">${t('Hamiləlik, doğuşdan sonra və südvermə dövründə qidalanma — mütəxəssis nəzarəti ilə.')}</p></header>
- <section class="card e2inf"><div class="e2kv"><small class="muted">${t('Kim üçün')}</small><span>${t('Hamilə, yeni doğmuş və ya südverən analar.')}</span></div>
+ return ['nutrition',`${BK('plan')}<header><p class="ey">${t('Mütəxəssislə')} · Mom360</p><h1 class="h1">Mom360</h1><p class="lead">${t('Hamiləlik, doğuşdan sonra və əmizdirmə dövründə qidalanma — mütəxəssis nəzarəti ilə.')}</p></header>
+ <section class="card e2inf"><div class="e2kv"><small class="muted">${t('Kim üçün')}</small><span>${t('Hamilə, yeni doğmuş və ya əmizdirən analar.')}</span></div>
   <div class="e2kv"><small class="muted">${t('Hazırda necə işləyir')}</small><ol class="e2ol"><li>${t('Mərhələni seçib müraciət edirsən.')}</li><li>${t('Koordinator zəng edir.')}</li><li>${t('Mütəxəssis planı təsdiqləyir.')}</li><li>${t('Sonra abunə və ödəniş.')}</li></ol></div>
   <p class="note">${sv('info',16)}<span>${t('Tətbiq tibbi qərar vermir. Diaqnoz və dərman yalnız həkimlədir.')}</span></p></section>
  <section class="card e2st"><b class="h2">${t('Mərhələn')}</b><div class="list opts313" role="radiogroup" aria-label="${E(t('Mərhələn'))}">${MST.map(([x,l,s])=>radio('pfmst',x,st===x,E(t(l)),E(t(s)),'')).join('')}</div></section>
- ${rules}${day}${price}${form}`];}
+ ${rules}${dayPP||day}${price}${form}`];}
 
 /* ═════ KAHI Kids ═════ */
 const KAGE=['3–6 yaş','7–10 yaş','11–14 yaş'];
@@ -375,13 +392,13 @@ function kidsPage(){const k=S().kid61=S().kid61||{};const on=!!k.interest;const 
   ${on?`<p class="pill ok pf6ok">✓ ${t('Növbədəsən')}${k.pfAge?' · '+E(t(k.pfAge)):''}</p><button class="lnk fit" data-act="pfkx">${t('Növbədən çıx')}</button>`:`<button class="btn full" data-act="pfkint">${t('Növbəyə yazıl')}</button>`}</section>`];}
 
 /* ═════ Seçim köməkçisi «Sənə nə lazımdır?» (7 ehtiyac) ═════ */
-const NEED7=[['easy','Sağlam və rahat yemək — vaxtım azdır'],['lose','Çəki azaltmaq'],['grow','Çəki və ya əzələ yığmaq'],['perf','Çox məşq edirəm — enerji və bərpa'],['health','Sağlamlıq vəziyyətim və ya həkim tövsiyəm var'],['mom','Hamiləyəm, yeni doğmuşam və ya südverirəm'],['kid','Uşağım üçün']];
+const NEED7=[['easy','Sağlam və rahat yemək — vaxtım azdır'],['lose','Çəki azaltmaq'],['grow','Çəki və ya əzələ yığmaq'],['perf','Çox məşq edirəm — enerji və bərpa'],['health','Sağlamlıq vəziyyətim və ya həkim tövsiyəm var'],['mom','Hamiləyəm, yeni doğmuşam və ya əmizdirirəm'],['kid','Uşağım üçün']];
 function rec(need){const r={easy:S464?{door:'Hər gün sağlam',p:'Nahar abunəsi · Lite / Power',why:'Hazır menyu — hesablamaq və seçmək lazım deyil. Həftənin menyusunu KAHI seçir, istəsən dəyişirsən.',go:'#naharplan',cta:'Nahar abunəsinə bax'}:{door:'Hər gün sağlam',p:'KAHI Balans',why:'Hazır menyu — hesablamaq və seçmək lazım deyil. Ev yeməkləri də var.',go:'#abune-balans',cta:'KAHI Balansa bax'},
  lose:{door:'Məqsədimə görə',p:'GoFitt · Arıqla',why:'Kalori hədəfi sənin boyuna, çəkinə və aktivliyinə görə hesablanır; sürətli nəticə vədi yoxdur.',goal:'lose',cta:'Hədəfimi hesabla'},
  grow:{door:'Məqsədimə görə',p:'GoFitt · Çəki yığ / Əzələ yığ',why:'«Çəki yığ» — +10% kalori; «Əzələ yığ» — +10% kalori və daha çox zülal (məşqlə). Birini seç.',go:'#abune-gofitt',cta:'Məqsədimi seç'},
  perf:{door:'Məqsədimə görə',p:'GoFitt · Performans',why:'Çox məşq üçün enerji və bərpa — ayrıca paket deyil, GoFitt məqsədidir.',goal:'energy',cta:'Hədəfimi hesabla'},
  health:{door:'Mütəxəssislə',p:'DrNourish',why:'Sağlamlıq vəziyyətində tövsiyəni tətbiq yox, dietoloq verir — əvvəl konsultasiya.',go:'#abune-mutexessis',cta:'Konsultasiya istə',safe:1},
- mom:{door:'Mütəxəssislə',p:'Mom360',why:'Hamiləlik və südvermə dövründə plan mütəxəssislə qurulur; tətbiq məsləhət vermir.',go:'#abune-mom360',cta:'Mom360-a bax',safe:1},
+ mom:{door:'Mütəxəssislə',p:'Mom360',why:'Hamiləlik və əmizdirmə dövründə plan mütəxəssislə qurulur; tətbiq məsləhət vermir.',go:'#abune-mom360',cta:'Mom360-a bax',safe:1},
  kid:{door:'Uşağım üçün',p:'KAHI Kids',why:'Uşaq qidası ayrıca hazırlanır — kalori və pəhriz yoxdur; hələlik növbə.',go:'#abune-kids',cta:'KAHI Kids-ə bax',safe:1}}[need];return r||null;}
 /* profil/plan məlumatı: yenidən soruşmuruq */
 function hint(){const p=P();const sp=SP();
@@ -470,7 +487,8 @@ A.pfmk=(a,v)=>{if(!KN[v])return;upd(()=>{PF().mom.k=v;});};
 A.pfmreq=()=>{const m=PF().mom;const inp=document.getElementById('pfmph');const cb=document.getElementById('pfmcons');m.ph=inp?inp.value:'';m.cons=!!(cb&&cb.checked);
  const ph=phOk(m.ph);const fail=(msg,id)=>{m.err=msg;save();M.render(true);setTimeout(()=>{const i=document.getElementById(id);if(i){i.focus();i.scrollIntoView({block:'center'});}},30);};
  if(!m.stage)return fail('Mərhələni seç','pfmph');if(!ph)return fail('Nömrəni yoxla — məs. 050 312 48 96 və ya +994 50 312 48 96','pfmph');if(!m.cons)return fail('Əlaqə üçün razılığı işarələ','pfmcons');
- m.err='';m.req={ph,stage:m.stage,at:new Date().toISOString()};upd(()=>{},t('Müraciət qeydə alındı — koordinator əlaqə saxlayacaq (maket: heç yerə göndərilmir)'));};
+ m.err='';m.req={ph,stage:m.stage,at:new Date().toISOString()};if(S514&&m.stage==='preg'&&TRI[m.tri])m.req.tri=m.tri; /* V3.1.514b CL P5-F2: trimestr müraciətdə saxlanır */upd(()=>{},t('Müraciət qeydə alındı — koordinator əlaqə saxlayacaq (maket: heç yerə göndərilmir)'));};
+A.pfmtri=(a,v)=>{const m=PF().mom;const inp=document.getElementById('pfmph');const cb=document.getElementById('pfmcons');if(inp)m.ph=inp.value;if(cb)m.cons=!!cb.checked;upd(()=>{m.tri=m.tri===v?'':(TRI[v]?v:'');});};
 A.pfmreqx=()=>upd(()=>{PF().mom.req=null;},t('Müraciət geri götürüldü'));
 A.pfkage=(a,v)=>{if(!KAGE.includes(v))return;upd(()=>{const k=S().kid61=S().kid61||{};k.pfAge=v;});};
 A.pfkint=()=>{const k=S().kid61=S().kid61||{};if(A.v61kint)A.v61kint();else{k.interest=true;save();}try{M.render(true);}catch(e){}};

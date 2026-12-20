@@ -124,7 +124,7 @@ if(!/[?&]s254=0\b/.test(QS)&&window.TI){
    Status: tamam ✓ / qeyd yoxdur (qeyd etməmək «etmədin» demək deyil). ?s267=0 */
 if(!/[?&]s267=0\b/.test(QS)&&window.TI){
  const HB={water:l=>{const w=+l.water||0;return {ic:'drop',n:'Su',v:w+'/8 '+t('stəkan'),ok:w>=8,act:`data-act="water" data-d="1"`,hint:t('+1 stəkan')};},
-  move:l=>{const a=+l.act||0,st=+l.steps||0;return {ic:'walk',n:'Hərəkət',v:a?a+' '+t('dəq'):(st?st+' '+t('addım'):t('qeyd yoxdur')),ok:a>=30||st>=7000,act:'data-go="#compass-today"'};},
+  move:l=>{/* V3.1.514 CL P3-F4: Fəaliyyətlərim dəqiqələri də (Göstəricilərim ilə eyni mənbə) */let gm=0;try{const x=new Date();x.setMinutes(x.getMinutes()-x.getTimezoneOffset());gm=M.GA507&&M.GA507.minutes?(+M.GA507.minutes(x.toISOString().slice(0,10))||0):0;}catch(e){}const a=(+l.act||0)+gm,st=+l.steps||0;return {ic:'walk',n:'Hərəkət',v:a?a+' '+t('dəq'):(st?st+' '+t('addım'):t('qeyd yoxdur')),ok:a>=30||st>=7000,act:'data-go="#compass-today"'};},
   sleep:l=>{const z=l.sleep;return {ic:'moon',n:'Yuxu',v:z!=null&&z!==''?z+' '+t('saat'):t('qeyd yoxdur'),ok:z!=null&&z!=='',act:'data-go="#compass-rhythm"'};},
   mind:l=>({ic:'leaf',n:'Nəfəs',v:t('2 dəq · başla'),ok:false,act:'data-go="#compass-breath"'})};
  const MN2={1:'Kefsiz',2:'Normal',3:'Yaxşı',4:'Əla'};
