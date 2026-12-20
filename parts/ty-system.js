@@ -190,7 +190,9 @@ let st=null;
 function style(){if(!st){st=document.createElement('style');st.id='ty248css';st.textContent=css;}if(!st.isConnected)document.head.appendChild(st);}
 
 /* ═════ rejim ═════ */
-function mode(){const on=!owner();D.classList.toggle('ty248',on);return on;}
+/* V3.1.522 PK11: qat sahib rejimində də işləyir (sahib/investor/dietoloq panelləri — 12 px, 400/600/700, rem); ?s522=0 → köhnə (sahib kənarda) */
+const S522=!/[?&]s522=0\b/.test(QS);
+function mode(){const on=S522||!owner();D.classList.toggle('ty248',on);return on;}
 function tsv(){return parseFloat(getComputedStyle(D).getPropertyValue('--ts'))||1;}
 function rootPx(){return parseFloat(getComputedStyle(D).fontSize)||16;}
 function big(){const b=tsv()>=1.3||rootPx()>=20.8;D.classList.toggle('tybig',b);return b;}
