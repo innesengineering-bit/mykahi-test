@@ -30,7 +30,7 @@ const NONE=/^#(lite|profile(?!-orders|-doctor)|legal|auth|start|ai(?!-spec|-send
 const PRO=/^#(metabolik|paylasim|derman|hesabat-ay|komandam|alyans|saglamliq|mutexessis|care|experts|nd|ai-spec|ai-send|alliance|compass-hp|compass-alliance|sensi|clinic|partner|bc|lab|doctor|profile-doctor)/;
 const PRO460=/[?&]s460=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})())?null:/^#compass-xch/; /* V3.1.460 LS6: mütəxəssis çağırışları (#compass-xch-*) Sağlamlığım tabında — mütəxəssis proqramları (#compass-hp-*) kimi */
 const PLAN=/^#(nutrition(-(plan|goal|body|limits|med|result|myplan|stats|week|month|day|shop|swap|recipe|pdf)\b.*)?$|naharplan-aktiv|diary|mom360|chx-plan|chx-plants|compass$|compass-week|sub-metrics|alis-siyahi|qonaqliq|oruc|uygunplan)/;
-const MENU=/^#(wasifaris|qab|ailemenyu|nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch|done)|kitchen|checkout|track|lunchbox|balans|naharplan|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders|order)/;
+const MENU=/^#(birge|wasifaris|qab|ailemenyu|nutrition-(mk|kitchen|meal|cart|checkout|packages|cat|lunch|done)|kitchen|checkout|track|lunchbox|balans|naharplan|pk|abune|sub|shop|weekend|fav|daily|recipes|kids|qp|profile-orders|order)/;
 function tabOf(h){h=(h||'#home').split('?')[0];if(NONE.test(h))return '';if(N253&&LSR.test(h))return 'ls';if(PLX.test(h))return 'plan';if(PRO.test(h)||(PRO460&&PRO460.test(h)))return 'pro';if(PLAN.test(h))return 'plan';if(MENU.test(h))return 'menu';return 'today';}
 const isRoot=h=>Object.values(ROOT).includes(h)||MKCAT.test(h);
 
@@ -131,6 +131,7 @@ const CAT=[
  ['menu','#ailemenyu','Ailə menyusu','Hamıya uyğun yeməklər — allergiyalar birlikdə','team'], /* V3.1.511 IP3 */
  ['menu','#qab','Qabı qaytar','KAHI qablarını kuryer götürür','list'],
  ['menu','#wasifaris','WhatsApp ilə sifariş','Önizləmə · necə görünəcək','list'], /* V3.1.512 IP4 */
+ ['menu','#birge','Komanda ilə nahar','Həmkarlar üçün bir LançBox sifarişi','team'], /* V3.1.515 IP6 */
  ['ls','#restoran','Restoranda nə seçim?','Kənarda yeyəndə qısa bələdçi','book'],
  ['plan','#uygunplan','Planım mənə uyğundurmu?','Çəkiyə görə təklif · mütəxəssis təsdiqi','cal'],
  ['today','#lite','Az internet rejimi','Şəkilsiz, daha tez açılır','clock'],
