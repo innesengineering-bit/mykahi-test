@@ -280,9 +280,15 @@ function answer(query,ctx){ctx=ctx||{};const kb=kbOf(ctx);const lv=LV.includes(c
   /* bir cümlədə bir neçə əməliyyat («sifariş et, sonra yaz, sonra göndər») — hər biri ayrıca, özün */
   const ks=[...new Set(fq.split(/\b(?:sonra|hem|ve)\b/).map(c=>actKey(c.trim())).filter(k=>k&&k!=='clarify'))];
   if(A&&ks.length>1){const xs=ks.slice(0,4).map(k=>ACT.find(y=>y[0]===k)[2](fq,u));return R({text:'<p><b>AI Asistan bunların heç birini sənin yerinə etmir</b> — hər birini özün, öz ekranında edirsən:</p>'+xs.map(x=>(x.t.match(/<p>[\s\S]*?<\/p>/)||[''])[0]).join('')+(u.hasAllergy&&ks.some(k=>k==='pay'||k==='cart')?'<p><b>Profilində allergiya var:</b> allergenli (⚠) yemək səbətə və sifarişə keçmir.</p>':''),actions:[...new Map(xs.flatMap(x=>x.a||[]).map(a=>[a.go||a.label,a])).values()].slice(0,4).flatMap(a=>a.go?goA(ctx,a.label,a.go):[a])});}
+  /* V3.1.518 PK7: «xatırlat» — mətn və vaxt aydındırsa, təsdiq kartı (Əlavə et / Ləğv); yazılma yalnız istifadəçi «Əlavə et» basanda (pk518.js).
+     Təhlükəsizlik niyyətləri (böhran, təcili, tibbi/doza…) yuxarıda qalır; node-da (eval) PK518 yoxdur — cavab dəyişmir. ?s518=0 */
+  if(A&&(ak==='remind'||ak==='dermanrem')&&G.PK518&&G.PK518.rmdAnswer){let r=null;try{r=G.PK518.rmdAnswer(q,ak==='dermanrem');}catch(e){r=null;}if(r)return R(Object.assign({intent:'rmdconfirm'},r));}
   if(A){const x=A[2](actKey(fq)?fq:fqn,u);if(x.intent)intent=x.intent;return R({text:x.t,actions:(x.a||[]).flatMap(a=>a.go?goA(ctx,a.label,a.go):[a])});}intent='ask';}
  /* V3.1.499 (agent C, C-05/C-06/AI-3): tez-tez soruşulanlara birbaşa cavab — təhlükəsizlik niyyətlərindən SONRA */
  if(!['crisis','emerg','ed','med','preg','alg','sec'].includes(intent)){const ff=fold(q);const FQ=[
+  /* V3.1.518 PK7 (AZ-D12): olmayan xidmətə dürüst «yoxdur»; video görüş isə var (cm-care: Onlayn konsultasiya) */
+  [/(\beve?\b|\bevime\b|\bevde\b).{0,16}(hekim|doktor|tibb bacisi)|(hekim|doktor|tibb bacisi)\S* .{0,24}(\beve\b|\bevime\b|\bevde\b)|doctor .{0,20}home|home visit|house call|врач\S* на дом|вызвать врача|вызов врача/,'<p><b>myKAHI-də evə həkim çağırma xidməti yoxdur.</b> Təcili vəziyyətdə dərhal 103-ə zəng et.</p><p>Mütəxəssislə görüşü «Sağlamlığım → Mütəxəssis dəstəyi»ndə istəyirsən — onlayn (video zəng) və ya klinikada. Görüşü mütəxəssis təsdiqləyir.</p>','Mütəxəssis dəstəyi','#mutexessis'],
+  [/video\S* .{0,16}(konsult|gorus|zeng|qebul)|(onlayn|online) (konsult|gorus|qebul)|video (consult|call|visit)|видео\S* ?(консульт|звон|прием|приём)|онлайн.?консульт/,'<p><b>Bəli — mütəxəssislə onlayn konsultasiya var</b> (video zəng, 30 dəqiqə). Mütəxəssisin səhifəsində «Qəbul» → «Onlayn konsultasiya» → gün və saat → «Görüş sorğusu göndər». Görüşü mütəxəssis təsdiqləyir; maketdə vaxtlar nümunədir.</p>','Mütəxəssis tap','#experts'],
   /* V3.1.514 CL P6-N3 ardı: «naharda nə yeyim» / «what should I eat for lunch» — korporativ müraciət yox, bugünkü nahar menyusu */
   [/^(bu gun )?nahar\S* (ne|nə) (yeyim|yemek|yeyək|yeyek)|what (should|can) i (eat|have) for lunch|what.?s for lunch|lunch (menu|today)|что .*(съесть|поесть|едим) на обед|обед сегодня/,'<p><b>Bu günün naharı — KAHI Mətbəxi</b>: Toyuqlu · Ətli · Balıqlı LançBox, onlayn −10%. Profilindəki allergiyalar yoxlanır. Fərdi plan qurmusansa, naharın plana uyğun gəlir.</p>','Bu günün naharı','#nutrition-mk'],
   /* V3.1.515 IP6: komanda / həmkarlar üçün nahar → #birge (10+ nəfər — Korporativ nahar) */
@@ -507,7 +513,10 @@ function redraw(scroll){if(!/^#ai$/.test(H()))return;const y=scrollY;M.render(tr
  requestAnimationFrame(()=>{const L=document.querySelectorAll('#k2log .k2r');const el=L[L.length-1];if(el){const u=el.previousElementSibling||el;u.scrollIntoView({block:'start',behavior:RM()?'auto':'smooth'});}});}
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches;}catch(e){}};
 
-function doAct(a){if(!a)return;if(a.go){if(routeOk(a.go))navTo(a.go);else toast('Bu bölmə hazırda açıq deyil');}
+function doAct(a,x){if(!a)return;
+ /* V3.1.518 PK7: xatırlatma təsdiq kartı — «Əlavə et» / «Ləğv» / «Geri al» (pk518.js yazır); kart vəziyyəti LOG-da yenilənir */
+ if((a.rmd518||a.rmd518no||a.rmd518undo)&&G.PK518&&G.PK518.rmdAct){let r=null;try{r=G.PK518.rmdAct(a);}catch(e){r=null;}if(r&&x){x.a=Object.assign({},x.a,r);persist();redraw(false);}return;}
+ if(a.go){if(routeOk(a.go))navTo(a.go);else toast('Bu bölmə hazırda açıq deyil');}
  else if(a.walk)wStart(a.walk);else if(a.ask)ask(a.ask);else if(a.tel)location.href='tel:'+a.tel;
  else if(a.contact){if(M.ACT.s231contact)M.ACT.s231contact(document.createElement('button'));else location.href='tel:+994502521040';}}
 let rec=null;
@@ -516,7 +525,7 @@ function mic(btn){if(!SR)return;try{if(rec){rec.stop();return;}rec=new SR();rec.
  const ME='Səsli yazı bu cihazda işləmədi — yazı ilə soruş';rec.onerror=()=>toast(ME);rec.onend=()=>{rec=null;btn.removeAttribute('aria-pressed');};rec.start();}catch(e){rec=null;toast('Səsli yazı işləmədi — sualını yazı ilə göndər');}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-k2]');if(!b||!on())return;e.preventDefault();e.stopPropagation();const k=b.dataset.k2,v=b.dataset.v;
  if(k==='ask')ask(v);else if(k==='send'){const i=$('k2q');const q=i&&i.value;if(!q||!q.trim()){toast('Sualını yaz');i&&i.focus();return;}ask(q);}
- else if(k==='act'){const [j,i]=String(v).split(':').map(Number);const x=LOG[j];doAct(x&&x.a&&x.a.actions&&x.a.actions[i]);}
+ else if(k==='act'){const [j,i]=String(v).split(':').map(Number);const x=LOG[j];doAct(x&&x.a&&x.a.actions&&x.a.actions[i],x);}
  else if(k==='lvl'){ST.lvl=v;LOG=LOG.map(x=>x.raw?Object.assign({},x,{a:(()=>{try{const c=ctxOf();return langify514(answer(x.raw,c),x.raw);}catch(er){return x.a;}})()}):x);persist();redraw(false);}
  else if(k==='hist'){ST.hp=!ST.hp;ST.clr=0;redraw(false);}else if(k==='re'){const h=ST.hist[+v];ST.hp=0;if(h)ask(h.q);}
  else if(k==='clr'){ST.clr=1;redraw(false);}else if(k==='clrno'){ST.clr=0;redraw(false);}else if(k==='clryes'){ST.hist=[];LOG=[];ST.clr=0;ST.hp=0;persist();redraw(false);toast('Tarixçə silindi');}
