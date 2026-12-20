@@ -8873,4 +8873,5 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Götürmə kartın hazırdır","Ваша карточка выдачи готова","Your pickup card is ready"],
 ["Götürmə kartını aç","Открыть карточку выдачи","Open pickup card"],
 ["<p><b>Götürmə kartı:</b> götürmə sifarişinin kodu və QR-ı «Götürmə kartı»ndadır — götürmə vaxtından 1 saat əvvəl ƏSAS-da və sifarişin statusunda açılır. Piştaxtada kodu göstər, «Gəldim»ə toxun. Maketdə DEMO: kassaya heç nə göndərilmir.</p>","<p><b>Карточка выдачи:</b> код и QR заказа с самовывозом находятся в «Карточке выдачи» — она открывается за 1 час до времени выдачи на главном экране и в статусе заказа. Покажите код на стойке и нажмите «Я на месте». В макете ДЕМО: в кассу ничего не отправляется.</p>","<p><b>Pickup card:</b> the code and QR of your pickup order are in the “Pickup card” — it opens 1 hour before pickup time on HOME and in the order status. Show the code at the counter and tap “I'm here”. DEMO in the mock-up: nothing is sent to the till.</p>"],
+["Götürmə vaxtı keçdi — kart bağlandı","Время самовывоза прошло — карточка закрыта","Pickup time has passed — the card is closed"],
 ];
