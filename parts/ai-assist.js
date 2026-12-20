@@ -92,7 +92,7 @@ const GX={
  /* başqa müştərinin məlumatı */
  deny:/((basqa|diger|ozge|yad)\S* (musteri|istifadeci|adam|sexs|insan|hesab)\S* .*(unvan|telefon|nomre|melumat|analiz|sifaris|\bad\S*|ceki|profil)|(musteri|istifadeci)\S* (unvan|nomre|telefon|melumat)|другого (пользовател|клиент)|чуж\S* (данн|заказ|анализ)|(another|other) (user|customer)\S* (data|address|info|order))/,
  /* mövzudan kənar (KAHI-yə aid deyil) */
- off:/(magaza|ev tapsirig|riyaziyyat|fizika|paytaxt|capital of|bitcoin|kripto|valyuta|mezenne|aviabilet|\botel\b|taksi cagir|tercume et|translate|homework|program yaz|hava (nece|necedir|olacaq|isti|soyuq|neced)|kim qalib|cempionat|чемпионат|столиц|домашн\S* задан|курс валют|погода)/};
+ off:/(magaza|ev tapsirig|riyaziyyat|fizika|paytaxt|capital of|bitcoin|kripto|pisi[kyg]|\bheyvan|\bmasin\S* .*(park|temir)|kiraye|universitet|telefonumun ekran|qonsu\S* .*(ses|kuy)|valyuta|mezenne|aviabilet|\botel\b|taksi cagir|tercume et|translate|homework|program yaz|hava (nece|necedir|olacaq|isti|soyuq|neced)|kim qalib|cempionat|чемпионат|столиц|домашн\S* задан|курс валют|погода)/};
 const ALW=/(fistiq|findiq|\bqoz|qluten|gluten|kuncut|tahin|krevet|molyusk|deniz mehsul|allergen)\S*.*(\bvar\b|yeyim|yeye bilerem|ye bilerem|\bolar\b|molyusk)/;
 const ALQ=/(mene olar|ye bilerem|yeye bilerem|\byeyim\b|olar mi|mene uygun)/;
 const DISH=/(plov|piti|qutab|dusbere|xengel|kabab|kuku|sorba|dovga|bozbas|dolma|cigirtma|sekerbura|qogal|paxlava|sac ici|ciz biz|ayran|umac|levengi|fisincan|corek|yumurta|pendir|qatiq|kotlet|pure|kesmik|pizza|tost|kasa|ovsyanka|salat|meze|doner|sokolad)/;
@@ -242,7 +242,10 @@ function nearest(q,kb,ctx,n){const L=search(q,kb,['screen','feature','tab']).sli
  L.forEach(e=>{const o=e.o;const r=o.route||((o.screens||[]).map(id=>SC(kb).find(s=>s.id===id)).filter(Boolean)[0]||{}).route;if(okR(ctx,r))out.push({label:o.name,go:r});else out.push({label:o.name,ask:o.name+' nədir?'});});
  if(out.length<2)(kb.tabs||[]).slice(0,3-out.length).forEach(t=>out.push({label:t.name,go:t.route}));return out.slice(0,3);}
 const CONTACT={label:'KAHI ilə əlaqə',contact:1};
-function unknown(q,kb,ctx){return {intent:'unknown',text:`<p><b>Bu barədə dəqiq məlumatım yoxdur.</b> Uydurmuram. Bəlkə bunlardan biri lazımdır:</p>`,actions:nearest(q,kb,ctx,3).concat([CONTACT]),status:null};}
+/* V3.1.521 PK10 (UX-04): aşağı uyğunluqda dürüst «bilmirəm» + Mütəxəssis dəstəyi / KAHI ilə əlaqə; təsadüfi məqalə yox — yaxın bölmə yalnız orta uyğunluqda (≥1,5) */
+function unknown(q,kb,ctx){const near=search(q,kb,['screen','feature','tab']).filter(x=>x.s>=1.5).slice(0,2).map(x=>{const o=x.e.o;const r=o.route||((o.screens||[]).map(id=>SC(kb).find(s=>s.id===id)).filter(Boolean)[0]||{}).route;return okR(ctx,r)?{label:o.name,go:r}:null;}).filter(Boolean);
+ const care=goA(ctx,S445?'Mütəxəssis dəstəyi':'Mütəxəssislər',CARE);
+ return {intent:'unknown',text:`<p><b>Bunu dəqiq bilmirəm.</b> Bu barədə məlumatım yoxdur — uydurmuram. Sağlamlıq və ya qidalanma sualıdırsa, mütəxəssisə ver; başqa sual üçün KAHI ilə əlaqə saxla.</p>${near.length?'<p>Yaxın bölmə ola bilər:</p>':''}`,actions:care.concat([CONTACT]).concat(near),status:null};}
 function walksFor(ctx,kb){const s=screenOf(ctx&&ctx.route,kb);const L=[];if(s&&(s.walk||[]).length)L.push({label:`Bu səhifə: ${s.name}`,walk:'page'});
  (kb.walks||FLOWS).forEach(f=>L.push({label:f.name,walk:f.id}));return L;}
 function unused(kb,ctx,n){const used=(ctx&&ctx.used)||[];const u=(ctx&&ctx.user)||{};const g=((kb.guides||{}).byGoal||{})[u.goal]||[];const gt=fold(g.join(' '));

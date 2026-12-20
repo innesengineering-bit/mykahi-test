@@ -8,10 +8,10 @@ if(/[?&]s286=0\b/.test(QS))return;
 const M=window.MK;if(!M)return;const t=s=>(M.t?M.t(s):s);
 const MENU=[['KAHI Mətbəxi','KAHI Kitchen'],['KAHI mətbəxindən süfrənə.','KAHI mətbəxindən süfrənizə.'],
  ['Özün və ya şirkətin üçün müntəzəm nahar — hər gün fərqli menyu, sabahkı yeməyi əvvəlcədən seçirsən.','Özünüz və ya şirkətiniz üçün müntəzəm nahar xidməti.'],
- ['Necə işləyir, qaydalar və qiymət →','Nümunə menyulara bax →'],
+ ['Necə işləyir, qaydalar və qiymət →','Nümunə menyulara bax →'],['Necə işləyir, qaydalar və qiymət','Nümunə menyulara bax'],
  ['Ev yeməklərinin dadı — ailə üçün birdəfəlik sifariş.','Ev yeməklərinin dadı, gündəlik rahatlıq.'],
  ['3–14 yaş, məktəb qutusu · tezliklə — növbəyə yazıl.','Kiçiklər üçün dadlı və balanslı yeməklər.'],
- ['Övladın üçün bax →','Övladın üçün seç →']];
+ ['Övladın üçün bax →','Övladın üçün seç →'],['Övladın üçün bax','Övladın üçün seç']];
 const HOME=[['Sağlamlıq məqsədin nədir?','Sağlamlıq məqsədiniz nədir?'],
  ['Ehtiyacına uyğun fərdi sağlamlıq yolunu kəşf et — 5 sual, ~3 dəqiqə, pulsuz.','Ehtiyaclarınıza uyğun fərdi sağlamlıq yolunu kəşf edin.'],
  ['Sağlam həyat üçün imkanların','Sağlam həyat üçün imkanlarınız'],['Zehni rifah','Mental wellness'],

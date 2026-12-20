@@ -51,7 +51,7 @@ function feat(){const id='bal7',p=PR[id],s=M.ST.progs[id];const img=(window.IMGD
 function vLS(){const l=LOG();const m=l.mood||0;const w=l.water||0,W=WATER();
  const tile=(go,icn,ti,val)=>`<button class="ls253t" data-go="${go}"><span class="ic">${sv(icn,20)}</span><b>${t(ti)}</b><small>${val}</small></button>`;
  const chCard=id=>{const p=PR[id],s=M.ST.progs[id];let st,cta;
-  if(!s){st=`${p.days} ${t('gün')} · ${p.acts.length} ${t('kiçik addım')}`;cta=`<span class="ls253go">${t('Qoşul')} →</span>`;}
+  if(!s){st=`${p.days} ${t('gün')} · ${p.acts.length} ${t('kiçik addım')}`;cta=`<span class="ls253go">${t('Qoşul')}<span class="k521ar" aria-hidden="true"></span></span>`;}
   else if(s.completed){st=t('Tamamlandı — təbriklər!');cta=`<span class="pill ok">${t('Tamamlandı')}</span>`;}
   else{const d=day(id);const n=((s.done||{})[d]||[]).length;st=`${t('Gün')} ${d}/${p.days}${n||!S443?` · ${t('bu gün')} ${n}/${p.acts.length}`:''}`;
    const dots=Array.from({length:p.days},(_,i)=>{const k=i+1,c=((s.done||{})[k]||[]).length;return `<i class="${k>d?'f':c>=p.acts.length?'y':c?'p':k===d?'n':'m'}"></i>`;}).join('');
@@ -117,7 +117,7 @@ if(!/[?&]s254=0\b/.test(QS)&&window.TI){
  TI.on('today',(v,h)=>{if(String(h||'').split('?')[0]!=='#home'&&(h||'')!=='')return;const r=v.querySelector('section.ti1 .ti1r');if(!r)return;
   const m=LOG().mood;const act=CH.concat(Object.keys(PR)).find(id=>{const x=M.ST.progs&&M.ST.progs[id];return x&&!x.completed;});
   const ch=act?`${t(PR[act].t)} · ${t('Gün')} ${day(act)}/${PR[act].days}`:t('7 günlük çağırışa qoşul');
-  const html=`<button type="button" class="ls254" data-go="#lifestyle"><span class="ic">${sv('leaf',16)}</span><span class="t"><b>${m?t('Əhval')+': '+t(MN[m]):t('Əhvalını qeyd et')}</b><small>${E(ch)}</small></span><span aria-hidden="true">→</span></button>`;
+  const html=`<button type="button" class="ls254" data-go="#lifestyle"><span class="ic">${sv('leaf',16)}</span><span class="t"><b>${m?t('Əhval')+': '+t(MN[m]):t('Əhvalını qeyd et')}</b><small>${E(ch)}</small></span><span class="k521ar" aria-hidden="true"></span></button>`;
   let b=r.querySelector(':scope > .ls254');if(b&&b.outerHTML===html)return;if(b)b.remove();r.insertAdjacentHTML('beforeend',html);});
  const c2=document.createElement('style');c2.textContent=`.ls254{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:16px;border:1px solid #CFE0C8;background:#F1F6EE;font:inherit;color:var(--ink);text-align:left;min-height:48px}.ls254 .ic{color:var(--ti,#6B5689);display:grid}.ls254 .t{flex:1;display:grid;gap:1px;min-width:0}.ls254 small{color:var(--muted,#6b6b6b)}.ls254>span:last-child{color:var(--ti,#6B5689);font-weight:700}`;document.head.appendChild(c2);}
 /* ═ V3.1.267 (§60): «Günün ritmi» altında günün 3 vərdişi — aktiv çağırışa görə seçilir; eyni mənbə ST.log (Lifestyle ilə ikiqat qeyd yoxdur).

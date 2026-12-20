@@ -826,7 +826,7 @@ const AL_P=[
   go:[['#compass','Planıma bax']]}];
 const alLogo=(p,c)=>p.lg?`<span class="${c}"><img src="${alImg(p.lg)}" alt="${E(p.n)}"></span>`:`<span class="${c} ta7altx">${E(p.n)}</span>`;
 const alHd=(e,h,l)=>`<header class="al317h"><p class="al317e">${E(e)} <span class="ta7soon">${E(t('Tezliklə'))}</span></p><h1 class="h1">${E(h)}</h1>${l?`<p class="lead">${E(l)}</p>`:''}</header>`;
-const alNote=()=>`<p class="al317n">${ic('clock',16)} <span>${E(t('Alyans MVP-dən sonrakı mərhələdə açılacaq. Rollar və şərtlər yazılı təsdiq gözləyir.'))}</span></p>`;
+const alNote=()=>`<p class="al317n">${ic('clock',16)} <span>${E(t('Alyans MVP-dən sonrakı mərhələdə açılacaq. Rollar və şərtlər üçün yazılı təsdiq gözlənilir.'))}</span></p>`;
 function vAlyans(){
  const ST4=[['Analiz','CitoMed'],['Həkim','Tərəfdaş həkim'],['Süfrə','KAHI'],['İzləmə','myKAHI']];
  const RL=[['CitoMed','Analiz və klinik müayinə'],['Tərəfdaş həkimlər','Tibbi qiymətləndirmə və fərdi qidalanma planı'],['ANDOP','Elmi-metodiki tərəfdaş'],['KAHI','Plana uyğun yeməyi hazırlayır'],['myKAHI','Addımları bir yerdə əlaqələndirir']];

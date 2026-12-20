@@ -26,7 +26,7 @@ function sensi(v){const st=v.querySelector('section.v220st');const old=v.querySe
    <button class="btn" type="button" data-go="#nutrition-result">${E(t('Davam et — planımı göstər'))}</button></div>`
   :`<div class="pl321" data-pl321="w" role="group" aria-label="${E(t('Plan qurulumu'))}"><p class="ey">${E(t('Plan qurulumu'))} · ${E(t('Addım'))} 4 / 5</p>
    <small>${E(t('Yuxarıda «Təsdiqlə» bas — sonra plan qurulumuna davam edəcəksən. İstəsən, təsdiqləmədən də davam edə bilərsən.'))}</small>
-   <button class="lnk sm fit" type="button" data-go="#nutrition-result">${E(t('Təsdiqləmədən davam et'))} →</button></div>`;
+   <button class="lnk sm fit" type="button" data-go="#nutrition-result">${E(t('Təsdiqləmədən davam et'))}<span class="k521ar" aria-hidden="true"></span></button></div>`;
  st.insertAdjacentHTML('afterend',html);}
 function med(v){const b=[...v.querySelectorAll(':scope > button.btn.full[data-go="#nutrition-result"]')].find(x=>!x.closest('.v220skip'));
  if(!b)return;const want=t('Davam et — planımı göstər');if(b.textContent.trim()!==want)b.textContent=want;}

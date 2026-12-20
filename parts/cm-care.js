@@ -966,9 +966,9 @@ wrapR('checkout',h=>{const al=(P().allergies||[]);if(!al.length||h.indexOf('cm23
  const i=h.search(/<button class="btn full[^"]*" data-act="order"/);return i>=0?h.slice(0,i)+n+cb+h.slice(i):h;});
 
 /* ═════ F11 · AI: təsdiqlənməmiş nümunə cavab həkim adı altında göstərilmir */
-wrapR('ai',h=>{if(h.indexOf('v120l')<0&&h.indexOf('nümunə cavab · təsdiq gözləyir')<0)return h;
+wrapR('ai',h=>{if(h.indexOf('v120l')<0&&h.indexOf('nümunə cavab · təsdiq gözlənilir')<0)return h;
  return h.replace(/<p class="v120l">[^<]*<\/p><p>[\s\S]*?<p class="muted s5">[^<]*Ümumi məlumatdır, fərdi qərarı mütəxəssisin verir\.<\/p>/g,`<p class="muted">${t('Bu sualın cavabı mütəxəssis təsdiqlədikdən sonra burada görünəcək. İndi sualını birbaşa mütəxəssisə verə bilərsən.')}</p>`)
-  .replace(/(\d+) nümunə cavab · təsdiq gözləyir/g,(m0,n)=>`${n} ${t('sual · cavablar mütəxəssis təsdiqindən sonra')}`)
+  .replace(/(\d+) nümunə cavab · təsdiq gözlənilir/g,(m0,n)=>`${n} ${t('sual · cavablar mütəxəssis təsdiqindən sonra')}`)
   .replace(/<span class="pill w">\s*nümunə\s*<\/span>/g,`<span class="pill">${t('hazırlanır')}</span>`).replace(/>\s*\[?nümunə\]?\s*</g,'>'+t('hazırlanır')+'<');});
 
 /* ═════ F12 · Kataloq: «İrəliləyiş və statistika» + sinonimlər */

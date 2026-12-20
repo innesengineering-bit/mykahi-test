@@ -182,7 +182,7 @@ function html(x){const s=nextStep(x);
  const fill=Math.max(0,Math.min(100,(p-12.5)/75*100));
  const V=vitals(x);
  const vt=V.length?`<ul class="ti1v" aria-label="${E(t('Bu günün göstəriciləri'))}">${V.map(([a,b,r])=>`<li><small>${E(a)}</small><b>${E(b)}</b><span class="br" aria-hidden="true"><i style="width:${Math.round(Math.max(0,Math.min(1,r))*100)}%"></i></span></li>`).join('')}</ul>`:'';
- const lf=`<button class="ti1lf" type="button" data-go="#lifestyle"><span>${E(t('Su və hərəkəti qeyd et'))}</span><span aria-hidden="true">→</span></button>`;
+ const lf=`<button class="ti1lf" type="button" data-go="#lifestyle"><span>${E(t('Su və hərəkəti qeyd et'))}</span><span class="k521ar" aria-hidden="true"></span></button>`;
  const hero=heroHTML(x,s);const two=hero.indexOf('class="ti1s"')>=0;
  return hero+`<div class="ti1r" role="group" aria-labelledby="ti1rh"><div class="ti1hd"><span class="ti-eyebrow" id="ti1rh">${E(t('Günün ritmi'))}</span><small>${E(t('indi'))} ${hm(x.now)}</small></div>
  <div class="ti1w"><span class="ti1ln" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span>${[12.5,37.5,62.5,87.5].some(c=>Math.abs(c-p)<7)?'':`<span class="ti1now" style="left:${p.toFixed(1)}%" aria-hidden="true"></span>`}

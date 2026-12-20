@@ -110,7 +110,7 @@ if(A.seg){const oSg=A.seg;A.seg=function(a){if(a&&a.dataset&&a.dataset.seg==='pv
 const needsDoc=()=>{try{return !!(M.SP49&&M.SP49.needsDoc&&M.SP49.needsDoc());}catch(e){return false;}};
 const ackSig=()=>TD()+'|'+JSON.stringify(P().special||[]);
 const acked=()=>UI().f0spAck===ackSig();
-const SP_TTL='Planın dietoloq təsdiqini gözləyir';
+const SP_TTL='Planın dietoloq təsdiqi gözlənilir';
 const SP_TX='Bu yemək ümumi KAHI menyusundandır, sənin vəziyyətin üçün yoxlanmayıb. Davam etmək istəyirsən?';
 function spSheet(onGo){sheet(`<b class="h" id="f0shh">${t(SP_TTL)}</b><p>${t(SP_TX)}</p>`,
  [[t('Mütəxəssislə danış'),()=>{M.go('#care');},'pri'],[t('Davam et'),()=>{UI().f0spAck=ackSig();save();onGo();},'o'],[t('Bağla'),null,'o']]);}

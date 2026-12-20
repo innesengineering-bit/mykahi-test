@@ -267,13 +267,13 @@ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('
 
 /* ═════ «Bu gün» ana ekranı (K-08): Salam · növbəti addım · Planım · aktiv sifariş/görüş · bir vərdiş · Alətlər */
 const hltWd232=()=>{try{const c=LEG().L().c.HLT;return !!(c&&c.st==='withdrawn');}catch(e){return false;}};
-function planCard(){if(N231&&hasPlan()&&hltWd232())return `<button class="cm230c cm230plan" data-go="#legal"><span class="ic">${ic('list')}</span><span class="t"><span class="ey">${t('Planım')}</span><b>${t('Plan bağlıdır')}</b><small>${t('Sağlamlıq razılığı geri götürülüb — planı açmaq üçün razılığı yenidən ver.')}</small></span><span class="go">${t('Bax')} →</span></button>`;
+function planCard(){if(N231&&hasPlan()&&hltWd232())return `<button class="cm230c cm230plan" data-go="#legal"><span class="ic">${ic('list')}</span><span class="t"><span class="ey">${t('Planım')}</span><b>${t('Plan bağlıdır')}</b><small>${t('Sağlamlıq razılığı geri götürülüb — planı açmaq üçün razılığı yenidən ver.')}</small></span><span class="go">${t('Bax')}<span class="k521ar" aria-hidden="true"></span></span></button>`;
  if(!hasPlan())return ''; /* V3.1.321 (sahib): ƏSAS-da köhnə «Planın hələ yoxdur» kartı yoxdur */
  let n;try{n=M.nutritionToday();}catch(e){n={ms:[],done:0,n:0};}const ms=(n.ms||[]).filter(Boolean);const kc=ms.reduce((a,m)=>a+(m.kcal||0),0);
  const main=ms.filter(m=>!/Qəlyanaltı|Ara/.test(m.slot||'')).slice(0,3);
  /* V3.1.232 (X10): bir rəqəm — fərdi hədəf (nəticə, plan, profil ilə eyni); «öyün» = öyün vaxtı, «yemək» = ayrı yeməklər */
  let head=`${ms.length} ${t('öyün')} · ${kc} ${t('kkal')}`;if(N231){const C=M.CM232;const tg=C&&C.tg&&C.tg();const sl=(C&&C.slots&&C.slots())||new Set(ms.map(m=>m.slot).filter(Boolean)).size||ms.length;head=`${sl} ${t('öyün')} · ~${tg?tg.kcal:kc} ${t('kkal')}`;}
- return `<button class="cm230c cm230plan" data-go="#nutrition-plan"><span class="ic">${ic('list')}</span><span class="t"><span class="ey">${t('Planım')} · ${t('bu gün')}</span><b>${head}</b>${main.length?`<ul>${main.map(m=>`<li><i>${E(t(m.slot||''))}:</i> ${E(m.dish||'')}${z1b(m)}</li>`).join('')}</ul>`:''}<small>${n.done||0} / ${n.n||ms.length} ${N231?t('yemək qeyd olunub'):t('öyün qeyd olunub')}</small></span><span class="go">${t('Planıma bax')} →</span></button>`;}
+ return `<button class="cm230c cm230plan" data-go="#nutrition-plan"><span class="ic">${ic('list')}</span><span class="t"><span class="ey">${t('Planım')} · ${t('bu gün')}</span><b>${head}</b>${main.length?`<ul>${main.map(m=>`<li><i>${E(t(m.slot||''))}:</i> ${E(m.dish||'')}${z1b(m)}</li>`).join('')}</ul>`:''}<small>${n.done||0} / ${n.n||ms.length} ${N231?t('yemək qeyd olunub'):t('öyün qeyd olunub')}</small></span><span class="go">${t('Planıma bax')}<span class="k521ar" aria-hidden="true"></span></span></button>`;}
 /* Z1 (V3.1.234): allergiya varsa — tərkibi təsdiqlənməmiş plan yeməyinin yanında nişan (müsbət iddia yoxdur; bayraq M.Z1.unvMeal) */
 const z1b=m=>{try{const Z=M.Z1;return Z&&Z.hasAl()&&Z.unvMeal(m)?` <em class="z1b">⚠ ${t('tərkib təsdiqlənməyib')}</em>`:'';}catch(e){return '';}};
 const MONS=['yan','fev','mar','apr','may','iyn','iyl','avq','sen','okt','noy','dek'];
@@ -284,20 +284,20 @@ function apptCard(nextGo){let rq=[];try{rq=(M.CARE&&M.CARE.reqs())||[];}catch(e)
  let who=q.n||'';try{if(q.doc&&M.MX26&&M.MX26.BY[q.doc])who=M.MX26.BY[q.doc].n;}catch(e){}
  /* V3.1.233 (R3-P1-01): vaxt «Vaxtı dəyiş»in yazdığı qeyddən — müraciət sorğu detalından dəyişilibsə (care qeydi, mx bağlı) onun günü və slotu */
  let day=q.day,slot=q.slot;if(N231)try{const c=((S().care||{}).req||[]).find(r=>r&&r.mx===q.id&&r.st!=='x');if(c&&(c.chg||'')>=(q.chg||'')){day=c.day||day;slot=c.slot||slot;}}catch(e){}
- return `<button class="cm230c cm230act cm231ap" data-go="${E(go)}"><span class="ic">${ic('team')}</span><span class="t"><span class="ey">${t('Sorğun')}</span><b>${E(who)}</b><small>${[dmy(day),t(slot||'')].filter(Boolean).map(E).join(' · ')} · ${E(t(st))}</small>${MKN('Maket: sorğu real deyil — heç kim zəng etməyəcək')}</span><span class="go">${t('Bax')} →</span></button>`;}
+ return `<button class="cm230c cm230act cm231ap" data-go="${E(go)}"><span class="ic">${ic('team')}</span><span class="t"><span class="ey">${t('Sorğun')}</span><b>${E(who)}</b><small>${[dmy(day),t(slot||'')].filter(Boolean).map(E).join(' · ')} · ${E(t(st))}</small>${MKN('Maket: sorğu real deyil — heç kim zəng etməyəcək')}</span><span class="go">${t('Bax')}<span class="k521ar" aria-hidden="true"></span></span></button>`;}
 /* F2 (V3.1.239, A4-04/26): kartda «Sorğun» (koordinator təsdiqləməyib) vs «Görüşün»; simulyasiya açıq yazılır (cm230keep — HIDE_T «Maket:» bunu gizlətmir) */
 const MKN=s=>`<small class="f2mk cm230keep">${E(t(s))}</small>`;
 /* V3.1.237 (E3): birbaşa görüş (cm-care.js M.E3) — ən yaxın aktiv görüş; yoxdursa köhnə müraciət kartı */
 function e3Card(nextGo){const X=M.E3;let b=null;try{b=X&&X.next&&X.next();}catch(e){}if(!b)return '';const go='#experts-bk-'+b.id;if(go===nextGo)return '';
  const rq=X.isReq?X.isReq(b):true;
- return `<button class="cm230c cm230act cm231ap" data-go="${E(go)}"><span class="ic">${ic('team')}</span><span class="t"><span class="ey">${t(rq?'Sorğun':'Görüşün')}</span><b>${E(X.docName(b.specialist_id))}</b><small>${E(X.when(b))} · ${E(X.fmtName(b.format))} · ${E(X.stName(b))}</small>${MKN(X.MK_NOTE||'Maket: görüş real deyil — heç kim zəng etməyəcək')}</span><span class="go">${t('Bax')} →</span></button>`;}
+ return `<button class="cm230c cm230act cm231ap" data-go="${E(go)}"><span class="ic">${ic('team')}</span><span class="t"><span class="ey">${t(rq?'Sorğun':'Görüşün')}</span><b>${E(X.docName(b.specialist_id))}</b><small>${E(X.when(b))} · ${E(X.fmtName(b.format))} · ${E(X.stName(b))}</small>${MKN(X.MK_NOTE||'Maket: görüş real deyil — heç kim zəng etməyəcək')}</span><span class="go">${t('Bax')}<span class="k521ar" aria-hidden="true"></span></span></button>`;}
 function activeCard(nextGo){const o=(S().orders||[]).find(x=>x&&!x.demo&&(x.stage||0)<3);
- if(N231){let h='';if(o){const go='#track-'+o.id;if(go!==nextGo)h+=`<button class="cm230c cm230act" data-go="${E(go)}"><span class="ic">${ic('truck')}</span><span class="t"><span class="ey">${t('Aktiv sifariş')}</span><b>${E(t(stageTxt(o)))}</b><small>${E(o.id)} · ${E(o.how||'')}</small></span><span class="go">${t('İzlə')} →</span></button>`;}
+ if(N231){let h='';if(o){const go='#track-'+o.id;if(go!==nextGo)h+=`<button class="cm230c cm230act" data-go="${E(go)}"><span class="ic">${ic('truck')}</span><span class="t"><span class="ey">${t('Aktiv sifariş')}</span><b>${E(t(stageTxt(o)))}</b><small>${E(o.id)} · ${E(o.how||'')}</small></span><span class="go">${t('İzlə')}<span class="k521ar" aria-hidden="true"></span></span></button>`;}
   return h+(e3Card(nextGo)||apptCard(nextGo));}
- if(o){const go='#track-'+o.id;if(go===nextGo)return '';return `<button class="cm230c cm230act" data-go="${E(go)}"><span class="ic">${ic('truck')}</span><span class="t"><span class="ey">${t('Aktiv sifariş')}</span><b>${E(t(stageTxt(o)))}</b><small>${E(o.id)} · ${E(o.how||'')}</small></span><span class="go">${t('İzlə')} →</span></button>`;}
+ if(o){const go='#track-'+o.id;if(go===nextGo)return '';return `<button class="cm230c cm230act" data-go="${E(go)}"><span class="ic">${ic('truck')}</span><span class="t"><span class="ey">${t('Aktiv sifariş')}</span><b>${E(t(stageTxt(o)))}</b><small>${E(o.id)} · ${E(o.how||'')}</small></span><span class="go">${t('İzlə')}<span class="k521ar" aria-hidden="true"></span></span></button>`;}
  let rq=[];try{rq=(M.CARE&&M.CARE.reqs())||[];}catch(e){}const q=rq.find(x=>x&&x.st!=='x'&&x.st!=='done');
  if(q){const go=q.doc?'#experts-'+q.doc:'#care';if(go===nextGo)return '';const st={sent:'Göndərildi',ok:'Təsdiqləndi',e230:'Vaxt dəyişdirilir'}[q.st]||'Aktiv';
-  return `<button class="cm230c cm230act" data-go="${E(go)}"><span class="ic">${ic('team')}</span><span class="t"><span class="ey">${t('Mütəxəssis müraciəti')}</span><b>${E(t(st))}</b><small>${q.day?E(q.day)+' · ':''}${E(t(q.slot||''))}</small></span><span class="go">${t('Bax')} →</span></button>`;}
+  return `<button class="cm230c cm230act" data-go="${E(go)}"><span class="ic">${ic('team')}</span><span class="t"><span class="ey">${t('Mütəxəssis müraciəti')}</span><b>${E(t(st))}</b><small>${q.day?E(q.day)+' · ':''}${E(t(q.slot||''))}</small></span><span class="go">${t('Bax')}<span class="k521ar" aria-hidden="true"></span></span></button>`;}
  return '';}
 function habitCard(skip){let L=[];try{L=M.three()||[];}catch(e){}const h=L.find(x=>x&&!x.done&&x.n!==skip)||L.find(x=>x&&x.n!==skip);if(!h)return '';
  return `<button class="cm230c cm230hab" data-go="#lifestyle"><span class="ic">${ic('leaf')}</span><span class="t"><span class="ey">${t('Bu günün vərdişi')}</span><b>${E(t(h.n))}</b><small>${E(t(h.m||''))}</small></span><span class="go">→</span></button>`;}
@@ -336,7 +336,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  f.querySelector('button').addEventListener('click',ok);inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();ok();}});},true);
 
 /* ═════ Mətn qaydaları (K-03, K-06, K-13, K-15, K-17, K-11) — mətn düyünlərində, idempotent */
-const K17='Maket: məlumat yalnız bu telefonda saxlanılır. Real tətbiqdə Azərbaycandakı serverlərdə saxlanılacaq.';
+const K17='Maket: məlumat yalnız bu telefonda saxlanılır. Real tətbiqdə harada saxlanacağı razılıq mətnində göstəriləcək.'; /* V3.1.521 PK10: server yeri hələ qərarlaşmayıb (docs/server/01) — iddia çıxdı */
 const REPL=[
  [/Sağlamlıq məlumatın Azərbaycandakı serverlərdə saxlanılır, /g,K17+' Sağlamlıq məlumatın '],
  [/Məlumat Azərbaycandakı serverlərdə, şifrələnmiş saxlanır/g,K17],
@@ -349,12 +349,12 @@ const REPL=[
  [/ · maket\b/g,''],[/\s*\(maket\)/g,''],[/\bPreview sifarişi\b/g,'sifariş'],[/\bPreview sifarişləri\b/g,'sifarişlər'],
  [/\+994\s*\+?\s*994\s*(?=(?:\d\s*){9}(?!\d))/g,'+994 '],
  /* F2 (V3.1.239, A5-09, A1-03): daxili qeydlər müştəriyə yox; BİR dürüst sətir qalır — «Maket — sifariş mətbəxə göndərilmir, ödəniş alınmır» */
- [/,?\s*sahib qərarı ilə\s*(\([^)]*\))?/g,''],[/,?\s*(hüquqşünas|hüquqçu) (yoxlaması|təsdiqi) (gözlənilir|lazım)/g,''],[/\s*\(sahib təsdiqini gözləyir\)/g,''],[/,?\s*sahib təsdiqini gözləyir/g,''],
+ [/,?\s*sahib qərarı ilə\s*(\([^)]*\))?/g,''],[/,?\s*(hüquqşünas|hüquqçu) (yoxlaması|təsdiqi) (gözlənilir|lazım)/g,''],[/\s*\(sahib təsdiqini gözləyir\)/g,''],[/\s*\(sahib təsdiqi gözlənilir\)/g,''],[/,?\s*sahib təsdiqi(?:ni gözləyir| gözlənilir)/g,''],
  [/Bu, Preview-dur: sifarişlər göndərilmir, ödəniş alınmır/g,'Maket — sifariş mətbəxə göndərilmir, ödəniş alınmır'],
  [/Preview sifarişini yarat/g,'Sifarişi yarat'],[/Preview sifarişi yaradıldı/g,'Sifariş yaradıldı (maket)'],[/Preview sifarişləri mətbəxə göndərilmir və ödəniş tələb etmir\./g,'Maket — sifariş mətbəxə göndərilmir, ödəniş alınmır.'],
  [/\s*Preview-da sifariş göndərilmir\./g,''],
  /* V3.1.250 (audit PR/UX): daxili təsdiq statusları müştəriyə müştəri dilində */
- [/Məzmun Dr\. Emil təsdiqi gözləyir/g,'Məzmunu dietoloq yoxlayır'],[/\s*\[?\(?Dr\. Emil təsdiqi gözlə(?:yir|nilir)\)?\]?/g,''],[/,?\s*Dr\. Emil təsdiqi gözlə(?:yir|nilir)/g,''],[/\s*·\s*sahib təsdiqi gözləyir\.?/g,'.'],[/\s*\(?sahib təsdiqi gözləyir\)?/g,''],[/Bütün Preview məlumatı/g,'Bütün maket məlumatı'],[/demo yeni istifadəçi vəziyyətinə qayıdır/g,'tətbiq ilk açılış vəziyyətinə qayıdır'],[/^Maketdə ödəniş alınmır və sifariş mətbəxə göndərilmir\./,'Maket — sifariş mətbəxə göndərilmir, ödəniş alınmır.'],[/\bbu Preview-da\b/g,'hələ'],[/\bPreview-da\b/g,'maketdə'],
+ [/Məzmun Dr\. Emil təsdiqi gözlə(?:yir|nilir)/g,'Məzmunu dietoloq yoxlayır'],[/\s*\[?\(?Dr\. Emil təsdiqi gözlə(?:yir|nilir)\)?\]?/g,''],[/,?\s*Dr\. Emil təsdiqi gözlə(?:yir|nilir)/g,''],[/\s*·\s*sahib təsdiqi gözlə(?:yir|nilir)\.?/g,'.'],[/\s*\(?sahib təsdiqi gözlə(?:yir|nilir)\)?/g,''],[/Bütün Preview məlumatı/g,'Bütün maket məlumatı'],[/demo yeni istifadəçi vəziyyətinə qayıdır/g,'tətbiq ilk açılış vəziyyətinə qayıdır'],[/^Maketdə ödəniş alınmır və sifariş mətbəxə göndərilmir\./,'Maket — sifariş mətbəxə göndərilmir, ödəniş alınmır.'],[/\bbu Preview-da\b/g,'hələ'],[/\bPreview-da\b/g,'maketdə'],
 ];
 /* V3.1.237 (D1-22): köməkçinin BİR adı — «AI Asistan», alt yazı «Maketdə hazır cavablar» (e3screen-də, .cm230keep daxilində də) */
 const AIR=[

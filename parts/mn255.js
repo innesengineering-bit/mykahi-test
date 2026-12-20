@@ -14,7 +14,7 @@ const onB=()=>{try{return !!(M.AB245&&M.AB245.on&&M.AB245.on());}catch(e){return
 const hasPlan=()=>{try{const p=M.ST.profile||{};return !!(p.setup&&M.goal&&M.goal());}catch(e){return false;}};
 const subOn=()=>{const s=M.ST.sub;return !!(s&&(s.status==='active'||s.status==='paused'));};
 
-const card=(go,img,ti,d,cta,act)=>`<button class="mn255c" ${act?`data-act="${act}"`:`data-go="${go}"`}>${IMG(img)?`<img src="${E(IMG(img))}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span class="t"><b>${E(t(ti))}</b><small>${E(t(d))}</small><span class="go">${E(t(cta))} →</span></span></button>`;
+const card=(go,img,ti,d,cta,act)=>`<button class="mn255c" ${act?`data-act="${act}"`:`data-go="${go}"`}>${IMG(img)?`<img src="${E(IMG(img))}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span class="t"><b>${E(t(ti))}</b><small>${E(t(d))}</small><span class="go">${E(t(cta))}<span class="k521ar" aria-hidden="true"></span></span></span></button>`;
 /* V3.1.330 (sahib 2026-12-07): «Hər gün sağlam nahar» — paket satışı yox, ofis naharı abunəsi. Məqsəd: hər gün tək sifariş / restorana gəlməklə abunə arasındakı fərqi göstərmək (qiymət + sağlamlıq).
    Fərdi → «Özüm üçün nahar» (#sub-nahar); Korporativ → «Komanda naharı» (10+ əməkdaş əlavə endirim). ?s330=0 köhnə */
 const S330=!/[?&]s330=0\b/.test(QS);
@@ -27,32 +27,32 @@ const day=()=>SUBM()/DAYS;const save=()=>Math.round((LB().avg-day())*DAYS);const
 const CT=[[10,10],[30,15]];/* 10+ əməkdaş −10%, 30+ −15% (abunə gün qiymətindən); DEMO — sahib təsdiqi gözlənilir */
 function sub330(){return `<div class="mn255sub mn330${S319?' mn319g':''}"><div class="hd">${sv('cal',20)}<h2 id="mn255h">${t('Hər gün sağlam nahar')}</h2></div>
  <p>${t('Ofisdə hər gün sağlam nahar — tək sifarişdən sərfəli, restorana getmədən.')}</p>
- ${subOn()?`<button class="mn255act" data-go="#sub-active">${sv('check',18)} <span>${t('Abunən aktivdir')}</span> →</button>`:''}
+ ${subOn()?`<button class="mn255act" data-go="#sub-active">${sv('check',18)} <span>${t('Abunən aktivdir')}</span><span class="k521ar" aria-hidden="true"></span></button>`:''}
  <div class="mn330vs" role="group" aria-label="${E(t('Qiymət müqayisəsi'))}"><span class="a"><small>${t('Hər gün tək sifariş (onlayn)')}</small><s>${fm(LB().avg)} ₼</s></span><span class="ar" aria-hidden="true">→</span><span class="b"><small>${t('Abunə ilə')}</small><b>${fm(day())} ₼</b><em>${t('gündə')}</em></span><span class="sv">−${pct()}%<small>${t('ayda')} ~${save()} ₼ ${t('qənaət')}</small></span></div>
  <ul class="mn330b"><li>${sv('check',16)}${t('Dietoloq balanslı nahar — fast-food əvəzinə')}</li><li>${sv('check',16)}${t('Növbə və yol yoxdur — masana çatdırılır')}</li><li>${sv('check',16)}${t('Menyunu hər gün özün seçirsən')}</li></ul>
  <div class="two mn330two"><button data-go="#sub-nahar">${sv('user',20)}<b>${t('Özüm üçün nahar')}</b><small>${fm(day())} ₼ / ${t('gün')} · ${DAYS} ${t('iş günü')}</small></button><button data-go="#sub-korp">${sv('store',20)}<b>${t('Komanda naharı')}</b><small>${t('10+ əməkdaş')} · ${t('əlavə')} −${CT[0][1]}%</small></button></div>
- <button class="lnk" data-go="#lunchbox">${t('Bu həftənin nahar menyusuna bax')} →</button></div>`;}
+ <button class="lnk" data-go="#lunchbox">${t('Bu həftənin nahar menyusuna bax')}<span class="k521ar" aria-hidden="true"></span></button></div>`;}
 function menuSec(){return `<section class="mn255" aria-labelledby="mn255h">
  ${S330?sub330():`<div class="mn255sub${S319?' mn319g':''}"><div class="hd">${sv('cal',20)}<h2 id="mn255h">${t(S319||/[?&]s318=0\b/.test(QS)?'Hər gün sağlam nahar':'ÖZ NAHARINI FƏRDİLƏŞDİR')}</h2></div>
   <p>${t(S319?'Özün və ya şirkətin üçün müntəzəm nahar xidməti.':'Özün və ya şirkətin üçün müntəzəm nahar — hər gün fərqli menyu, sabahkı yeməyi əvvəlcədən seçirsən.')}</p>
-  ${subOn()?`<button class="mn255act" data-go="#sub-active">${sv('check',18)} <span>${t('Abunən aktivdir')}</span> →</button>`:''}
+  ${subOn()?`<button class="mn255act" data-go="#sub-active">${sv('check',18)} <span>${t('Abunən aktivdir')}</span><span class="k521ar" aria-hidden="true"></span></button>`:''}
   <div class="two"><button data-go="#abune-balans">${sv('user',18)}<b>${t('Fərdi abunəlik')}</b></button><button data-go="#sub-korp">${sv('store',18)}<b>${t('Korporativ')}</b></button></div>
-  <button class="lnk" data-go="#abune-balans">${t(S319?'Nümunə menyulara bax':'Necə işləyir, qaydalar və qiymət')} →</button></div>`}
+  <button class="lnk" data-go="#abune-balans">${t(S319?'Nümunə menyulara bax':'Necə işləyir, qaydalar və qiymət')}<span class="k521ar" aria-hidden="true"></span></button></div>`}
  ${card('','m_salmon_avo.webp','HomeStyle','Ev yeməklərinin dadı — ailə üçün birdəfəlik sifariş.','Menyunu kəşf et','e2home')}
  ${card('#abune-kids','wr_chicken.webp','KAHI Kids','3–14 yaş, məktəb qutusu · tezliklə — növbəyə yazıl.','Övladın üçün bax')}
- ${/[?&]s325=0\b/.test(QS)?`<button class="mn255pl" data-go="#nutrition-plan">${sv('target',18)}<span>${t('Fərdi məqsədin var? GoFitt, DrNourish və Mom360 Planım bölməsindədir.')}</span>→</button>`:`<button class="mn325pl" data-go="#nutrition-plan"><span class="e">${t('Fərdi proqramlar')}</span><b>${t('Fərdi məqsədin var?')}</b><span class="lg">${['drnorish','mom360','gofit'].map(k=>(window.PKLOGO||{})[k]?`<img src="${window.PKLOGO[k]}" alt="">`:'').join('')}</span><small>${t('Arıqlamaq, hamiləlik, xüsusi sağlamlıq ehtiyacı — həkim və dietoloq nəzarətində proqramlar.')}</small><span class="go">${t('Proqramlara bax')} →</span></button>`}</section>`;}
+ ${/[?&]s325=0\b/.test(QS)?`<button class="mn255pl" data-go="#nutrition-plan">${sv('target',18)}<span>${t('Fərdi məqsədin var? GoFitt, DrNourish və Mom360 Planım bölməsindədir.')}</span><span class="k521ar" aria-hidden="true"></span></button>`:`<button class="mn325pl" data-go="#nutrition-plan"><span class="e">${t('Fərdi proqramlar')}</span><b>${t('Fərdi məqsədin var?')}</b><span class="lg">${['drnorish','mom360','gofit'].map(k=>(window.PKLOGO||{})[k]?`<img src="${window.PKLOGO[k]}" alt="">`:'').join('')}</span><small>${t('Arıqlamaq, hamiləlik, xüsusi sağlamlıq ehtiyacı — həkim və dietoloq nəzarətində proqramlar.')}</small><span class="go">${t('Proqramlara bax')}<span class="k521ar" aria-hidden="true"></span></span></button>`}</section>`;}
 const S319=!/[?&]s319=0\b/.test((location.search||'')+(()=>{try{return parent.location.search||''}catch(e){return ''}})());
 /* V3.1.319 (sahib 2026-12-07, nümunə «PLANIM — planı olmayan»): paket kartları sadə — loqo, ad, bir sətir, sağda ox; sıra DrNourish · Mom360 · GoFitt. ?s319=0 köhnə */
 const CHV='<svg class="pk319c" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const lg319=(k)=>((window.PKLOGO||{})[k]||'');
 const card319=(go,k,ti,d)=>`<button class="pk319" data-go="${go}">${lg319(k)?`<img class="pk319l" src="${E(lg319(k))}" alt="${E(ti)}" loading="lazy">`:'<span class="pk319l"></span>'}<span class="pk319t"><span class="pk319n">${E(ti)}</span><small>${E(t(d))}</small></span>${CHV}</button>`;
 const S325p=!/[?&]s325=0\b/.test(QS);/* V3.1.325 (sahib «daha vizual, auditoriyaya uyğun CTA»): kim üçün çipləri + öz düyməsi; ?s325=0 → sadə kart */
-const card325=(go,k,ti,d,ch,cta)=>`<div class="pk325"><button class="pk319 pk325h" data-go="${go}">${lg319(k)?`<img class="pk319l" src="${E(lg319(k))}" alt="${E(ti)}" loading="lazy">`:'<span class="pk319l"></span>'}<span class="pk319t"><span class="pk319n">${E(ti)}</span><small>${E(t(d))}</small></span></button><p class="pk325k">${E(t('Kimə uyğundur'))}</p><ul class="pk325c">${ch.map(x=>`<li>${E(t(x))}</li>`).join('')}</ul><button class="pk325b" data-go="${go}">${E(t(cta))} →</button></div>`;
+const card325=(go,k,ti,d,ch,cta)=>`<div class="pk325"><button class="pk319 pk325h" data-go="${go}">${lg319(k)?`<img class="pk319l" src="${E(lg319(k))}" alt="${E(ti)}" loading="lazy">`:'<span class="pk319l"></span>'}<span class="pk319t"><span class="pk319n">${E(ti)}</span><small>${E(t(d))}</small></span></button><p class="pk325k">${E(t('Kimə uyğundur'))}</p><ul class="pk325c">${ch.map(x=>`<li>${E(t(x))}</li>`).join('')}</ul><button class="pk325b" data-go="${go}">${E(t(cta))}<span class="k521ar" aria-hidden="true"></span></button></div>`;
 function planSec319(){return `<section class="mn255 mn255p pk319s s231keep" aria-labelledby="mn255ph"><h2 id="mn255ph">${t('Xüsusi qidalanma istiqamətləri')}</h2>
  ${S325p?card325('#abune-mutexessis','drnorish','DrNourish','Xüsusi sağlamlıq ehtiyaclarına uyğun qidalanma.',['Həzm','Qan şəkəri','Hormon və metabolizm'],'Mütəxəssislə planla'):card319('#abune-mutexessis','drnorish','DrNourish','Xüsusi sağlamlıq ehtiyaclarına uyğun qidalanma.')}
  ${S325p?card325('#abune-mom360','mom360','Mom360','Analığın müxtəlif mərhələlərinə uyğun dəstək.',['Hamiləlik','Doğuşdan sonra','Südvermə'],'Mərhələni seç'):card319('#abune-mom360','mom360','Mom360','Analığın müxtəlif mərhələlərinə uyğun dəstək.')}
  ${S325p?card325('#abune-gofitt','gofit','GoFitt','Fərdi çəki və fiziki forma məqsədlərinə uyğun qidalanma.',['Arıqla','Əzələ yığ','Formada qal','Performans'],'Məqsədini seç'):card319('#abune-gofitt','gofit','GoFitt','Fərdi çəki və fiziki forma məqsədlərinə uyğun qidalanma.')}
- <button class="lnk" data-go="#abune-secim">${t('Hansı mənə uyğundur?')} →</button></section>`;}
+ <button class="lnk" data-go="#abune-secim">${t('Hansı mənə uyğundur?')}<span class="k521ar" aria-hidden="true"></span></button></section>`;}
 {const st=document.createElement('style');st.id='pk319';const P='html body:not(#_a):not(#_b):not(#_c)';st.textContent=`
 ${P} #view section.pk319s{display:grid;gap:10px}
 ${P} #view button.pk319{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:12px 14px 12px 12px;border-radius:16px;background:#fff;border:1px solid #E8DFD4;font:inherit;text-align:left;color:#22191D;cursor:pointer}
@@ -72,7 +72,7 @@ function planSec(){if(S319)return planSec319();return `<section class="mn255 mn2
  ${card('#abune-gofitt','b_protein.webp','GoFitt','Çəkini azaltmaq, qorumaq, sağlam artırmaq, əzələ — fərdi kalori və zülal.','Məqsədini seç')}
  ${card('#abune-mutexessis','m_salmon_avo.webp','DrNourish','Xüsusi sağlamlıq ehtiyacları üçün — mütəxəssis nəzarətində.','Ətraflı')}
  ${card('#abune-mom360','b_fit.webp','Mom360','Hamiləlik və doğuşdan sonrakı dövr üçün təhlükəsiz qidalanma.','Ətraflı')}
- <button class="lnk" data-go="#abune-secim">${t('Hansı mənə uyğundur?')} →</button></section>`;}
+ <button class="lnk" data-go="#abune-secim">${t('Hansı mənə uyğundur?')}<span class="k521ar" aria-hidden="true"></span></button></section>`;}
 
 const nO=R.nutrition;
 R.nutrition=(b,c)=>{const r=nO(b,c);if(owner()||!r||typeof r[1]!=='string')return r;
@@ -104,7 +104,7 @@ function nahar(){const MODS=[['Ətli','b_roastbeef.webp'],['Toyuqlu','b_chicken.
  <ol class="mn255st">${['Abunəni başlat — 20 iş günü','Hər gün nahar modelini seç: ətli, toyuqlu, balıqlı','Sabahkı naharı bu gün 14:00-dək dəyiş','Allergiyanı və sevmədiyin tərkibləri qeyd et — menyu sənə uyğunlaşır'].map(x=>`<li>${t(x)}</li>`).join('')}</ol>
  <div class="mn330m">${MODS.map(([n,im])=>`<span>${IMG(im)?`<img src="${E(IMG(im))}" alt="" loading="lazy">`:''}<b>${t(n)}</b></span>`).join('')}</div>
  <button class="btn full" data-act="mn330go" data-c120="cta">${t('Nahar abunəsini başlat')} · ${SUBM()} ₼ / ${t('ay')}</button>
- <button type="button" class="lnk" data-go="#lunchbox">${t('Bu həftənin nahar menyusuna bax')} →</button>`];}
+ <button type="button" class="lnk" data-go="#lunchbox">${t('Bu həftənin nahar menyusuna bax')}<span class="k521ar" aria-hidden="true"></span></button>`];}
 A330();function A330(){const A=M.ACT||{};A.mn330go=()=>{try{if(A.ab322k)A.ab322k(null,'lunch');}catch(e){}M.go('#abune-balans');};}
 function korp(){const v=KF();const C=window.KAHI_CONTACT||M.KAHI_CONTACT||{phone:'+994502521040',whatsapp:'994502521040'};
  return ['nutrition',`${M.back?M.back('#nutrition-mk','Menyu'):''}<header><p class="ti-eyebrow">${t('Korporativ nahar')}</p><h1 class="h1">${t('Şirkətin üçün təklif al')}</h1><p class="lead">${t('Məlumatları yaz — KAHI komandası şərtləri, menyunu və qiyməti səninlə razılaşdırır. Sonra əməkdaşlar abunə kodu ilə qoşulur.')}</p></header>
@@ -118,7 +118,7 @@ function korp(){const v=KF();const C=window.KAHI_CONTACT||M.KAHI_CONTACT||{phone
  <form class="mn255f" onsubmit="return false">${F.map(([k,l,ac])=>`<label>${t(l)}${['co','nm','ph','n'].includes(k)?' *':''}<input data-k="${k}" value="${E(v[k]||'')}" autocomplete="${ac}" ${k==='ph'?'inputmode="tel"':k==='n'?'inputmode="numeric"':''}></label>`).join('')}</form>
  <div class="mn255cta">${cta()}</div>
  ${C.phone?`<a class="btn o full" href="tel:${E(C.phone)}">${t('Zəng et')}</a>`:''}
- <button type="button" class="lnk" data-go="#corp">${t('Şirkət kodun var? Kodla qoşul')} →</button>
+ <button type="button" class="lnk" data-go="#corp">${t('Şirkət kodun var? Kodla qoşul')}<span class="k521ar" aria-hidden="true"></span></button>
  ${M.note?M.note(t('Mesajı sən özün göndərirsən — tətbiq heç nə avtomatik göndərmir. Maketdə müraciət serverdə saxlanmır.')):''}`];}
 document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('.mn255f input');if(!i)return;KF()[i.dataset.k]=i.value;try{M.save();}catch(x){}
  const c=document.querySelector('.mn255cta');if(c)c.innerHTML=cta();});
