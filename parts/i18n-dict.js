@@ -8798,4 +8798,8 @@ window.KAHI_I18N_ROWS=[["Bu gün","Сегодня","Today"],
 ["Hesab-faktura · təsdiq gözlənilir", "Счёт-фактура · ожидает подтверждения", "Invoice · awaiting confirmation"],
 ["Slayd", "Слайд", "Slides"],
 ["Sağlam qidalanma və gündəlik ritm üzrə qısa dərslər. Hər dərs 1–3 dəqiqəlikdir.", "Короткие уроки о здоровом питании и ежедневном ритме. Каждый урок — 1–3 минуты.", "Short lessons on healthy eating and daily rhythm. Each lesson takes 1–3 minutes."],
+["Qidalanma tərzi", "Тип питания", "Eating style"],
+["Planın və nahar abunən bu seçimə uyğun qurulur.", "Ваш план и подписка на обеды строятся с учётом этого выбора.", "Your plan and lunch subscription follow this choice."],
+["Balıq, ət yox", "Рыба, без мяса", "Fish, no meat"],
+["Hər şey", "Всё", "Everything"],
 ];
