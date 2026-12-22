@@ -1,0 +1,1 @@
+var n=[["b","S\u0259h\u0259r yem\u0259yi"],["l","Nahar"],["d","\u015Eam yem\u0259yi"],["s","Ara \xF6y\xFCn"]],o=t=>{let r=t.getHours();return r<11?"b":r<16?"l":r<21?"d":"s"},s=()=>({days:{},recent:[],my:{},bc:{}}),c=t=>t.reduce((r,e)=>({kcal:r.kcal+(e.kcal||0),p:r.p+(e.p||0),c:r.c+(e.c||0),f:r.f+(e.f||0)}),{kcal:0,p:0,c:0,f:0});export{n as a,o as b,s as c,c as d};
