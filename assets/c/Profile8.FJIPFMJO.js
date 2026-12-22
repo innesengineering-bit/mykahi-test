@@ -1,0 +1,1 @@
+import{a,b,c,d}from"./chunk.XDV45UAI.js";import"./chunk.X24QVJBN.js";import"./chunk.X7P474P7.js";import"./chunk.EEEMB2ZA.js";import"./chunk.SRSSHIGM.js";import"./chunk.YH5I56A2.js";import"./chunk.L5BV5KP7.js";export{c as KahiYol,b as LegalPage,d as PassportPage,a as legalTitle};
