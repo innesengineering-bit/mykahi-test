@@ -33,6 +33,15 @@ const toAz=s=>{let v=BACK.get(s);if(v!=null)return v;const nums=s.match(NUM);if(
 let LANG=LS('kahi_lang');if(!LANGS.includes(LANG))LANG='az';
 const lang=()=>SAHIB()?'az':LANG;
 /* ── bir mətnin tərcüməsi (null = tapılmadı) */
+/* 30.12.2026: tarix — «bazar ertəsi, 4 yan» / «Cümə 1 yan» / «4 yanvar» (yalnız lüğətdə dəqiq sətir olmayanda). Rusca gün adı cümlə içində kiçik hərflə. */
+const DWN={'bazar ertəsi':['понедельник','Monday'],'çərşənbə axşamı':['вторник','Tuesday'],'çərşənbə':['среда','Wednesday'],'cümə axşamı':['четверг','Thursday'],'cümə':['пятница','Friday'],'şənbə':['суббота','Saturday'],'bazar':['воскресенье','Sunday']};
+const DMN=['yan','fev','mar','apr','may','iyn','iyl','avq','sen','okt','noy','dek'],DMF=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'];
+const DMS=[['янв','Jan'],['фев','Feb'],['мар','Mar'],['апр','Apr'],['мая','May'],['июн','Jun'],['июл','Jul'],['авг','Aug'],['сен','Sep'],['окт','Oct'],['ноя','Nov'],['дек','Dec']];
+const DML=[['января','January'],['февраля','February'],['марта','March'],['апреля','April'],['мая','May'],['июня','June'],['июля','July'],['августа','August'],['сентября','September'],['октября','October'],['ноября','November'],['декабря','December']];
+const DRX=/^(?:(bazar ertəsi|çərşənbə axşamı|cümə axşamı|çərşənbə|cümə|şənbə|bazar)(?:,? (?=\d)|$))?(?:(\d{1,2}) ([a-zə]{3,8}))?$/;
+function dateTr(s,m){const lc=s.toLocaleLowerCase('az');const q=lc.match(DRX);if(!q||(!q[1]&&!q[2]))return null;const i=m===MAP.ru?0:1;let o='';
+ if(q[1]){o=DWN[q[1]][i];if(!i&&s[0]!==lc[0])o=o[0].toUpperCase()+o.slice(1);}
+ if(q[2]){const a=DMN.indexOf(q[3]),b=DMF.indexOf(q[3]);if(a<0&&b<0)return null;o+=(o?', ':'')+q[2]+' '+(b>=0&&a<0?DML[b]:DMS[a])[i];}return o;}
 function core(s,m){
  if(!s)return null;let v=m.get(s);if(v!=null)return v;
  const nums=s.match(NUM);
@@ -42,7 +51,7 @@ function core(s,m){
 }
 const EDGE=/^([^A-Za-zƏəĞğİıÖöÜüÇçŞşА-Яа-яЁё«"(\d]*)([\s\S]*?)([\s:.,;!?…»)"]*)$/;
 function tr1(s,m){
- let v=core(s,m);if(v!=null)return v;
+ let v=core(s,m);if(v!=null)return v;v=dateTr(s,m);if(v!=null)return v;
  const e=s.match(EDGE);if(e&&(e[1]||e[3])&&e[2]){v=core(e[2],m);if(v!=null)return e[1]+v+e[3];}
  /* V3.1.493: «6 200 addım», «hədəf 7 000» — rəqəm + söz (addımda cəm forması) */
  const NR='[~≈]?\\d[\\d \\u00a0\\u202f.,]*';

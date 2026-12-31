@@ -190,6 +190,10 @@ function badge(el,it,r,where,short){const own=[...el.querySelectorAll('.f0b')];c
  const cur=own.map(x=>x.textContent).join('|');if(cur===want)return;own.forEach(x=>x.remove());if(!want)return;
  const s=document.createElement('small');s.className='pill '+(r==='known'?'r':'w')+' f0b';s.textContent=want;(where||el).appendChild(s);}
 function setHide(el,on){if(el.classList.contains('f0x')!==on)el.classList.toggle('f0x',on);}
+/* yemək səhifəsi: foto şübhəsi — müştərinin allergeni ilə üst-üstə düşürsə (ph530.js) */
+function phPage(v){const m=/^#nutrition-meal-(K\d+)/.exec(location.hash);const PH=window.KAHI_PH;const D=m&&PH?PH.of(m[1],P()):[];const sig=D.length?m[1]+':'+D.map(d=>d.a).join(','):'';
+ const own=v.querySelector('.f0ph');if(own&&own.dataset.k===sig)return;if(own)own.remove();if(!sig)return;const b=v.querySelector('[data-act="add"][data-id="'+m[1]+'"]');const c=b&&(b.closest('.card')||b.parentElement);if(!c)return;
+ const s=document.createElement('p');s.className='note w f0ph cm230keep';s.dataset.k=sig;s.setAttribute('role','note');s.innerHTML='⚠ <span>'+D.map(d=>`<b style="display:inline">${E(t(d.a))}</b>: <span>${E(t(d.msg))}</span>`).join('<br>')+'</span>';c.before(s);}
 function pass(){const v=document.getElementById('view');if(!v)return;const al=hasAl();
  /* təsdiqlər: səbətdən çıxan yemək — təsdiq də silinir */
  const a=UI().f0ack;if(a){const inC=new Set((S().cart||[]).filter(c=>c&&c.q>0).map(c=>c.id));Object.keys(a).forEach(id=>{if(!inC.has(id))delete a[id];});}
@@ -202,6 +206,7 @@ function pass(){const v=document.getElementById('view');if(!v)return;const al=ha
  v.querySelectorAll('.k34pk').forEach(b=>{const it=byId(idOfEl(b));const r=al&&it?risk(it):'ok';setHide(b,r==='known');});
  /* «Bu günün masası» hero: məlum allergenli yemək heç vaxt (ti-menu safe() ilə eyni qayda; ehtiyat) */
  v.querySelectorAll('.tim-hero').forEach(hh=>{const id=idOfEl(hh);if(!id)return;const it=byId(id);setHide(hh,!!(al&&it&&risk(it)==='known'));});
+ phPage(v);
  /* siyahılar (Bütün menyu / axtarış / kateqoriya / Bu gün nə yeyim / təkliflər / sevimlilər) */
  const fit=al&&fitOn();
  v.querySelectorAll('.dish').forEach(d=>{const it=byId(idOfEl(d));if(!it)return;const r=al?risk(it):'ok';setHide(d,fit&&r==='known');badge(d,it,r,d.querySelector('.t')||d);});

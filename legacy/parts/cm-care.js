@@ -43,7 +43,8 @@ const UNV_L=t('Tərkib təsdiqlənməyib — KAHI-dan soruş');
 const ingN=x=>String((Array.isArray(x)?x[0]:x)||'');
 const itemText=it=>[it.n,it.d,it.sub,it.desc,it.subtitle,Array.isArray(it.ing)?it.ing.map(ingN).join(', '):'',Array.isArray(it.alInf)?it.alInf.map(x=>Array.isArray(x)?x.join(' '):String(x||'')).join(', '):''].filter(Boolean).join(', ');
 /* BİR funksiya: yeməyin tərkibi mətbəx tərəfindən təsdiqlənməyib? */
-function unvRaw(it){if(!it||typeof it!=='object')return false;if(Array.isArray(it.alInf)&&it.alInf.length)return true;return UNV_RX.test(itemText(it));}
+const PH=window.KAHI_PH||{open:()=>false,of:()=>[]};
+function unvRaw(it){if(!it||typeof it!=='object')return false;if(hasAl()&&PH.open(it.id))return true; /* foto şübhəsi: yalnız allergiyası olana */if(Array.isArray(it.alInf)&&it.alInf.length)return true;return UNV_RX.test(itemText(it));}
 /* W4 (V3.1.235): plan və menyuda BİR bayraq — KAHI yeməyinin eyni adlı resepti («San Sebastian» ↔ «San Sebastian (dilim)») bayraqlıdırsa, yemək də bayraqlıdır */
 let recFM=null,recFN=-1;const recFold=()=>{const R0=window.V3REC||(window.MK&&window.MK.REC)||{};const ks=Object.keys(R0);if(recFM&&recFN===ks.length)return recFM;recFM=new Map();recFN=ks.length;
  ks.forEach(k=>{const f=String(k).toLocaleLowerCase('az').replace(/[ıi̇]/g,'i').replace(/ə/g,'e').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ğ/g,'g').replace(/ş/g,'s').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,' ').trim();if(f&&!recFM.has(f))recFM.set(f,Object.assign({n:k},R0[k]));});return recFM;};
@@ -243,9 +244,13 @@ function zSheet(html,btns,lbl){zClose();const w=document.createElement('div');w.
  w.querySelector('.w2bd').addEventListener('click',()=>{zClose();if(esc&&esc[1])esc[1](w);});
  w.addEventListener('keydown',e=>{if(e.key==='Escape'){zClose();if(esc&&esc[1])esc[1](w);}});
  document.body.appendChild(w);setTimeout(()=>{const f=w.querySelector('.w2bt button');if(f)f.focus();},30);return w;}
+/* foto şübhəsi: müştərinin allergeni ilə üst-üstə düşürsə — adı ilə; yoxsa köhnə ümumi cümlə */
+const unvLi=it=>{const d=PH.of(it.id,P());return `<li><b>${E(it.n)}</b> — ${d.length?d.map(x=>`<b>${E(t(x.a))}</b>: <span>${E(t(x.msg))}</span>`).join('<br>'):t('sous və ya qarışıq tərkib mətbəxdə yoxlanmayıb')}</li>`;};
 function w2sheet(){if(!W2.length)return;const L=W2.splice(0).filter(x=>M.BYID&&M.BYID[x.id]);if(!L.length)return;
- if(L.every(x=>unvOnly(M.BYID[x.id]))){const nm0=L.map(x=>M.BYID[x.id].n).join(', ');
-  zSheet(`<b class="h2">⚠ ${t('Tərkib hələ təsdiqlənməyib')}</b><ul class="w2l">${L.map(x=>`<li><b>${E(M.BYID[x.id].n)}</b> — ${t('sous və ya qarışıq tərkib mətbəxdə yoxlanmayıb')}</li>`).join('')}</ul>
+ if(L.every(x=>unvOnly(M.BYID[x.id]))){const nm0=L.map(x=>M.BYID[x.id].n).join(', ');const dA=[...new Set([].concat(...L.map(x=>PH.of(x.id,P()).map(d=>d.a))))];
+  /* çağıran artıq «səbətə əlavə olundu» yazıb — yemək isə hələ təsdiq gözləyir */
+  if(M.toast)M.toast(`${nm0} — ${t('hələ səbətə əlavə olunmayıb: əvvəl təsdiqlə')}`);
+  zSheet(`<b class="h2">⚠ ${dA.length?`<span>${t('Bu yeməkdə allergenin ola bilər')}</span>: <span>${E(dA.map(x=>t(x)).join(', '))}</span>`:t('Tərkib hələ təsdiqlənməyib')}</b><ul class="w2l">${L.map(x=>unvLi(M.BYID[x.id])).join('')}</ul>
    <p>${t('Profilində allergiya qeyd olunub. Bu yeməkdə sənin allergenin ola bilər — əmin deyilsənsə, KAHI-ya zəng et.')}</p>`,
    [[t('Əlavə etmə'),()=>{if(M.toast)M.toast(t('Səbətə əlavə olunmadı — başqa yemək seç'));},'pri'],
     [t('Bilirəm, yenə də əlavə et'),()=>{w2busy=true;try{L.forEach(x=>{w2ok()[x.id]=1;(w2add||M.addCart)(x.id,x.q);});}finally{w2busy=false;}
@@ -255,7 +260,7 @@ function w2sheet(){if(!W2.length)return;const L=W2.splice(0).filter(x=>M.BYID&&M
  const rows=L.map(x=>({x,it:M.BYID[x.id],k:knownOf(M.BYID[x.id])}));const allK=[...new Set([].concat(...rows.map(r=>r.k)))];const nm=rows.map(r=>r.it.n).join(', ');
  if(M.toast)M.toast(`⚠ ${nm} — ${t('səbətə əlavə olunmadı: tərkibində allergenin var')}`);
  zSheet(`<b class="h2">⚠ ${t('Bu yeməkdə allergenin var')}: ${E(allK.join(', '))}</b>
-  <ul class="w2l">${rows.map(r=>`<li><b>${E(r.it.n)}</b> — ${t('tərkib məlumatında')} <b>${E(r.k.join(', '))}</b> ${t('qeyd olunub')}</li>`).join('')}</ul>
+  <ul class="w2l">${rows.map(r=>!r.k.length?unvLi(r.it):`<li><b>${E(r.it.n)}</b> — ${t('tərkib məlumatında')} <b>${E(r.k.join(', '))}</b> ${t('qeyd olunub')}</li>`).join('')}</ul>
   <p>${t('Profilində bu allergiya qeyd olunub — təhlükəsizliyin üçün bu yemək səbətə əlavə olunmur. Başqa yemək seç; sualın varsa, KAHI-ya zəng et.')}</p>`,
   [[t('Başqa yemək seç'),()=>{if(M.toast)M.toast(t('Səbətə əlavə olunmadı — başqa yemək seç'));},'pri'],
    [t('KAHI ilə əlaqə — zəng et'),()=>{A.z1call();},'o'],[t('Bağla'),()=>{if(M.toast)M.toast(t('Səbətə əlavə olunmadı — başqa yemək seç'));},'esc']],t('Allergen xəbərdarlığı'));}
@@ -1375,7 +1380,7 @@ const ADDR={nermin:'CitoMed · 106 Möhsün Sənani küçəsi, Bakı (Nərimanov
 const placeTx=(doc,f)=>f==='online'?t('Qoşulma linki görüşdən əvvəl göndəriləcək'):(ADDR[doc]?ADDR[doc]:t('Klinika ünvanı təsdiqdən sonra göndəriləcək'));
 function slotsFor(doc,fmt,days){const d=DB3(doc);if(!d)return [];const fm=(d.fmt||[]).filter(f=>DUR[f]);if(!fm.length)return [];let base='';try{base=M.TODAY();}catch(e){}if(!base)return [];
  const off=1+hsh('off|'+doc)%6;const taken=new Set(bkL().filter(b=>actv(b)&&b.specialist_id===doc).map(b=>b.start));const out=[];
- for(let i=1;i<=(days||14);i++){const ds=M.addDays(base,i);const wd=new Date(ds+'T12:00:00').getDay();if(wd===0||wd===off)continue;
+ for(let i=1;i<=(days||14);i++){const ds=M.addDays(base,i);const wd=new Date(ds+'T12:00:00').getDay();if(wd===0||wd===off||(window.kahiHol&&window.kahiHol(ds)))continue; /* 30.12.2026: bayram (HOL250) — mütəxəssisin bayram qrafiki datada yoxdur, vaxt təklif olunmur */
   for(let m=9*60;m<18*60;m+=30){const hv=hsh(doc+'|'+ds+'|'+m);if(hv%100>=20)continue;const f=fm[(hv>>>7)%fm.length];if(fmt&&f!==fmt)continue;const du=DUR[f];if(m+du>18*60)continue;
    const st=ds+'T'+hm(m)+':00+04:00';if(taken.has(st))continue;
    out.push({slot_id:'ND-'+doc+'-'+ds.replace(/-/g,'')+hm(m).replace(':',''),specialist_id:doc,format:f,start:st,end:ds+'T'+hm(m+du)+':00+04:00',local_date:ds,local_time:hm(m),local_end:hm(m+du),simulated:true});}}
