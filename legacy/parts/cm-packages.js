@@ -209,7 +209,7 @@ function menu327(k,day){css327();let L=[];try{L=dayMeals('1700',k,M.isoDow(day))
  const q=dl322(day);let kc=0;L.forEach(m=>kc+=+m.kcal||0);
  return `<div class="ab327m"><div class="ab327h"><b>${t('Paketə daxil olan menyu')}</b><small>${E(q.w)}, ${q.n} ${E(q.m)} · ${Math.round(kc)} ${t('kkal')}</small></div>
   ${L.map(m=>{const ph=IM(m);return `<div class="ab327r">${ph?`<img src="${ph}" alt="">`:`<span class="ab327ph" aria-hidden="true"></span>`}<span><small>${E(t(m.slot))}</small><b>${E(t(m.dish))}</b></span><em>${Math.round(+m.kcal||0)} ${t('kkal')}</em></div>`;}).join('')}
-  <small class="muted">${t('Menyu hər iş günü dəyişir — allergiyana uyğun yığılır.')}</small></div>`;}
+  <small class="muted">${t('Menyu hər iş günü dəyişir — qeyd etdiyin allergen olan yemək çıxarılır.')}</small></div>`;}
 setTimeout(()=>{const oP=A.subpay;if(!oP||oP.__g327)return;A.subpay=function(){const u=ui().subd||{};if(!(S327&&u.gift))return oP.apply(this,arguments);
  const keep=JSON.parse(JSON.stringify(S().sub||{}));const g=u.gift;const r=oP.apply(this,arguments);
  try{const ns=S().sub||{};S().gifts=S().gifts||[];S().gifts.push(Object.assign({},ns,{gift:g,disc:15,kind:u.kind}));S().sub=keep;delete u.gift;save();M.toast&&M.toast(t('Hədiyyə abunəsi rəsmiləşdi')+' — '+g.name);}catch(e){}return r;};A.subpay.__g327=1;},0);

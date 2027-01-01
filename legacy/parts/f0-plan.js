@@ -194,7 +194,7 @@ function decoPlan(v){
  let nd=null;try{nd=M.needOf();}catch(e){}
  if(nd&&nd.p&&pTot<0.8*nd.p){const pct=Math.round(pTot/nd.p*100);const fut=d>=tDow();const sg=fut?protSuggest(d):null;
   out.push(`<div class="f0b pr" role="note">${t('Bu günün planında zülal azdır')}: <b>${pTot} q</b> / ${nd.p} q ${t('hədəf')} (${pct}%).${ownerTag()}
-   ${sg?`<button type="button" data-act="f0pswap" data-k="${E(sg.m.key)}">${t('Zülallı əvəz et')}: «${E(sg.m.dish)}» → «${E(sg.b.c.dish)}»<small>+${Math.round(sg.b.c.p-sg.m.p)} q ${t('zülal')} · ${sg.b.c.kcal} ${t('kkal')} · ${t('allergiyana uyğun')}</small></button>`:(fut?`<small class="f0pn">${t('Allergiyana uyğun daha zülallı KAHI əvəzi tapılmadı — mütəxəssislə danış.')}</small>`:'')}</div>`);}
+   ${sg?`<button type="button" data-act="f0pswap" data-k="${E(sg.m.key)}">${t('Zülallı əvəz et')}: «${E(sg.m.dish)}» → «${E(sg.b.c.dish)}»<small>+${Math.round(sg.b.c.p-sg.m.p)} q ${t('zülal')} · ${sg.b.c.kcal} ${t('kkal')} · ${t('allergenin qeyd olunmayıb')}</small></button>`:(fut?`<small class="f0pn">${t('Allergenin qeyd olunmayan daha zülallı KAHI əvəzi tapılmadı — mütəxəssislə danış.')}</small>`:'')}</div>`);}
  if(!out.length)return;const w=document.createElement('div');w.className='f0day';w.innerHTML=out.join('');
  const anchor=box.previousElementSibling&&box.previousElementSibling.classList.contains('tp3tlh')?box.previousElementSibling:box;anchor.before(w);}
 function decoSwap(v,h){const k=h.replace('#nutrition-swap-','');const m=mealAt(k);if(!m)return;const ld=v.querySelector('header .lead');if(!ld||ld.querySelector('.f0por'))return;

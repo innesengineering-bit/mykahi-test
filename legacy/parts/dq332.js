@@ -68,7 +68,7 @@ function badge(){const n=(U().rcp||[]).length;return `<div class="dq444b" role="
 function rcpCard(k,open){const r=(M.REC||{})[k];if(!r)return '';
  return `<details class="card flat dq444r"${open?' open':''}><summary><span class="pill s">${t('Açılan resept')}</span><b data-i18n-skip>${E(k)}</b><small class="muted">~${Math.round(r.g)} q · ${Math.round(r.kcal)} ${t('kkal')} · ${Math.round(r.p)} ${t('q zülal')}</small></summary>
  <ul class="dq444i">${(r.ing||[]).map(([n,g])=>`<li><span>${E(n)}</span><span class="muted">${Math.round(g)} q</span></li>`).join('')}</ul>
- <small class="muted">${t('Allergenlər')}: ${(r.al||[]).length?E(r.al.join(', ')):t('Resept inqrediyentlərində əsas allergen tapılmadı')}</small></details>`;}
+ <small class="muted">${t('Allergenlər')}: ${E(M.F0.alTxt(Object.assign({n:k,al:[]},r)))}</small></details>`;}
 const oldDyk=R.dyk;R.dyk=()=>{const r=oldDyk?oldDyk():['home',''];return [r[0],view()];};
 const pick=(arr,n)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);};
 const up=f=>{if(M.upd)M.upd(f);else{f();M.save&&M.save();M.render&&M.render(true);}};

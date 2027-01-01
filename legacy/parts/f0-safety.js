@@ -231,5 +231,13 @@ const z=Z();if(z&&z.onMut)z.onMut(run);else{let q=0;const mo=new MutationObserve
  const st=()=>{const v=document.getElementById('view');if(v)mo.observe(v,{childList:true,subtree:true});run();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',st);else st();}
 window.addEventListener('hashchange',()=>setTimeout(run,60));
 
-M.F0={risk,known:knownL,unverified:unv,lbAl,isLB,meatHits,FIXED};
+/* AL5 (31.12.2026, söndürücü yoxdur): allergen YAZISI üçün bir mənbə. Boş siyahı heç yerdə «yoxdur / uyğundur / təhlükəsiz» deyil:
+   tərkibi məlum olmayan (sous, marinad, hazır məhsul, KAHI naharı) → «Tərkib tam təsdiqlənməyib»; məlum tərkib, qeyd yoxdur → «Allergen qeyd olunmayıb». Test: tools/allergen_text_test.cjs */
+const unvTxt=it=>{if(!it||!Array.isArray(it.al))return true;if(it.kahi||it.alPartial||isLB(it)||(Array.isArray(it.alInf)&&it.alInf.length))return true;
+ try{if(M.Z1&&M.Z1.unvItem&&M.Z1.unvItem(it))return true;}catch(e){return true;}
+ return (it.st||[]).some(x=>/marinad|sous|hazır məhsul/i.test(String(x)));};
+const alTxt=it=>{const L=((it&&it.al)||[]).map(x=>t(x)).join(', ');const u=unvTxt(it)?t('Tərkib tam təsdiqlənməyib'):'';return L?L+(u?' · '+u:''):(u||t('Allergen qeyd olunmayıb'));};
+/* profilə görə nişan: [yazı, sinif] — müsbət («uyğundur») iddia yoxdur */
+const alBadge=it=>{const r=risk(it);return r==='known'?['⚠ '+t('profilinə uyğun deyil'),'r']:r==='unverified'||unvTxt(it)?[(hasAl()?'⚠ ':'')+t('Tərkib tam təsdiqlənməyib'),hasAl()?'w':'s']:hasAl()?[t('Allergenin qeyd olunmayıb'),'s']:((it&&it.al)||[]).length?null:[t('Allergen qeyd olunmayıb'),'s'];};
+M.F0={risk,known:knownL,unverified:unv,lbAl,isLB,meatHits,FIXED,unvTxt,alTxt,alBadge};
 })();
